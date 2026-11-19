@@ -1,0 +1,29 @@
+# Single source of run configuration. Changing any value here changes results;
+# every run records the values it used.
+
+seed: 42                      # base seed; LLM run i uses seed + i
+
+llm:
+  host: http://localhost:11434
+  model: qwen2.5:7b-instruct
+  temperature: 0.2
+  num_ctx: 8192
+  timeout_s: 180
+  max_retries: 2              # transport errors only; schema failures are recorded, not retried
+
+eval:
+  k_runs: 5
+  split: dev                  # dev while tuning; test only for final numbers
+
+mini:
+  k_runs: 5
+  temperatures: [0.2, 0.7]    # 0.2 = main run, 0.7 = sensitivity run
+
+knowledge:
+  lab_thresholds: src/dgd/knowledge/lab_thresholds.yaml
+  unit_conversions: src/dgd/knowledge/unit_conversions.yaml
+  drug_condition_map: src/dgd/knowledge/drug_condition_map.yaml
+
+paths:
+  runs_dir: runs
+  reports_dir: reports

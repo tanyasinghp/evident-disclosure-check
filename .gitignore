@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+
+# raw outputs and rendered documents are regenerated, not committed
+runs/*
+!runs/.gitkeep
+data/generated/*
+!data/generated/.gitkeep

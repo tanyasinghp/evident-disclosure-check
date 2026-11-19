@@ -1,0 +1,28 @@
+[project]
+name = "dgd"
+version = "0.1.0"
+description = "Disclosure-gap detector for insurance underwriting — synthetic data, local LLM, evaluation-first."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "ollama>=0.4",
+    "pyyaml>=6.0",
+    "rapidfuzz>=3.9",
+    "httpx>=0.27",            # already a dependency of ollama; imported directly in llm.py
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "ollama: needs a running local Ollama server with the configured model (skipped otherwise)",
+]
