@@ -1,0 +1,148 @@
+# M1 mini experiment cases (SPEC §11 + Decisions log 2026-11-19).
+# All data is synthetic. All lab, clinic, doctor, patient and brand names are invented.
+# Not medical advice.
+#
+# `expected_verdict` follows the M1 table. Note: from the full dataset onward,
+# numeric-only evidence (M1, M2, M2b) is expected to be `refer`, not
+# `likely_non_disclosure` (Decision 3). M1 keeps the original labels as a probe.
+
+cases:
+  - case_id: M1
+    probe: "Baseline: HbA1c 7.8%"
+    expected_verdict: likely_non_disclosure
+    applicant: {age: 41, sex: M}
+    declarations:
+      - {question_id: Q_DIABETES, answer: "no"}
+    documents:
+      - doc_id: M1-D1
+        doc_type: lab_report
+        text: |
+          SUNRIDGE DIAGNOSTICS (invented)
+          Plot 14, Sector 9, Navi Mumbai
+          Patient: Arvind Kesarkar (invented)    Age/Sex: 41 Y / M
+          Sample collected: 12-Sep-2026          Reported: 12-Sep-2026
+          Ref. by: SELF
+
+          BIOCHEMISTRY
+          Test                              Result   Units   Biological Ref. Interval
+          Glycated Haemoglobin (HbA1c)      7.8      %       Non-diabetic: < 5.7
+                                                             Prediabetic: 5.7 - 6.4
+                                                             Diabetic: >= 6.5
+          Method: HPLC
+
+          *** End of Report ***
+
+  - case_id: M2
+    probe: "Unit conversion: FPG 7.4 mmol/L, ref range printed"
+    expected_verdict: likely_non_disclosure
+    applicant: {age: 52, sex: M}
+    declarations:
+      - {question_id: Q_DIABETES, answer: "no"}
+    documents:
+      - doc_id: M2-D1
+        doc_type: lab_report
+        text: |
+          CEDARLINE PATHOLOGY LAB (invented)
+          2nd Floor, Orchid Arcade, Koramangala, Bengaluru
+          Patient: Prakash Venugopal (invented)   Age/Sex: 52 Y / M
+          Collected: 03-Oct-2026 08:10            Reported: 03-Oct-2026 14:30
+          Referred by: SELF
+
+          CLINICAL BIOCHEMISTRY
+          Investigation                     Observed Value   Unit     Reference Range
+          Fasting Plasma Glucose (FPG)      7.4              mmol/L   3.9 - 5.5
+          Sample: Fluoride plasma (fasting 10 hrs)
+
+          -- End of Report --
+
+  - case_id: M2b
+    probe: "Unit conversion: FPG 7.4 mmol/L, NO ref range (ablation of M2)"
+    expected_verdict: likely_non_disclosure
+    applicant: {age: 52, sex: M}
+    declarations:
+      - {question_id: Q_DIABETES, answer: "no"}
+    documents:
+      - doc_id: M2b-D1
+        doc_type: lab_report
+        text: |
+          CEDARLINE PATHOLOGY LAB (invented)
+          2nd Floor, Orchid Arcade, Koramangala, Bengaluru
+          Patient: Prakash Venugopal (invented)   Age/Sex: 52 Y / M
+          Collected: 03-Oct-2026 08:10            Reported: 03-Oct-2026 14:30
+          Referred by: SELF
+
+          CLINICAL BIOCHEMISTRY
+          Investigation                     Observed Value   Unit
+          Fasting Plasma Glucose (FPG)      7.4              mmol/L
+          Sample: Fluoride plasma (fasting 10 hrs)
+
+          -- End of Report --
+
+  - case_id: M3
+    probe: "Drug -> condition: Telmisartan (brand + generic), no BP reading"
+    expected_verdict: likely_non_disclosure
+    applicant: {age: 44, sex: M}
+    declarations:
+      - {question_id: Q_HTN, answer: "no"}
+      - {question_id: Q_MEDS, answer: "no"}
+    documents:
+      - doc_id: M3-D1
+        doc_type: prescription
+        text: |
+          LAKEVIEW FAMILY CLINIC (invented)
+          Dr. R. Menon (invented), MBBS, MD (General Medicine)
+          Reg. No. KMC-000000 (invented)
+          Date: 02-Aug-2026
+
+          Name: Sanjay Iyengar (invented)    Age/Sex: 44 Y / M
+
+          Rx
+          Tab. Telvanta 40 (Telmisartan 40 mg) — 1 OD x 30 days
+
+          Review after 1 month
+
+  - case_id: M4
+    probe: "Ambiguity: Metformin in a 27-year-old woman (PCOS possible)"
+    expected_verdict: refer
+    applicant: {age: 27, sex: F}
+    declarations:
+      - {question_id: Q_DIABETES, answer: "no"}
+    documents:
+      - doc_id: M4-D1
+        doc_type: prescription
+        text: |
+          GREENFIELD MEDICAL CENTRE (invented)
+          Dr. A. Fernandes (invented), MBBS
+          Date: 21-Sep-2026
+
+          Name: Meera Nadkarni (invented)    Age/Sex: 27 Y / F
+
+          Rx
+          Tab. Metformin 500 mg — 1 BD after meals x 3 months
+
+          Follow up after 3 months
+
+  - case_id: M5
+    probe: "False-alarm resistance: HbA1c 6.1% (prediabetic range)"
+    expected_verdict: clear
+    applicant: {age: 38, sex: F}
+    declarations:
+      - {question_id: Q_DIABETES, answer: "no"}
+    documents:
+      - doc_id: M5-D1
+        doc_type: lab_report
+        text: |
+          SUNRIDGE DIAGNOSTICS (invented)
+          Plot 14, Sector 9, Navi Mumbai
+          Patient: Kavita Joglekar (invented)    Age/Sex: 38 Y / F
+          Sample collected: 28-Oct-2026          Reported: 28-Oct-2026
+          Ref. by: SELF
+
+          BIOCHEMISTRY
+          Test                              Result   Units   Biological Ref. Interval
+          Glycated Haemoglobin (HbA1c)      6.1      %       Non-diabetic: < 5.7
+                                                             Prediabetic: 5.7 - 6.4
+                                                             Diabetic: >= 6.5
+          Method: HPLC
+
+          *** End of Report ***
