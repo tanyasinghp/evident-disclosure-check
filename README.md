@@ -1,4 +1,4 @@
-# Disclosure-Gap Detector
+# Evident
 
 Work in progress — see `SPEC.md`. Full README is written in M7.
 

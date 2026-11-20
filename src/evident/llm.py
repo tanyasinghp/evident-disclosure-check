@@ -15,7 +15,7 @@ import httpx
 import ollama
 from pydantic import BaseModel, ValidationError
 
-from dgd.config import LLMConfig
+from evident.config import LLMConfig
 
 T = TypeVar("T", bound=BaseModel)
 

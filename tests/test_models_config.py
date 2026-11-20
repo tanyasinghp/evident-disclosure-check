@@ -1,8 +1,8 @@
 import pytest
 from pydantic import ValidationError
 
-from dgd.config import load_config
-from dgd.models import CaseResult, Finding, LLMCaseOutput, SourceSpan
+from evident.config import load_config
+from evident.models import CaseResult, Finding, LLMCaseOutput, SourceSpan
 
 
 def test_config_loads():

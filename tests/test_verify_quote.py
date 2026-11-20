@@ -1,4 +1,4 @@
-from dgd.verify import check_quote
+from evident.verify import check_quote
 
 SRC = "Rx\nTab. Telvanta 40 (Telmisartan 40 mg) — 1 OD x 30 days\nReview after 1 month"
 

@@ -1,5 +1,5 @@
 [project]
-name = "dgd"
+name = "evident"
 version = "0.1.0"
 description = "Disclosure-gap detector for insurance underwriting — synthetic data, local LLM, evaluation-first."
 requires-python = ">=3.11"

@@ -20,8 +20,8 @@ from typing import Any
 import yaml
 from pydantic import BaseModel
 
-from dgd.config import REPO_ROOT, Config, load_config
-from dgd.llm import (
+from evident.config import REPO_ROOT, Config, load_config
+from evident.llm import (
     LLMError,
     SchemaValidationError,
     chat_structured,
@@ -29,7 +29,7 @@ from dgd.llm import (
     model_available,
     server_version,
 )
-from dgd.models import (
+from evident.models import (
     Applicant,
     CaseResult,
     Declaration,
@@ -38,7 +38,7 @@ from dgd.models import (
     LLMCaseOutput,
     Verdict,
 )
-from dgd.verify import check_quote
+from evident.verify import check_quote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))

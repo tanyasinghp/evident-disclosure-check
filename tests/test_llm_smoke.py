@@ -8,9 +8,9 @@ from typing import Literal
 import pytest
 from pydantic import BaseModel
 
-from dgd.config import load_config
-from dgd.llm import chat_structured, is_server_up, model_available
-from dgd.models import LLMCaseOutput
+from evident.config import load_config
+from evident.llm import chat_structured, is_server_up, model_available
+from evident.models import LLMCaseOutput
 
 CFG = load_config()
 

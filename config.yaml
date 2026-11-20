@@ -20,9 +20,9 @@ mini:
   temperatures: [0.2, 0.7]    # 0.2 = main run, 0.7 = sensitivity run
 
 knowledge:
-  lab_thresholds: src/dgd/knowledge/lab_thresholds.yaml
-  unit_conversions: src/dgd/knowledge/unit_conversions.yaml
-  drug_condition_map: src/dgd/knowledge/drug_condition_map.yaml
+  lab_thresholds: src/evident/knowledge/lab_thresholds.yaml
+  unit_conversions: src/evident/knowledge/unit_conversions.yaml
+  drug_condition_map: src/evident/knowledge/drug_condition_map.yaml
 
 paths:
   runs_dir: runs

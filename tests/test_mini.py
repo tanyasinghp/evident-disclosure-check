@@ -4,8 +4,8 @@ import json
 import sys
 from pathlib import Path
 
-from dgd.config import REPO_ROOT
-from dgd.models import LLMCaseOutput
+from evident.config import REPO_ROOT
+from evident.models import LLMCaseOutput
 
 sys.path.insert(0, str(REPO_ROOT / "experiments" / "mini"))
 import report_mini  # noqa: E402
