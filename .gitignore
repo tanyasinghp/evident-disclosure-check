@@ -9,3 +9,6 @@ runs/*
 !runs/.gitkeep
 data/generated/*
 !data/generated/.gitkeep
+
+# personal Claude Code settings
+.claude/settings.local.json
