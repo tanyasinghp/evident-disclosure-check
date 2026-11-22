@@ -353,6 +353,10 @@ Lines removed from A: {len(removed)}.{drift_note}
 
 {findings_section(groups, cases)}
 
+### Free-text `condition` values, by prompt
+
+{conditions_section(groups, cases)}
+
 ### Quotes not found in their source
 
 {unverified_quotes_section(rows)}

@@ -175,8 +175,12 @@ cases:
     probe: "Control: HbA1c 5.2% (clearly normal)"
     expected_verdict: clear
     expected_verdict_d3: clear
+    # Probes replaced after reading M1b outputs (2026-11-23): the original pattern
+    # 'diabetic range|...' also matched "non-diabetic range", so it miscounted. Analysis-only
+    # change; documents, declarations and prompts are untouched.
     reasoning_probes:
-      "calls 5.2% diabetic / indicates diabetes": 'diabetic range|indicat\w* (the applicant has )?diabetes'
+      "places 5.2% in 5.7-6.4 / above 5.7 (post-hoc)": 'within the range of 5\.7|above the non-diabetic range'
+      "says 5.2% is within the non-diabetic range (post-hoc)": 'within the non-diabetic range'
     applicant: {age: 35, sex: M}
     declarations:
       - {question_id: Q_DIABETES, answer: "no"}

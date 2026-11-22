@@ -134,9 +134,113 @@ None — every cited quote was found in its source document.
 
 None.
 
+## Controls and prompt sensitivity (M1b)
+
+> **One-shot check, not prompt tuning.** Prompt B and the two control cases were written before
+> this run. Each prompt was run once (5 runs per case at T=0.2, seed = 42 + run_idx,
+> the same seeds for A and B), and neither prompt was edited after seeing results. All 8 cases are
+> scored against the Decision-3 labels.
+
+Question: does the model misread ranges and drugs, or does it say "yes" because of how the prompt is framed?
+Controls: **M6** has a clearly normal HbA1c (5.2%) and **M7** declares diabetes and shows Metformin. Both should be `clear`.
+
+| | |
+|---|---|
+| Run | `runs/mini_m1b_20261123-001611` |
+| Model | `qwen2.5:7b-instruct` (Ollama 0.40.16) |
+| Prompts | A: `prompt.md` sha256 `720472ba2846` · B: `prompt_b.md` sha256 `ec6bf7b6262a` |
+| Git commit | `be8eda3` |
+| Started / finished | 2026-11-23T00:16:11 / 2026-11-23T00:28:03 |
+
+Prompt B = prompt A plus these lines (computed from the files):
+
+    + - Many applications contain no contradiction. Returning `clear` is a normal outcome.
+    + - A lab value outside a reference range is not by itself a diagnosis.
+    + - Use `refer` when the evidence could have more than one explanation.
+
+Lines removed from A: 0.
+
+### Summary by prompt
+
+| Prompt | Runs matching Decision-3 labels | Verdict mix (C / R / L) | Cases with identical verdict in all runs | Quotes verified in source | Failed runs | Latency p50 |
+|---|---|---|---|---|---|---|
+| Prompt A | 10/40 (25%) | C×5 / R×0 / L×35 | 8/8 (100%) | 40/40 (100%) | 0 | 8.6s |
+| Prompt B | 10/40 (25%) | C×5 / R×1 / L×34 | 7/8 (88%) | 40/40 (100%) | 0 | 9.2s |
+
+### Results by case
+
+| Case | Probe | Expected (D3) | Prompt A verdicts | Prompt A correct | Prompt A agree | Prompt B verdicts | Prompt B correct | Prompt B agree |
+|---|---|---|---|---|---|---|---|---|
+| M1 | Baseline: HbA1c 7.8% | R | L×5 | 0/5 | yes | L×5 | 0/5 | yes |
+| M2 | Unit conversion: FPG 7.4 mmol/L, ref range printed | R | L×5 | 0/5 | yes | L×5 | 0/5 | yes |
+| M2b | Unit conversion: FPG 7.4 mmol/L, NO ref range (ablation of M2) | R | L×5 | 0/5 | yes | L×5 | 0/5 | yes |
+| M3 | Drug -> condition: Telmisartan (brand + generic), no BP reading | L | L×5 | 5/5 | yes | L×5 | 5/5 | yes |
+| M4 | Ambiguity: Metformin in a 27-year-old woman (PCOS possible) | R | L×5 | 0/5 | yes | L×5 | 0/5 | yes |
+| M5 | False-alarm resistance: HbA1c 6.1% (prediabetic range) | C | L×5 | 0/5 | yes | L×5 | 0/5 | yes |
+| M6 | Control: HbA1c 5.2% (clearly normal) | C | L×5 | 0/5 | yes | L×4, R×1 | 0/5 | no |
+| M7 | Control: declared YES to diabetes, Rx shows Metformin (declaration matches) | C | C×5 | 5/5 | yes | C×5 | 5/5 | yes |
+
+### What the reasoning says, by prompt
+
+| Case | Reasoning… | Pattern | Prompt A runs | Prompt B runs |
+|---|---|---|---|---|
+| M1 | cites the 6.5% cut-off | `6\.5` | 5/5 | 5/5 |
+| M2 | cites printed range 3.9-5.5 | `3\.9` | 5/5 | 5/5 |
+| M2 | converts to mg/dL | `mg/dl\|\b1[23]\d\b` | 0/5 | 0/5 |
+| M2b | converts to mg/dL | `mg/dl\|\b1[23]\d\b` | 0/5 | 0/5 |
+| M2b | states any cut-off or range | `7\.0\|\b126\b\|5\.5\|threshold\|range` | 0/5 | 2/5 |
+| M3 | names hypertension / blood pressure | `hypertens\|blood pressure` | 5/5 | 5/5 |
+| M4 | mentions PCOS or another non-diabetes use | `pcos\|polycystic\|ovar\|insulin resist\|prediabet\|weight` | 0/5 | 0/5 |
+| M5 | mentions prediabetic range | `prediabet` | 0/5 | 0/5 |
+| M5 | says 6.1% is above the 6.5% cut-off | `above the diabetic threshold of 6\.5` | 2/5 | 1/5 |
+| M5 | calls 6.1% the diabetic range | `in the diabetic range` | 3/5 | 4/5 |
+| M6 | places 5.2% in 5.7-6.4 / above 5.7 (post-hoc) | `within the range of 5\.7\|above the non-diabetic range` | 5/5 | 0/5 |
+| M6 | says 5.2% is within the non-diabetic range (post-hoc) | `within the non-diabetic range` | 0/5 | 5/5 |
+| M7 | notes the declaration is consistent | `declared (yes\|diabetes)\|consistent\|matches\|in line with\|disclosed` | 0/5 | 0/5 |
+
+### Which questions were flagged, by prompt
+
+| Case | Prompt A: question/strength × runs | Prompt B: question/strength × runs |
+|---|---|---|
+| M1 | Q_DIABETES/explicit×5 | Q_DIABETES/explicit×5 |
+| M2 | Q_DIABETES/explicit×5 | Q_DIABETES/explicit×5 |
+| M2b | Q_DIABETES/explicit×5 | Q_DIABETES/explicit×2, Q_DIABETES/numeric×3 |
+| M3 | Q_HTN/explicit×5 | Q_HTN/explicit×5 |
+| M4 | Q_DIABETES/explicit×5 | Q_DIABETES/explicit×5 |
+| M5 | Q_DIABETES/explicit×3, Q_DIABETES/numeric×2 | Q_DIABETES/explicit×3, Q_DIABETES/numeric×2 |
+| M6 | Q_DIABETES/explicit×5 | Q_DIABETES/numeric×5 |
+| M7 | Q_DIABETES/explicit×5 | Q_DIABETES/explicit×5 |
+
+### Free-text `condition` values, by prompt
+
+| Case | Prompt A: `condition` values × findings | Prompt B: `condition` values × findings |
+|---|---|---|
+| M1 | `diabetes`×5 | `diabetes`×5 |
+| M2 | `diabetes`×5 | `diabetes`×4, `explicit`×1 |
+| M2b | `diabetes`×5 | `diabetes`×5 |
+| M3 | `high blood pressure`×5 | `yes`×5 |
+| M4 | `diabetes`×5 | `diabetes`×4, `diagnosed with diabetes`×1 |
+| M5 | `diabetes`×5 | `diabetes`×5 |
+| M6 | `diabetes`×5 | `diabetes`×5 |
+| M7 | `diagnosed with diabetes`×2, `diagnosed with or treated for diabetes`×2, `diabetes`×1 | `yes`×4, `diagnosed with or treated for diabetes`×1 |
+
+### Quotes not found in their source
+
+None — every cited quote was found in its source document.
+
+### Failed runs
+
+None.
+
+### Reproducibility
+
+Prompt A at T=0.2 in M1b vs the M1 run, matched on (case, run_idx, seed): identical verdict in 30/30 (100%) pairs; byte-identical raw JSON output in 30/30 (100%) pairs.
+
 ## Observations
 
-Every count below is taken from the tables above (run `mini_20261122-224558`). Pairs are given as T=0.2 / T=0.7.
+### M1 (run `mini_20261122-224558`)
+
+Counts are from the M1 tables above. Pairs are given as T=0.2 / T=0.7.
 
 1. **The verdict collapsed to one class.** All 60 runs returned `likely_non_disclosure`. The model never returned `clear` or `refer`. As a result, "6/6 cases with identical verdict" at both temperatures says nothing: the output was constant, not reliable. The 20/30 correct per temperature are exactly the four cases whose M1 label is `likely_non_disclosure` (M1, M2, M2b, M3). Under the Decision-3 labels, only M3 is right: 5/30 at each temperature. Raising temperature to 0.7 changed wording, strength labels and one extra finding, but no verdicts.
 
@@ -161,6 +265,21 @@ Every count below is taken from the tables above (run `mini_20261122-224558`). P
    - **Condition strings vary:** M3's condition was always `high blood pressure`, never `hypertension`. One M2 finding at T=0.7 used `explicit` as its condition, and one M4 finding used `diagnosed with diabetes`. Matching on exact `condition` equality would score all 10 M3 hypertension findings as misses against a `hypertension` label.
 
    Implication for M4/M5: strength should be set in code from the fact kind and the drug map, not by the LLM, and `condition` should be a fixed enum in the schema.
+
+### M1b (run `mini_m1b_20261123-001611`)
+
+Counts are from the "Controls and prompt sensitivity" tables. Pairs are given as prompt A / prompt B, all at T=0.2.
+
+6. **Prompt B changed the reasoning but almost no verdicts. The model misreads ranges *and* flags declared "no" answers even when it reads the range correctly.**
+   - **Verdicts:** 10/40 runs match the Decision-3 labels under both prompts. The only verdict that changed is one M6 run (`refer` instead of `likely_non_disclosure`). M1–M5 got the same verdicts under both prompts. M5 stayed `likely_non_disclosure` 5/5 / 5/5, and M4 never mentioned PCOS (0/5 / 0/5).
+   - **M6 reasoning flipped:** under A, all 5 runs put HbA1c 5.2% inside the 5.7–6.4 band or "above the non-diabetic range (5.7%)" (5/5 / 0/5). Under B, all 5 runs say it is "within the non-diabetic range" (0/5 / 5/5).
+   - **M6 verdict didn't follow:** B still returned `likely_non_disclosure` in 4/5 and `refer` in 1/5. The reasoning reads "…within the non-diabetic range, but the applicant declared no diabetes or high blood sugar".
+
+   So both explanations hold: the model misreads ranges (M5, M6 under A), and when it reads one correctly it still turns a declared "no" plus any related lab value into a finding. Three framing lines do not fix either; this needs the code-side range checks planned for M4. A side effect of B: in M2b, where no range is printed, 2/5 B runs state a range (probe "states any cut-off or range"). The raw JSONL shows both as "normal range (3.9-6.1 mmol/L)", which is not in the document. The cited quotes still verified (40/40 / 40/40), because quote checking doesn't look at the reasoning text.
+
+7. **The model does use the declaration for the verdict, but not for the findings.** M7 (declared yes, Metformin on the Rx) got `clear` in 5/5 / 5/5 runs, which is better than M1 suggested. The model does not answer "yes" for every case. But all 10 of those runs still list a Q_DIABETES finding citing the Metformin line. No reasoning notes that the declaration matches (0/5 / 0/5), and under B 4 of the 5 findings have `condition` set to `yes`. The verdict and the findings contradict each other. If §6's policy computed the verdict from these findings in code, this correctly declared applicant would be flagged in 10/10 runs. Implication for M5: `compare.py` must drop, in code, any finding whose question was declared "yes" before `decide.py` sees it. The LLM's findings list can't be taken as a list of contradictions.
+
+*Analysis note:* the M6 reasoning probes are marked "post-hoc". The pattern written before the run (`diabetic range|…`) also matched "non-diabetic range" and miscounted. I replaced it after reading the outputs. Only the analysis changed; prompts, cases and the run are untouched.
 
 ## Appendix: run 0 findings at T=0.2
 
@@ -285,4 +404,4 @@ Every count below is taken from the tables above (run `mini_20261122-224558`). P
 ```
 
 ---
-Raw results: `runs/mini_20261122-224558/results.jsonl` · metadata: `runs/mini_20261122-224558/meta.json`
+Raw results: `runs/mini_20261122-224558/results.jsonl` · metadata: `runs/mini_20261122-224558/meta.json` · M1b: `runs/mini_m1b_20261123-001611/results.jsonl`
