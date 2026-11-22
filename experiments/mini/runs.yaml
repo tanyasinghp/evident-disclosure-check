@@ -1,0 +1,3 @@
+# Which run directory feeds each report section. Written by run_mini.py.
+main: runs/mini_20261122-224558
+m1b: null

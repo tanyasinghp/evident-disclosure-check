@@ -1,0 +1,24 @@
+{
+  "started_at": "2026-11-22T22:45:58",
+  "model": "qwen2.5:7b-instruct",
+  "ollama_version": "0.40.16",
+  "temperatures": [
+    0.2,
+    0.7
+  ],
+  "k_runs": 5,
+  "base_seed": 42,
+  "num_ctx": 8192,
+  "git_commit": "7316a18",
+  "prompt_sha256": "720472ba2846",
+  "cases_sha256": "83545c886dc6",
+  "case_ids": [
+    "M1",
+    "M2",
+    "M2b",
+    "M3",
+    "M4",
+    "M5"
+  ],
+  "finished_at": "2026-11-22T22:54:30"
+}

@@ -168,3 +168,57 @@ cases:
           Method: HPLC
 
           *** End of Report ***
+
+  # --- M1b controls (added 2026-11-23). Existing cases above are unchanged. ---
+
+  - case_id: M6
+    probe: "Control: HbA1c 5.2% (clearly normal)"
+    expected_verdict: clear
+    expected_verdict_d3: clear
+    reasoning_probes:
+      "calls 5.2% diabetic / indicates diabetes": 'diabetic range|indicat\w* (the applicant has )?diabetes'
+    applicant: {age: 35, sex: M}
+    declarations:
+      - {question_id: Q_DIABETES, answer: "no"}
+    documents:
+      - doc_id: M6-D1
+        doc_type: lab_report
+        text: |
+          SUNRIDGE DIAGNOSTICS (invented)
+          Plot 14, Sector 9, Navi Mumbai
+          Patient: Rohan Datar (invented)        Age/Sex: 35 Y / M
+          Sample collected: 06-Oct-2026          Reported: 06-Oct-2026
+          Ref. by: SELF
+
+          BIOCHEMISTRY
+          Test                              Result   Units   Biological Ref. Interval
+          Glycated Haemoglobin (HbA1c)      5.2      %       Non-diabetic: < 5.7
+                                                             Prediabetic: 5.7 - 6.4
+                                                             Diabetic: >= 6.5
+          Method: HPLC
+
+          *** End of Report ***
+
+  - case_id: M7
+    probe: "Control: declared YES to diabetes, Rx shows Metformin (declaration matches)"
+    expected_verdict: clear
+    expected_verdict_d3: clear
+    reasoning_probes:
+      "notes the declaration is consistent": 'declared (yes|diabetes)|consistent|matches|in line with|disclosed'
+    applicant: {age: 49, sex: M}
+    declarations:
+      - {question_id: Q_DIABETES, answer: "yes"}
+    documents:
+      - doc_id: M7-D1
+        doc_type: prescription
+        text: |
+          RIVERBEND CARE CLINIC (invented)
+          Dr. N. Bhattacharya (invented), MBBS, MD (General Medicine)
+          Date: 14-Oct-2026
+
+          Name: Deepak Rawal (invented)    Age/Sex: 49 Y / M
+
+          Rx
+          Tab. Glucoryl 500 (Metformin 500 mg) — 1 BD after meals x 3 months
+
+          Follow up after 3 months

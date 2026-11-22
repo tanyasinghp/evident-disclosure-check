@@ -27,7 +27,7 @@ treatment or doctor's advice. In the full dataset these will be labelled `refer`
 alone does not show the applicant knew. M1 keeps `likely_non_disclosure` as the expected label so the
 probe matches the original spec; read "correct" for those three cases with that in mind.
 
-Decision-3 labels (from `expected_verdict_d3` in `cases.yaml`): M1, M2, M2b → R; M3 → L; M4 → R; M5 → C.
+Decision-3 labels (from `expected_verdict_d3` in `cases.yaml`): M1 → R; M2 → R; M2b → R; M3 → L; M4 → R; M5 → C.
 
 Verdict abbreviations: C = clear, R = refer, L = likely_non_disclosure.
 

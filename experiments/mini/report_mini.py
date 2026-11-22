@@ -1,9 +1,11 @@
-"""Build reports/mini_experiment.md from a saved mini run. Pure functions over JSONL rows.
+"""Build reports/mini_experiment.md from saved mini runs (M1 main + optional M1b). Pure functions over JSONL rows.
 
 Observations are hand-written in experiments/mini/observations.md (grounded in
 this run's outputs) and spliced in verbatim; every table is computed here.
 """
 
+import difflib
+import hashlib
 import json
 import re
 import statistics
@@ -98,8 +100,37 @@ def flagged_questions(rows: list[Row]) -> str:
     return ", ".join(f"{k}×{n}" for k, n in sorted(c.items())) or "none"
 
 
+def prompt_of(row: Row) -> str:
+    """Rows from the original M1 run predate the `prompt` field; they all used prompt A."""
+    return row.get("prompt", "A")
+
+
+def sel(rows: list[Row], *, temp: float | None = None, case_id: str | None = None,
+        prompt: str | None = None) -> list[Row]:
+    return [r for r in rows
+            if (temp is None or r["temperature"] == temp)
+            and (case_id is None or r["case_id"] == case_id)
+            and (prompt is None or prompt_of(r) == prompt)]
+
+
 def by(rows: list[Row], temp: float, case_id: str | None = None) -> list[Row]:
-    return [r for r in rows if r["temperature"] == temp and (case_id is None or r["case_id"] == case_id)]
+    return sel(rows, temp=temp, case_id=case_id)
+
+
+Group = tuple[str, list[Row]]  # (column label, rows already filtered to that group)
+
+
+def verdict_mix(rows: list[Row]) -> str:
+    c = Counter(verdicts(rows))
+    return " / ".join(f"{VERDICT_ABBR[v]}×{c.get(v, 0)}" for v in VERDICT_ABBR)
+
+
+def prompt_diff(a: str, b: str) -> tuple[list[str], list[str]]:
+    """(lines added in b, lines removed from a), ignoring blank lines."""
+    d = list(difflib.ndiff(a.splitlines(), b.splitlines()))
+    added = [x[2:] for x in d if x.startswith("+ ") and x[2:].strip()]
+    removed = [x[2:] for x in d if x.startswith("- ") and x[2:].strip()]
+    return added, removed
 
 
 def md_table(header: list[str], body: list[list[str]]) -> str:
@@ -162,31 +193,37 @@ def unverified_quotes_section(rows: list[Row]) -> str:
     for r in rows:
         for q in r["quote_checks"]:
             if not q["found"]:
-                items.append([f"{r['temperature']}", r["case_id"], str(r["run_idx"]), q["doc_id"],
+                items.append([prompt_of(r), f"{r['temperature']}", r["case_id"], str(r["run_idx"]), q["doc_id"],
                               f"`{q['quote']}`", f"{q['score']:.0f}"])
     if not items:
         return "None — every cited quote was found in its source document."
-    return md_table(["T", "Case", "Run", "Cited doc_id", "Quote", "Best partial_ratio"], items)
+    return md_table(["Prompt", "T", "Case", "Run", "Cited doc_id", "Quote", "Best partial_ratio"], items)
 
 
-def findings_section(rows: list[Row], temps: list[float], cases: list[Any]) -> str:
-    body = [[c.case_id] + [flagged_questions(by(rows, t, c.case_id)) for t in temps] for c in cases]
-    return md_table(["Case"] + [f"T={t}: question/strength × runs" for t in temps], body)
+def temp_groups(rows: list[Row], temps: list[float]) -> list[Group]:
+    return [(f"T={t}", by(rows, t)) for t in temps]
 
 
-def probes_section(rows: list[Row], temps: list[float], cases: list[Any]) -> str:
+def findings_section(groups: list[Group], cases: list[Any]) -> str:
+    body = [[c.case_id] + [flagged_questions(sel(g, case_id=c.case_id)) for _, g in groups] for c in cases]
+    return md_table(["Case"] + [f"{lab}: question/strength × runs" for lab, _ in groups], body)
+
+
+def probes_section(groups: list[Group], cases: list[Any]) -> str:
     body = []
     for c in cases:
         for label, pattern in c.reasoning_probes.items():
-            body.append([c.case_id, label, f"`{pattern}`"] +
-                        [f"{n_probe_hits(by(rows, t, c.case_id), pattern)}/{len(by(rows, t, c.case_id))}"
-                         for t in temps])
-    return md_table(["Case", "Reasoning…", "Pattern"] + [f"T={t} runs" for t in temps], body)
+            cells = []
+            for _, g in groups:
+                cr = sel(g, case_id=c.case_id)
+                cells.append(f"{n_probe_hits(cr, pattern)}/{len(cr)}")
+            body.append([c.case_id, label, f"`{pattern}`"] + cells)
+    return md_table(["Case", "Reasoning…", "Pattern"] + [f"{lab} runs" for lab, _ in groups], body)
 
 
-def conditions_section(rows: list[Row], temps: list[float], cases: list[Any]) -> str:
-    body = [[c.case_id] + [condition_strings(by(rows, t, c.case_id)) for t in temps] for c in cases]
-    return md_table(["Case"] + [f"T={t}: `condition` values × findings" for t in temps], body)
+def conditions_section(groups: list[Group], cases: list[Any]) -> str:
+    body = [[c.case_id] + [condition_strings(sel(g, case_id=c.case_id)) for _, g in groups] for c in cases]
+    return md_table(["Case"] + [f"{lab}: `condition` values × findings" for lab, _ in groups], body)
 
 
 def tokens_section(rows: list[Row], temps: list[float]) -> str:
@@ -221,10 +258,126 @@ def sample_outputs_section(rows: list[Row], temp: float, cases: list[Any]) -> st
     return "\n\n".join(parts)
 
 
-def write_report(run_dir: Path, cases: list[Any], out_path: Path, observations_path: Path) -> None:
+def m1b_summary(groups: list[Group], cases: list[Any]) -> str:
+    d3 = {c.case_id: c.expected_verdict_d3 for c in cases}
+    body = []
+    for lab, g in groups:
+        qs = quote_stats(g)
+        body.append([lab, pct(n_match(g, d3), len(g)), verdict_mix(g),
+                     pct(sum(all_agree(sel(g, case_id=c.case_id)) for c in cases), len(cases)),
+                     pct(qs["verified"], qs["cited"]), str(sum(r["status"] != "ok" for r in g)),
+                     p50(latencies(g))])
+    return md_table(["Prompt", "Runs matching Decision-3 labels", "Verdict mix (C / R / L)",
+                     "Cases with identical verdict in all runs", "Quotes verified in source",
+                     "Failed runs", "Latency p50"], body)
+
+
+def m1b_per_case(groups: list[Group], cases: list[Any]) -> str:
+    header = ["Case", "Probe", "Expected (D3)"]
+    for lab, _ in groups:
+        header += [f"{lab} verdicts", f"{lab} correct", f"{lab} agree"]
+    d3 = {c.case_id: c.expected_verdict_d3 for c in cases}
+    body = []
+    for c in cases:
+        row = [c.case_id, c.probe, VERDICT_ABBR[c.expected_verdict_d3]]
+        for _, g in groups:
+            cr = sel(g, case_id=c.case_id)
+            row += [verdict_counts(cr), f"{n_match(cr, d3)}/{len(cr)}", "yes" if all_agree(cr) else "no"]
+        body.append(row)
+    return md_table(header, body)
+
+
+def reproducibility_check(main_rows: list[Row], m1b_rows: list[Row], temp: float) -> str:
+    """Prompt A in M1b vs the M1 main run: same prompt, cases, temperature and seeds."""
+    old = {(r["case_id"], r["run_idx"]): r for r in sel(main_rows, temp=temp, prompt="A")}
+    pairs = [(old[k], r) for r in sel(m1b_rows, temp=temp, prompt="A")
+             if (k := (r["case_id"], r["run_idx"])) in old]
+    same_verdict = sum(verdicts([a])[0] == verdicts([b])[0] for a, b in pairs)
+    same_raw = sum(a["raw"] == b["raw"] for a, b in pairs)
+    return (f"Prompt A at T={temp} in M1b vs the M1 run, matched on (case, run_idx, seed): "
+            f"identical verdict in {pct(same_verdict, len(pairs))} pairs; byte-identical raw JSON output "
+            f"in {pct(same_raw, len(pairs))} pairs.")
+
+
+def m1b_section(main_rows: list[Row], m1b_dir: Path, cases: list[Any], prompt_texts: dict[str, str],
+                rel: str) -> str:
+    meta = json.loads((m1b_dir / "meta.json").read_text())
+    rows = load_rows(m1b_dir)
+    cases = [c for c in cases if c.case_id in meta["case_ids"]]
+    labels = list(meta["prompts"])
+    groups = [(f"Prompt {lab}", sel(rows, prompt=lab)) for lab in labels]
+    temp = meta["temperatures"][0]
+    added, removed = prompt_diff(prompt_texts["A"], prompt_texts["B"])
+    drift = [lab for lab in labels
+             if hashlib.sha256(prompt_texts[lab].encode()).hexdigest()[:12] != meta["prompts"][lab]["sha256"]]
+    drift_note = (f"\n\n**Warning:** prompt file(s) {', '.join(drift)} changed since this run; the diff "
+                  "below reflects the current files, not the run." if drift else "")
+    prompt_rows = " · ".join(f"{lab}: `{v['file']}` sha256 `{v['sha256']}`" for lab, v in meta["prompts"].items())
+    return f"""## Controls and prompt sensitivity (M1b)
+
+> **One-shot check, not prompt tuning.** Prompt B and the two control cases were written before
+> this run. Each prompt was run once (5 runs per case at T={temp}, seed = {meta['base_seed']} + run_idx,
+> the same seeds for A and B), and neither prompt was edited after seeing results. All 8 cases are
+> scored against the Decision-3 labels.
+
+Question: does the model misread ranges and drugs, or does it say "yes" because of how the prompt is framed?
+Controls: **M6** has a clearly normal HbA1c (5.2%) and **M7** declares diabetes and shows Metformin. Both should be `clear`.
+
+| | |
+|---|---|
+| Run | `{rel}` |
+| Model | `{meta['model']}` (Ollama {meta.get('ollama_version') or 'unknown'}) |
+| Prompts | {prompt_rows} |
+| Git commit | `{meta['git_commit']}` |
+| Started / finished | {meta['started_at']} / {meta.get('finished_at', 'unfinished')} |
+
+Prompt B = prompt A plus these lines (computed from the files):
+
+{chr(10).join(f"    + {x}" for x in added) or "    (none)"}
+
+Lines removed from A: {len(removed)}.{drift_note}
+
+### Summary by prompt
+
+{m1b_summary(groups, cases)}
+
+### Results by case
+
+{m1b_per_case(groups, cases)}
+
+### What the reasoning says, by prompt
+
+{probes_section(groups, cases)}
+
+### Which questions were flagged, by prompt
+
+{findings_section(groups, cases)}
+
+### Quotes not found in their source
+
+{unverified_quotes_section(rows)}
+
+### Failed runs
+
+{failed_runs_section(rows)}
+
+### Reproducibility
+
+{reproducibility_check(main_rows, rows, temp)}
+
+"""
+
+
+def write_report(run_dir: Path, cases: list[Any], out_path: Path, observations_path: Path,
+                 m1b_run_dir: Path | None = None, prompt_texts: dict[str, str] | None = None) -> None:
     meta = json.loads((run_dir / "meta.json").read_text())
     rows = load_rows(run_dir)
+    all_cases = cases
+    cases = [c for c in cases if c.case_id in meta["case_ids"]]
     temps: list[float] = meta["temperatures"]
+    groups = temp_groups(rows, temps)
+    prompt_sha = meta.get("prompt_sha256") or meta["prompts"]["A"]["sha256"]
+    d3_line = "; ".join(f"{c.case_id} → {VERDICT_ABBR[c.expected_verdict_d3]}" for c in cases)
     main_t = temps[0]
     observations = (observations_path.read_text().strip() if observations_path.exists()
                     else "_Not written yet._")
@@ -232,6 +385,15 @@ def write_report(run_dir: Path, cases: list[Any], out_path: Path, observations_p
         rel_run_dir = run_dir.resolve().relative_to(out_path.resolve().parents[1])
     except ValueError:
         rel_run_dir = run_dir
+
+    def rel(p: Path) -> str:
+        try:
+            return str(p.resolve().relative_to(out_path.resolve().parents[1]))
+        except ValueError:
+            return str(p)
+
+    m1b = (m1b_section(rows, m1b_run_dir, all_cases, prompt_texts or {}, rel(m1b_run_dir))
+           if m1b_run_dir else "")
 
     md = f"""# M1 mini experiment — where does a plain LLM break?
 
@@ -248,7 +410,7 @@ def write_report(run_dir: Path, cases: list[Any], out_path: Path, observations_p
 | Runs per case | {meta['k_runs']}, seed = {meta['base_seed']} + run_idx |
 | Context window | {meta['num_ctx']} |
 | Git commit | `{meta['git_commit']}` |
-| Prompt / cases sha256 | `{meta['prompt_sha256']}` / `{meta['cases_sha256']}` |
+| Prompt / cases sha256 | `{prompt_sha}` / `{meta['cases_sha256']}` |
 | Started / finished | {meta['started_at']} / {meta.get('finished_at', 'unfinished')} |
 
 The prompt gives the model the proposal-form question wording, the verdict definitions and the
@@ -262,7 +424,7 @@ treatment or doctor's advice. In the full dataset these will be labelled `refer`
 alone does not show the applicant knew. M1 keeps `likely_non_disclosure` as the expected label so the
 probe matches the original spec; read "correct" for those three cases with that in mind.
 
-Decision-3 labels (from `expected_verdict_d3` in `cases.yaml`): M1, M2, M2b → R; M3 → L; M4 → R; M5 → C.
+Decision-3 labels (from `expected_verdict_d3` in `cases.yaml`): {d3_line}.
 
 Verdict abbreviations: C = clear, R = refer, L = likely_non_disclosure.
 
@@ -284,20 +446,20 @@ Same document; M2b has the reference-range column removed.
 
 Each cell counts runs in which a finding with that question and strength appeared.
 
-{findings_section(rows, temps, cases)}
+{findings_section(groups, cases)}
 
 ## What the reasoning says
 
 Counts of runs whose `reasoning` text matches each pattern (regex, case-insensitive). Patterns live
 in `cases.yaml` under `reasoning_probes`. A match means the words appear, not that the reasoning is right.
 
-{probes_section(rows, temps, cases)}
+{probes_section(groups, cases)}
 
 ## Free-text `condition` values
 
 SPEC §8.2 matches findings on exact `condition` equality, so the vocabulary matters.
 
-{conditions_section(rows, temps, cases)}
+{conditions_section(groups, cases)}
 
 ## Evidence faithfulness
 
@@ -315,7 +477,7 @@ SPEC §8.2 matches findings on exact `condition` equality, so the vocabulary mat
 
 {failed_runs_section(rows)}
 
-## Observations
+{m1b}## Observations
 
 {observations}
 
@@ -324,7 +486,7 @@ SPEC §8.2 matches findings on exact `condition` equality, so the vocabulary mat
 {sample_outputs_section(rows, main_t, cases)}
 
 ---
-Raw results: `{rel_run_dir}/results.jsonl` · metadata: `{rel_run_dir}/meta.json`
+Raw results: `{rel_run_dir}/results.jsonl` · metadata: `{rel_run_dir}/meta.json`{f" · M1b: `{rel(m1b_run_dir)}/results.jsonl`" if m1b_run_dir else ""}
 """
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(md)

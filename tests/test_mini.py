@@ -8,14 +8,21 @@ from evident.config import REPO_ROOT
 from evident.models import LLMCaseOutput
 
 sys.path.insert(0, str(REPO_ROOT / "experiments" / "mini"))
-CONTENT_SHA = "bc524be5896b"  # documents + declarations as used by runs/mini_20261122-224558
+# Content pins: documents + declarations. Changing either is deliberate and must update the pin.
+# M1 cases: unchanged since runs/mini_20261122-224558 (pin set 2026-11-22).
+# M1b controls M6, M7: added 2026-11-23 (M1b); the M1 pin was split out rather than changed.
+CONTENT_SHA_M1 = "bc524be5896b"
+CONTENT_SHA_M1B = "1d884bc9c98a"
 import report_mini  # noqa: E402
 import run_mini  # noqa: E402
 
 
 def test_cases_load_and_match_spec():
     cases = {c.case_id: c for c in run_mini.load_cases()}
-    assert list(cases) == ["M1", "M2", "M2b", "M3", "M4", "M5"]
+    assert list(cases) == ["M1", "M2", "M2b", "M3", "M4", "M5", "M6", "M7"]
+    assert cases["M6"].expected_verdict_d3 == "clear" and cases["M7"].expected_verdict_d3 == "clear"
+    assert [(d.question_id, d.answer) for d in cases["M7"].declarations] == [("Q_DIABETES", "yes")]
+    assert "Metformin" in cases["M7"].documents[0].text and "5.2" in cases["M6"].documents[0].text
     assert cases["M4"].applicant.age == 27 and cases["M4"].applicant.sex == "F"
     assert [d.question_id for d in cases["M4"].declarations] == ["Q_DIABETES"]
     assert {d.question_id for d in cases["M3"].declarations} == {"Q_HTN", "Q_MEDS"}
@@ -76,7 +83,7 @@ def _fake_row(temp, case_id, run_idx, verdict, expected, quote_found=True):
 
 
 def test_report_from_fake_run(tmp_path: Path):
-    cases = run_mini.load_cases()
+    cases = [c for c in run_mini.load_cases() if c.case_id in run_mini.M1_CASE_IDS]
     run_dir = tmp_path / "runs" / "mini_fake"
     run_dir.mkdir(parents=True)
     rows = []
@@ -89,6 +96,7 @@ def test_report_from_fake_run(tmp_path: Path):
     (run_dir / "meta.json").write_text(json.dumps({
         "model": "fake", "temperatures": [0.2, 0.7], "k_runs": 5, "base_seed": 42, "num_ctx": 8192,
         "git_commit": "abc", "prompt_sha256": "p", "cases_sha256": "c", "started_at": "s",
+        "case_ids": [c.case_id for c in cases],
     }))
     out = tmp_path / "reports" / "mini_experiment.md"
     report_mini.write_report(run_dir, cases, out, tmp_path / "missing.md")
@@ -112,9 +120,66 @@ def test_probe_and_decision3_helpers():
     assert report_mini.condition_strings(rows) == "`diabetes`×1"
 
 
-def test_case_documents_unchanged_since_run_definition():
-    """Probe/label metadata may be added to cases.yaml; documents and declarations must not drift."""
+def _content_sha(case_ids):
     import hashlib
     blob = json.dumps([[c.case_id, c.applicant.model_dump(), [d.model_dump() for d in c.declarations],
-                        [d.model_dump() for d in c.documents]] for c in run_mini.load_cases()])
-    assert hashlib.sha256(blob.encode()).hexdigest()[:12] == CONTENT_SHA
+                        [d.model_dump() for d in c.documents]]
+                       for c in run_mini.load_cases() if c.case_id in case_ids])
+    return hashlib.sha256(blob.encode()).hexdigest()[:12]
+
+
+def test_m1_case_content_unchanged():
+    """Probe/label metadata may be added to cases.yaml; documents and declarations must not drift."""
+    assert _content_sha(run_mini.M1_CASE_IDS) == CONTENT_SHA_M1
+
+
+def test_m1b_control_content_unchanged():
+    assert _content_sha(["M6", "M7"]) == CONTENT_SHA_M1B
+
+
+def test_prompt_b_is_prompt_a_plus_three_lines():
+    a, b = run_mini.load_system_prompt("A"), run_mini.load_system_prompt("B")
+    added, removed = report_mini.prompt_diff(a, b)
+    assert removed == []
+    assert added == [
+        "- Many applications contain no contradiction. Returning `clear` is a normal outcome.",
+        "- A lab value outside a reference range is not by itself a diagnosis.",
+        "- Use `refer` when the evidence could have more than one explanation.",
+    ]
+
+
+def test_m1b_section_from_fake_runs(tmp_path: Path):
+    cases = run_mini.load_cases()
+    d3 = {c.case_id: c.expected_verdict_d3 for c in cases}
+    main_dir, m1b_dir = tmp_path / "runs" / "mini_main", tmp_path / "runs" / "mini_m1b"
+    main_dir.mkdir(parents=True), m1b_dir.mkdir(parents=True)
+    main_rows = [_fake_row(0.2, c, i, "likely_non_disclosure", "x") for c in run_mini.M1_CASE_IDS for i in range(5)]
+    m1b_rows = []
+    for lab in ("A", "B"):
+        for c in cases:
+            for i in range(5):
+                v = "likely_non_disclosure" if lab == "A" else d3[c.case_id]
+                m1b_rows.append({**_fake_row(0.2, c.case_id, i, v, c.expected_verdict), "prompt": lab})
+    m1b_rows[0]["raw"] = "different"  # A, M1, run 0: same verdict, different raw text
+    base_meta = {"model": "fake", "k_runs": 5, "base_seed": 42, "num_ctx": 8192, "git_commit": "abc",
+                 "cases_sha256": "c", "started_at": "s"}
+    (main_dir / "results.jsonl").write_text("\n".join(json.dumps(r) for r in main_rows))
+    (main_dir / "meta.json").write_text(json.dumps({**base_meta, "temperatures": [0.2], "prompt_sha256": "p",
+                                                   "case_ids": run_mini.M1_CASE_IDS}))
+    texts = {lab: run_mini.load_system_prompt(lab) for lab in ("A", "B")}
+    sha = {lab: report_mini.hashlib.sha256(t.encode()).hexdigest()[:12] for lab, t in texts.items()}
+    (m1b_dir / "results.jsonl").write_text("\n".join(json.dumps(r) for r in m1b_rows))
+    (m1b_dir / "meta.json").write_text(json.dumps({**base_meta, "temperatures": [0.2],
+        "prompts": {lab: {"file": run_mini.PROMPTS[lab], "sha256": sha[lab]} for lab in ("A", "B")},
+        "case_ids": [c.case_id for c in cases]}))
+    out = tmp_path / "reports" / "mini_experiment.md"
+    report_mini.write_report(main_dir, cases, out, tmp_path / "missing.md", m1b_run_dir=m1b_dir, prompt_texts=texts)
+    md = out.read_text()
+    # A: only M3 (5 runs) matches D3 of 40; B: all 40 match
+    assert "| Prompt A | 5/40 (12%) | C×0 / R×0 / L×40 |" in md
+    assert "| Prompt B | 40/40 (100%) | C×15 / R×20 / L×5 |" in md
+    assert "identical verdict in 30/30 (100%) pairs; byte-identical raw JSON output in 29/30 (97%) pairs" in md
+    assert "+ - A lab value outside a reference range is not by itself a diagnosis." in md
+    assert "One-shot check, not prompt tuning" in md and "Warning" not in md
+    # main-run sections ignore M6/M7
+    assert "| M6 |" not in md.split("## Controls and prompt sensitivity")[0]

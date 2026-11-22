@@ -1,8 +1,11 @@
-"""M1 mini experiment: llm_only-style probe on 6 hand-written cases.
+"""M1 / M1b mini experiments: llm_only-style probe on hand-written cases.
 
 Usage:
-    python experiments/mini/run_mini.py                      # run all temperatures, then write report
-    python experiments/mini/run_mini.py --report-only RUN_DIR  # rebuild report from saved JSONL
+    python experiments/mini/run_mini.py run main   # M1: prompt A, 6 cases, all config temperatures
+    python experiments/mini/run_mini.py run m1b    # M1b: prompts A and B, all 8 cases, main temperature
+    python experiments/mini/run_mini.py report     # rebuild report from the runs listed in runs.yaml
+
+Each `run` writes a new runs/mini_*/ directory, records it in runs.yaml, and rebuilds the report.
 
 Every number in the report is computed from runs/<run_dir>/results.jsonl.
 All data is synthetic. Not medical advice.
@@ -56,13 +59,30 @@ class MiniCase(BaseModel):
     documents: list[DocumentText]
 
 
+PROMPTS = {"A": "prompt.md", "B": "prompt_b.md"}
+M1_CASE_IDS = ["M1", "M2", "M2b", "M3", "M4", "M5"]
+RUNS_REGISTRY = HERE / "runs.yaml"
+
+
+class Experiment(BaseModel):
+    prompts: list[str]
+    case_ids: list[str] | None      # None = every case in cases.yaml
+    temperatures: list[float] | None  # None = cfg.mini.temperatures
+
+
+EXPERIMENTS = {
+    "main": Experiment(prompts=["A"], case_ids=M1_CASE_IDS, temperatures=None),
+    "m1b": Experiment(prompts=["A", "B"], case_ids=None, temperatures=[0.2]),
+}
+
+
 def load_cases(path: Path = HERE / "cases.yaml") -> list[MiniCase]:
     with open(path) as f:
         return [MiniCase.model_validate(c) for c in yaml.safe_load(f)["cases"]]
 
 
-def load_system_prompt(path: Path = HERE / "prompt.md") -> str:
-    return path.read_text()
+def load_system_prompt(label: str = "A") -> str:
+    return (HERE / PROMPTS[label]).read_text()
 
 
 def render_user_message(case: MiniCase) -> str:
@@ -111,9 +131,11 @@ def check_findings(case: MiniCase, out: LLMCaseOutput) -> tuple[list[Finding], l
     return findings, checks
 
 
-def run_one(case: MiniCase, run_idx: int, temperature: float, cfg: Config, system_prompt: str) -> dict[str, Any]:
+def run_one(case: MiniCase, run_idx: int, temperature: float, cfg: Config, system_prompt: str,
+            prompt_label: str = "A") -> dict[str, Any]:
     seed = cfg.seed + run_idx
     row: dict[str, Any] = {
+        "prompt": prompt_label,
         "temperature": temperature,
         "case_id": case.case_id,
         "run_idx": run_idx,
@@ -169,57 +191,93 @@ def sha256_short(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
-def run_all(cfg: Config) -> Path:
+def load_registry() -> dict[str, str | None]:
+    if not RUNS_REGISTRY.exists():
+        return {}
+    return yaml.safe_load(RUNS_REGISTRY.read_text()) or {}
+
+
+def save_registry(reg: dict[str, str | None]) -> None:
+    RUNS_REGISTRY.write_text("# Which run directory feeds each report section. Written by run_mini.py.\n"
+                             + yaml.safe_dump(reg, sort_keys=False))
+
+
+def run_experiment(name: str, cfg: Config) -> Path:
     if not is_server_up(cfg.llm.host):
         sys.exit(f"Ollama server not reachable at {cfg.llm.host}. Start it with `ollama serve`.")
     if not model_available(cfg.llm.host, cfg.llm.model):
         sys.exit(f"Model {cfg.llm.model} not pulled. Run `ollama pull {cfg.llm.model}`.")
 
-    cases = load_cases()
-    system_prompt = load_system_prompt()
-    run_dir = REPO_ROOT / cfg.paths.runs_dir / f"mini_{datetime.now():%Y%m%d-%H%M%S}"
+    exp = EXPERIMENTS[name]
+    all_cases = load_cases()
+    cases = [c for c in all_cases if exp.case_ids is None or c.case_id in exp.case_ids]
+    temps = exp.temperatures or cfg.mini.temperatures
+    prompts = {label: load_system_prompt(label) for label in exp.prompts}
+    suffix = "" if name == "main" else f"{name}_"
+    run_dir = REPO_ROOT / cfg.paths.runs_dir / f"mini_{suffix}{datetime.now():%Y%m%d-%H%M%S}"
     run_dir.mkdir(parents=True)
     meta = {
+        "experiment": name,
         "started_at": datetime.now().isoformat(timespec="seconds"),
         "model": cfg.llm.model,
         "ollama_version": server_version(cfg.llm.host),
-        "temperatures": cfg.mini.temperatures,
+        "temperatures": temps,
         "k_runs": cfg.mini.k_runs,
         "base_seed": cfg.seed,
         "num_ctx": cfg.llm.num_ctx,
         "git_commit": git_commit(),
-        "prompt_sha256": sha256_short(system_prompt),
+        "prompts": {label: {"file": PROMPTS[label], "sha256": sha256_short(text)} for label, text in prompts.items()},
         "cases_sha256": sha256_short((HERE / "cases.yaml").read_text()),
         "case_ids": [c.case_id for c in cases],
     }
     (run_dir / "meta.json").write_text(json.dumps(meta, indent=2))
 
-    total = len(cfg.mini.temperatures) * len(cases) * cfg.mini.k_runs
+    total = len(prompts) * len(temps) * len(cases) * cfg.mini.k_runs
     n = 0
     with open(run_dir / "results.jsonl", "w") as out:
-        for temp in cfg.mini.temperatures:
-            for case in cases:
-                for run_idx in range(cfg.mini.k_runs):
-                    row = run_one(case, run_idx, temp, cfg, system_prompt)
-                    out.write(json.dumps(row) + "\n")
-                    out.flush()
-                    n += 1
-                    verdict = row["result"]["verdict"] if row["result"] else row["status"]
-                    print(f"[{n}/{total}] T={temp} {case.case_id} run={run_idx} -> {verdict}", flush=True)
+        for label, system_prompt in prompts.items():
+            for temp in temps:
+                for case in cases:
+                    for run_idx in range(cfg.mini.k_runs):
+                        row = run_one(case, run_idx, temp, cfg, system_prompt, label)
+                        out.write(json.dumps(row) + "\n")
+                        out.flush()
+                        n += 1
+                        verdict = row["result"]["verdict"] if row["result"] else row["status"]
+                        print(f"[{n}/{total}] prompt={label} T={temp} {case.case_id} run={run_idx} -> {verdict}",
+                              flush=True)
     meta["finished_at"] = datetime.now().isoformat(timespec="seconds")
     (run_dir / "meta.json").write_text(json.dumps(meta, indent=2))
+
+    reg = load_registry()
+    reg[name] = str(run_dir.relative_to(REPO_ROOT))
+    save_registry(reg)
     return run_dir
+
+
+def build_report(cfg: Config) -> Path:
+    reg = load_registry()
+    if not reg.get("main"):
+        sys.exit(f"No main run recorded in {RUNS_REGISTRY}.")
+    report_path = REPO_ROOT / cfg.paths.reports_dir / "mini_experiment.md"
+    write_report(
+        REPO_ROOT / reg["main"], load_cases(), report_path, HERE / "observations.md",
+        m1b_run_dir=REPO_ROOT / reg["m1b"] if reg.get("m1b") else None,
+        prompt_texts={label: load_system_prompt(label) for label in PROMPTS},
+    )
+    return report_path
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--report-only", type=Path, help="existing run dir to rebuild the report from")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("run").add_argument("experiment", choices=list(EXPERIMENTS))
+    sub.add_parser("report")
     args = parser.parse_args()
     cfg = load_config()
-    run_dir = args.report_only or run_all(cfg)
-    report_path = REPO_ROOT / cfg.paths.reports_dir / "mini_experiment.md"
-    write_report(run_dir, load_cases(), report_path, HERE / "observations.md")
-    print(f"Report written: {report_path}")
+    if args.cmd == "run":
+        run_experiment(args.experiment, cfg)
+    print(f"Report written: {build_report(cfg)}")
 
 
 if __name__ == "__main__":

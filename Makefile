@@ -2,7 +2,7 @@ PYTHON ?= python3.12
 VENV   := .venv
 PY     := $(VENV)/bin/python
 
-.PHONY: setup test test-unit mini data eval
+.PHONY: setup test test-unit mini mini-b mini-report data eval
 
 setup:
 	$(PYTHON) -m venv $(VENV)
@@ -17,7 +17,13 @@ test-unit:
 	$(PY) -m pytest -q -m "not ollama"
 
 mini:
-	$(PY) experiments/mini/run_mini.py
+	$(PY) experiments/mini/run_mini.py run main
+
+mini-b:
+	$(PY) experiments/mini/run_mini.py run m1b
+
+mini-report:
+	$(PY) experiments/mini/run_mini.py report
 
 data:
 	@echo "make data: not implemented yet (M3)"; exit 1
