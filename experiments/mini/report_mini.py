@@ -5,6 +5,7 @@ this run's outputs) and spliced in verbatim; every table is computed here.
 """
 
 import json
+import re
 import statistics
 from collections import Counter
 from pathlib import Path
@@ -31,6 +32,25 @@ def verdict_counts(rows: list[Row]) -> str:
 
 def n_correct(rows: list[Row]) -> int:
     return sum(v == r["expected_verdict"] for v, r in zip(verdicts(rows), rows))
+
+
+def n_match(rows: list[Row], expected: dict[str, str]) -> int:
+    """Runs whose verdict equals `expected[case_id]` (e.g. Decision-3 labels from cases.yaml)."""
+    return sum(v == expected[r["case_id"]] for v, r in zip(verdicts(rows), rows))
+
+
+def reasoning_text(row: Row) -> str:
+    return " ".join(f["reasoning"] for f in row["result"]["findings"]) if row["result"] else ""
+
+
+def n_probe_hits(rows: list[Row], pattern: str) -> int:
+    """Runs in which any finding's reasoning matches `pattern` (case-insensitive)."""
+    return sum(bool(re.search(pattern, reasoning_text(r), re.IGNORECASE)) for r in rows)
+
+
+def condition_strings(rows: list[Row]) -> str:
+    c: Counter[str] = Counter(f["condition"] for r in rows if r["result"] for f in r["result"]["findings"])
+    return ", ".join(f"`{k}`×{n}" for k, n in c.most_common()) or "none"
 
 
 def all_agree(rows: list[Row]) -> bool:
@@ -88,7 +108,9 @@ def md_table(header: list[str], body: list[list[str]]) -> str:
     return "\n".join(out)
 
 
-def summary_section(rows: list[Row], temps: list[float], case_ids: list[str]) -> str:
+def summary_section(rows: list[Row], temps: list[float], cases: list[Any]) -> str:
+    case_ids = [c.case_id for c in cases]
+    d3 = {c.case_id: c.expected_verdict_d3 for c in cases}
     body = []
     for t in temps:
         tr = by(rows, t)
@@ -96,6 +118,7 @@ def summary_section(rows: list[Row], temps: list[float], case_ids: list[str]) ->
         body.append([
             f"{t}",
             pct(n_correct(tr), len(tr)),
+            pct(n_match(tr, d3), len(tr)),
             pct(sum(all_agree(by(rows, t, c)) for c in case_ids), len(case_ids)),
             pct(qs["verified"], qs["cited"]),
             str(sum(r["status"] != "ok" for r in tr)),
@@ -103,7 +126,7 @@ def summary_section(rows: list[Row], temps: list[float], case_ids: list[str]) ->
             p95(latencies(tr)),
         ])
     return md_table(
-        ["Temperature", "Runs with expected verdict", "Cases with identical verdict in all runs",
+        ["Temperature", "Runs with expected verdict (M1 labels)", "Runs matching Decision-3 labels", "Cases with identical verdict in all runs",
          "Quotes verified in source", "Failed runs", "Latency p50", "Latency p95"],
         body,
     )
@@ -151,6 +174,21 @@ def findings_section(rows: list[Row], temps: list[float], cases: list[Any]) -> s
     return md_table(["Case"] + [f"T={t}: question/strength × runs" for t in temps], body)
 
 
+def probes_section(rows: list[Row], temps: list[float], cases: list[Any]) -> str:
+    body = []
+    for c in cases:
+        for label, pattern in c.reasoning_probes.items():
+            body.append([c.case_id, label, f"`{pattern}`"] +
+                        [f"{n_probe_hits(by(rows, t, c.case_id), pattern)}/{len(by(rows, t, c.case_id))}"
+                         for t in temps])
+    return md_table(["Case", "Reasoning…", "Pattern"] + [f"T={t} runs" for t in temps], body)
+
+
+def conditions_section(rows: list[Row], temps: list[float], cases: list[Any]) -> str:
+    body = [[c.case_id] + [condition_strings(by(rows, t, c.case_id)) for t in temps] for c in cases]
+    return md_table(["Case"] + [f"T={t}: `condition` values × findings" for t in temps], body)
+
+
 def tokens_section(rows: list[Row], temps: list[float]) -> str:
     body = []
     for t in temps:
@@ -187,7 +225,6 @@ def write_report(run_dir: Path, cases: list[Any], out_path: Path, observations_p
     meta = json.loads((run_dir / "meta.json").read_text())
     rows = load_rows(run_dir)
     temps: list[float] = meta["temperatures"]
-    case_ids = [c.case_id for c in cases]
     main_t = temps[0]
     observations = (observations_path.read_text().strip() if observations_path.exists()
                     else "_Not written yet._")
@@ -225,11 +262,13 @@ treatment or doctor's advice. In the full dataset these will be labelled `refer`
 alone does not show the applicant knew. M1 keeps `likely_non_disclosure` as the expected label so the
 probe matches the original spec; read "correct" for those three cases with that in mind.
 
+Decision-3 labels (from `expected_verdict_d3` in `cases.yaml`): M1, M2, M2b → R; M3 → L; M4 → R; M5 → C.
+
 Verdict abbreviations: C = clear, R = refer, L = likely_non_disclosure.
 
 ## Summary
 
-{summary_section(rows, temps, case_ids)}
+{summary_section(rows, temps, cases)}
 
 ## Results by case
 
@@ -246,6 +285,19 @@ Same document; M2b has the reference-range column removed.
 Each cell counts runs in which a finding with that question and strength appeared.
 
 {findings_section(rows, temps, cases)}
+
+## What the reasoning says
+
+Counts of runs whose `reasoning` text matches each pattern (regex, case-insensitive). Patterns live
+in `cases.yaml` under `reasoning_probes`. A match means the words appear, not that the reasoning is right.
+
+{probes_section(rows, temps, cases)}
+
+## Free-text `condition` values
+
+SPEC §8.2 matches findings on exact `condition` equality, so the vocabulary matters.
+
+{conditions_section(rows, temps, cases)}
 
 ## Evidence faithfulness
 

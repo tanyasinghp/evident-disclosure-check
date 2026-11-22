@@ -49,6 +49,8 @@ class MiniCase(BaseModel):
     case_id: str
     probe: str
     expected_verdict: Verdict
+    expected_verdict_d3: Verdict
+    reasoning_probes: dict[str, str] = {}
     applicant: Applicant
     declarations: list[Declaration]
     documents: list[DocumentText]

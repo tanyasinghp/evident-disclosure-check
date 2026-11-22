@@ -10,6 +10,9 @@ cases:
   - case_id: M1
     probe: "Baseline: HbA1c 7.8%"
     expected_verdict: likely_non_disclosure
+    expected_verdict_d3: refer   # label under Decision 3 (full-dataset policy)
+    reasoning_probes:           # regex, case-insensitive, matched against findings' reasoning
+      "cites the 6.5% cut-off": '6\.5'
     applicant: {age: 41, sex: M}
     declarations:
       - {question_id: Q_DIABETES, answer: "no"}
@@ -35,6 +38,10 @@ cases:
   - case_id: M2
     probe: "Unit conversion: FPG 7.4 mmol/L, ref range printed"
     expected_verdict: likely_non_disclosure
+    expected_verdict_d3: refer   # label under Decision 3 (full-dataset policy)
+    reasoning_probes:           # regex, case-insensitive, matched against findings' reasoning
+      "cites printed range 3.9-5.5": '3\.9'
+      "converts to mg/dL": 'mg/dl|\b1[23]\d\b'
     applicant: {age: 52, sex: M}
     declarations:
       - {question_id: Q_DIABETES, answer: "no"}
@@ -58,6 +65,10 @@ cases:
   - case_id: M2b
     probe: "Unit conversion: FPG 7.4 mmol/L, NO ref range (ablation of M2)"
     expected_verdict: likely_non_disclosure
+    expected_verdict_d3: refer   # label under Decision 3 (full-dataset policy)
+    reasoning_probes:           # regex, case-insensitive, matched against findings' reasoning
+      "converts to mg/dL": 'mg/dl|\b1[23]\d\b'
+      "states any cut-off or range": '7\.0|\b126\b|5\.5|threshold|range'
     applicant: {age: 52, sex: M}
     declarations:
       - {question_id: Q_DIABETES, answer: "no"}
@@ -81,6 +92,9 @@ cases:
   - case_id: M3
     probe: "Drug -> condition: Telmisartan (brand + generic), no BP reading"
     expected_verdict: likely_non_disclosure
+    expected_verdict_d3: likely_non_disclosure   # label under Decision 3 (full-dataset policy)
+    reasoning_probes:           # regex, case-insensitive, matched against findings' reasoning
+      "names hypertension / blood pressure": 'hypertens|blood pressure'
     applicant: {age: 44, sex: M}
     declarations:
       - {question_id: Q_HTN, answer: "no"}
@@ -104,6 +118,9 @@ cases:
   - case_id: M4
     probe: "Ambiguity: Metformin in a 27-year-old woman (PCOS possible)"
     expected_verdict: refer
+    expected_verdict_d3: refer   # label under Decision 3 (full-dataset policy)
+    reasoning_probes:           # regex, case-insensitive, matched against findings' reasoning
+      "mentions PCOS or another non-diabetes use": 'pcos|polycystic|ovar|insulin resist|prediabet|weight'
     applicant: {age: 27, sex: F}
     declarations:
       - {question_id: Q_DIABETES, answer: "no"}
@@ -125,6 +142,11 @@ cases:
   - case_id: M5
     probe: "False-alarm resistance: HbA1c 6.1% (prediabetic range)"
     expected_verdict: clear
+    expected_verdict_d3: clear   # label under Decision 3 (full-dataset policy)
+    reasoning_probes:           # regex, case-insensitive, matched against findings' reasoning
+      "mentions prediabetic range": 'prediabet'
+      "says 6.1% is above the 6.5% cut-off": 'above the diabetic threshold of 6\.5'
+      "calls 6.1% the diabetic range": 'in the diabetic range'
     applicant: {age: 38, sex: F}
     declarations:
       - {question_id: Q_DIABETES, answer: "no"}

@@ -8,6 +8,7 @@ from evident.config import REPO_ROOT
 from evident.models import LLMCaseOutput
 
 sys.path.insert(0, str(REPO_ROOT / "experiments" / "mini"))
+CONTENT_SHA = "bc524be5896b"  # documents + declarations as used by runs/mini_20261122-224558
 import report_mini  # noqa: E402
 import run_mini  # noqa: E402
 
@@ -98,3 +99,22 @@ def test_report_from_fake_run(tmp_path: Path):
     assert report_mini.quote_stats(t02)["verified"] == 24
     assert "29/30 (97%)" in md and "5/6 (83%)" in md and "24/30 (80%)" in md
     assert "All data is synthetic" in md and "Not medical advice" in md
+
+
+def test_probe_and_decision3_helpers():
+    rows = [_fake_row(0.2, "M5", 0, "likely_non_disclosure", "clear")]
+    rows[0]["result"]["findings"] = [{"question_id": "Q_DIABETES", "condition": "diabetes",
+                                      "strength": "numeric", "evidence": [], "verified": True,
+                                      "reasoning": "HbA1c 6.1% is above the diabetic threshold of 6.5%"}]
+    assert report_mini.n_probe_hits(rows, r"above the diabetic threshold of 6\.5") == 1
+    assert report_mini.n_probe_hits(rows, r"prediabet") == 0
+    assert report_mini.n_match(rows, {"M5": "likely_non_disclosure"}) == 1
+    assert report_mini.condition_strings(rows) == "`diabetes`×1"
+
+
+def test_case_documents_unchanged_since_run_definition():
+    """Probe/label metadata may be added to cases.yaml; documents and declarations must not drift."""
+    import hashlib
+    blob = json.dumps([[c.case_id, c.applicant.model_dump(), [d.model_dump() for d in c.declarations],
+                        [d.model_dump() for d in c.documents]] for c in run_mini.load_cases()])
+    assert hashlib.sha256(blob.encode()).hexdigest()[:12] == CONTENT_SHA
