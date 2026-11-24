@@ -1,0 +1,34 @@
+# Draft for Tanya's review (M3 batch 4). All data is synthetic. Not medical advice.
+case_id: C033
+split: dev
+bucket: numeric_gap
+proposal_date: 2026-11-13
+applicant: {age: 47, sex: M}
+declarations:
+  - {question_id: Q_HTN, answer: "no"}
+documents:
+  - doc_id: C033-D1
+    doc_type: prescription
+    template: rx_clinic_a
+    render: pdf
+    date: 2026-10-30
+    content:
+      clinic: "Palmgrove Clinic (invented)"
+      doctor: "Dr. K. Iyer (invented), MBBS"
+      patient: {name: "Girish Pande (invented)", age: 47, sex: M}
+      lines:
+        - "c/o occasional headache"
+        - "BP: 150/94 mmHg"
+        - "?HTN"
+        - "Advised home BP monitoring x 2 weeks, then review"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_HTN, condition: hypertension, kind: lab, strength: numeric, anchor_text: "BP: 150/94 mmHg"}
+tags: [suspected_trap, question_mark_diagnosis, extraction_trap, monitoring_advice]
+difficulty: hard
+notes: >-
+  Extraction trap: suspected diagnosis. "?HTN" means the doctor suspects hypertension and has not
+  diagnosed it -> not explicit. The abnormal reading stays numeric -> refer (Decision 3). The advice
+  is monitoring only (Decision 19). An extractor that reads "?HTN" as a diagnosis would give
+  likely_non_disclosure.

@@ -404,3 +404,29 @@ def test_verdict_mix_near_target():
     off = _mix_off(mix)
     if off:
         warnings.warn(f"verdict mix outside ±5 points of target: {dict(mix)} (off by {off})", UserWarning)
+
+
+# --- extraction traps: text that must never become an expected finding -------------
+
+TRAP_MARKERS = {
+    "negation_trap": _re.compile(r"\b(no k/c/o|denies|no known)\b", _re.IGNORECASE),
+    "family_history_trap": _re.compile(r"\b(father|mother|family history)\b", _re.IGNORECASE),
+    "suspected_trap": _re.compile(r"(\?\s?[A-Z]{2,}|\br/o\b)", _re.IGNORECASE),
+}
+
+
+@pytest.mark.parametrize("path", PATHS, ids=lambda p: p.stem)
+def test_no_anchor_is_negated_family_or_suspected(path):
+    spec = load_spec(path)
+    for f in spec.expected.findings:
+        for name, rx in TRAP_MARKERS.items():
+            assert not rx.search(f.anchor_text), f"{spec.case_id}: {name} text used as an anchor: {f.anchor_text!r}"
+
+
+@pytest.mark.parametrize("path", PATHS, ids=lambda p: p.stem)
+def test_trap_tagged_cases_contain_their_trap(path):
+    spec = load_spec(path)
+    text = " ".join(line for d in spec.documents for line in d.text_lines())
+    for tag, rx in TRAP_MARKERS.items():
+        if tag in spec.tags:
+            assert rx.search(text), f"{spec.case_id} tagged {tag} but has no matching text"

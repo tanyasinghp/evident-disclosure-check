@@ -1,0 +1,31 @@
+# Draft for Tanya's review (M3 batch 4). All data is synthetic. Not medical advice.
+case_id: C037
+split: test
+bucket: drug_implied
+proposal_date: 2026-10-18
+applicant: {age: 61, sex: F}
+declarations:
+  - {question_id: Q_HTN, answer: "no"}
+documents:
+  - doc_id: C037-D1
+    doc_type: prescription
+    template: rx_clinic_b
+    render: pdf
+    date: 2026-09-26
+    content:
+      clinic: "Greenfield Medical Centre (invented)"
+      doctor: "Dr. A. Fernandes (invented), MBBS"
+      patient: {name: "Shobha Inamdar (invented)", age: 61, sex: F}
+      lines:
+        - "Rx"
+        - "Tab. Amlodipine 5 mg — 1 OD x 30 days"
+        - "Review after 1 month"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_HTN, condition: hypertension, kind: medication, strength: implied, anchor_text: "Amlodipine 5 mg"}
+tags: [drug_implied, medium_ambiguity_drug, amlodipine]
+difficulty: medium
+notes: >-
+  Amlodipine alone: it implies hypertension but is medium ambiguity (also used for angina), with
+  no BP value or diagnosis -> refer (§6.3 rule 2). Q_MEDS is not on this form.

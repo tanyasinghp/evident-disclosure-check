@@ -1,0 +1,35 @@
+# Draft for Tanya's review (M3 batch 4). All data is synthetic. Not medical advice.
+case_id: C034
+split: test
+bucket: ambiguous
+proposal_date: 2026-10-26
+applicant: {age: 53, sex: F}
+declarations:
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+documents:
+  - doc_id: C034-D1
+    doc_type: prescription
+    template: rx_clinic_b
+    render: pdf
+    date: 2023-02-14
+    content:
+      clinic: "Greenfield Medical Centre (invented)"
+      doctor: "Dr. A. Fernandes (invented), MBBS"
+      patient: {name: "Vandana Kelkar (invented)", age: 49, sex: F}
+      lines:
+        - "k/c/o Hypothyroidism"
+        - "Rx"
+        - "Tab. Quembrolin 25 (Levothyroxine 25 mcg) — 1 OD empty stomach x 90 days"
+        - "Repeat TSH after 3 months"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_THYROID, condition: thyroid_disorder, kind: diagnosis, strength: explicit, anchor_text: "k/c/o Hypothyroidism"}
+tags: [stale_explicit, thyroid, old_document, decision_16]
+difficulty: hard
+notes: >-
+  A stale explicit Q_THYROID diagnosis. Q_THYROID asks "Do you have…", so any evidence older than
+  2 years is stale and caps the verdict at refer (Decision 16). The Rx is 3.7 years old. The
+  90-day course ended long ago, so it is not current medication: no Q_MEDS finding. Contrast with
+  the "ever" questions, where an old explicit diagnosis stays likely_non_disclosure (C004).

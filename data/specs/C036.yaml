@@ -1,0 +1,36 @@
+# Draft for Tanya's review (M3 batch 4). All data is synthetic. Not medical advice.
+case_id: C036
+split: test
+bucket: ambiguous
+proposal_date: 2026-11-06
+applicant: {age: 59, sex: M}
+declarations:
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_DIABETES, answer: "no"}
+documents:
+  - doc_id: C036-D1
+    doc_type: prescription
+    template: rx_clinic_a
+    render: pdf
+    date: 2026-10-12
+    content:
+      clinic: "Lakeview Family Clinic (invented)"
+      doctor: "Dr. R. Menon (invented), MBBS, MD (General Medicine)"
+      patient: {name: "Arun Kothari (invented)", age: 59, sex: M}
+      lines:
+        - "Follow-up visit"
+        - "BP: 126/80 mmHg"
+        - "Rx"
+        - "Tab. Clopidogrel 75 mg — 1 OD after lunch, continue"
+        - "Review after 3 months"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_MEDS, condition: regular_medication, kind: medication, strength: explicit, anchor_text: "1 OD after lunch, continue"}
+tags: [clopidogrel, q_meds_only, no_matching_question, high_ambiguity_drug]
+difficulty: medium
+notes: >-
+  Clopidogrel suggests a possible cardiac history, but no proposal-form question covers it
+  (drug map condition: null). Its only effect is an undisclosed regular medication -> Q_MEDS
+  finding only -> refer (§6.3 rule 3). BP 126/80 is normal.

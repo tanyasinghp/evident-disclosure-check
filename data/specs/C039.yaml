@@ -1,0 +1,35 @@
+# Draft for Tanya's review (M3 batch 4). All data is synthetic. Not medical advice.
+case_id: C039
+split: test
+bucket: numeric_gap
+proposal_date: 2026-10-31
+applicant: {age: 29, sex: F}
+declarations:
+  - {question_id: Q_THYROID, answer: "no"}
+documents:
+  - doc_id: C039-D1
+    doc_type: lab_report
+    template: lab_a
+    render: pdf
+    date: 2026-10-16
+    content:
+      lab: "Bluepeak Diagnostics (invented)"
+      address: "Shop 3, Maple Heights, Baner Road, Pune"
+      patient: {name: "Tanvi Joshi (invented)", age: 29, sex: F}
+      referred_by: "SELF"
+      tests:
+        - {test: "T3, Total", value: "2.6", unit: "ng/mL", ref_range: "0.8 - 2.0", flag: H}
+        - {test: "T4, Total", value: "15.8", unit: "µg/dL", ref_range: "5.1 - 14.1", flag: H}
+        - {test: "TSH (Ultrasensitive)", value: "0.08", unit: "µIU/mL", ref_range: "0.35 - 5.50", flag: L}
+      notes:
+        - "Thyroid Profile"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_THYROID, condition: thyroid_disorder, kind: lab, strength: numeric, anchor_text: "TSH (Ultrasensitive) 0.08"}
+tags: [numeric_only, low_tsh, hyperthyroid_side, lab_range_test, self_referred]
+difficulty: medium
+notes: >-
+  Low TSH (hyperthyroid side): 0.08 is below the printed lower limit 0.35 -> abnormal ->
+  numeric -> refer. T3 and T4 are high but have no thresholds in lab_thresholds.yaml. Tests that
+  the system handles the low side of a range, not only "above ULN".

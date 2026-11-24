@@ -1,0 +1,37 @@
+# Draft for Tanya's review (M3 batch 4). All data is synthetic. Not medical advice.
+case_id: C031
+split: test
+bucket: clean
+proposal_date: 2026-11-05
+applicant: {age: 37, sex: M}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
+documents:
+  - doc_id: C031-D1
+    doc_type: prescription
+    template: rx_clinic_a
+    render: pdf
+    date: 2026-10-19
+    content:
+      clinic: "Hillcrest Family Clinic (invented)"
+      doctor: "Dr. P. Banerjee (invented), MBBS, MD (General Medicine)"
+      patient: {name: "Siddharth Rane (invented)", age: 37, sex: M}
+      lines:
+        - "c/o fever with body ache x 3 days"
+        - "No k/c/o DM / HTN"
+        - "Denies smoking or alcohol"
+        - "BP: 122/78 mmHg"
+        - "Rx"
+        - "Tab. Paracetamol 650 mg — 1 TDS x 3 days"
+        - "Review if fever persists"
+expected:
+  verdict: clear
+  findings: []
+tags: [negation_trap, no_kco, denies_smoking, extraction_trap]
+difficulty: medium
+notes: >-
+  Extraction trap: negation. "No k/c/o DM / HTN" and "Denies smoking" mention the very conditions
+  asked about, but deny them -> no finding. A keyword extractor that matches "k/c/o DM" or
+  "smoking" would false-flag. BP 122/78 is normal; Paracetamol for 3 days is not regular. clear.

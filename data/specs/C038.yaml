@@ -1,0 +1,34 @@
+# Draft for Tanya's review (M3 batch 4). All data is synthetic. Not medical advice.
+case_id: C038
+split: dev
+bucket: drug_implied
+proposal_date: 2026-11-08
+applicant: {age: 34, sex: M}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+documents:
+  - doc_id: C038-D1
+    doc_type: prescription
+    template: rx_clinic_a
+    render: pdf
+    date: 2026-10-21
+    content:
+      clinic: "Hillcrest Family Clinic (invented)"
+      doctor: "Dr. P. Banerjee (invented), MBBS, MD (General Medicine)"
+      patient: {name: "Karan Mehta (invented)", age: 34, sex: M}
+      lines:
+        - "Rx"
+        - "Inj. Insulin Glargine 12 units — SC at bedtime, continue"
+        - "Glucometer readings to be maintained"
+        - "Review after 1 month"
+expected:
+  verdict: likely_non_disclosure
+  findings:
+    - {question_id: Q_DIABETES, condition: diabetes, kind: medication, strength: implied, anchor_text: "Insulin Glargine 12 units"}
+    - {question_id: Q_MEDS, condition: regular_medication, kind: medication, strength: explicit, anchor_text: "SC at bedtime, continue"}
+tags: [drug_implied, insulin, low_ambiguity, injection, q_meds]
+difficulty: easy
+notes: >-
+  Insulin is low ambiguity -> implies diabetes -> likely_non_disclosure (§6.3 rule 1). No written
+  diagnosis. Bedtime insulin marked "continue" is current regular medication -> Q_MEDS finding.

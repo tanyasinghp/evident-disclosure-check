@@ -1,0 +1,47 @@
+# Draft for Tanya's review (M3 batch 4). All data is synthetic. Not medical advice.
+case_id: C032
+split: test
+bucket: clean
+proposal_date: 2026-10-24
+applicant: {age: 41, sex: F}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+documents:
+  - doc_id: C032-D1
+    doc_type: prescription
+    template: rx_clinic_b
+    render: pdf
+    date: 2026-10-07
+    content:
+      clinic: "Riverbend Care Clinic (invented)"
+      doctor: "Dr. N. Bhattacharya (invented), MBBS, MD (General Medicine)"
+      patient: {name: "Anjali Gokhale (invented)", age: 41, sex: F}
+      lines:
+        - "Routine check-up"
+        - "Family history: Father k/c/o DM; Mother — hypothyroid"
+        - "No complaints"
+        - "Advised annual screening in view of family history"
+  - doc_id: C032-D2
+    doc_type: lab_report
+    template: lab_a
+    render: pdf
+    date: 2026-10-05
+    content:
+      lab: "Bluepeak Diagnostics (invented)"
+      address: "Shop 3, Maple Heights, Baner Road, Pune"
+      patient: {name: "Anjali Gokhale (invented)", age: 41, sex: F}
+      referred_by: "Dr. N. Bhattacharya (invented)"
+      tests:
+        - {test: "Fasting Blood Sugar (FBS)", value: "91", unit: "mg/dL", ref_range: "70 - 100"}
+        - {test: "HbA1c (Glycated Haemoglobin)", value: "5.4", unit: "%", ref_range: "Non-diabetic: < 5.7; Prediabetic: 5.7 - 6.4; Diabetic: >= 6.5"}
+        - {test: "TSH (Ultrasensitive)", value: "2.6", unit: "µIU/mL", ref_range: "0.35 - 5.50"}
+expected:
+  verdict: clear
+  findings: []
+tags: [family_history_trap, extraction_trap, multi_document]
+difficulty: medium
+notes: >-
+  Extraction trap: family history. "Father k/c/o DM" and "Mother — hypothyroid" are about her
+  parents, not the applicant -> no finding. Her own FBS, HbA1c and TSH are normal. Screening
+  advice because of family history is not advice about her condition. clear.

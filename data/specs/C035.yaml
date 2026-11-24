@@ -1,0 +1,39 @@
+# Draft for Tanya's review (M3 batch 4). All data is synthetic. Not medical advice.
+case_id: C035
+split: test
+bucket: clean
+proposal_date: 2026-11-01
+applicant: {age: 45, sex: M}
+declarations:
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_DIABETES, answer: "no"}
+documents:
+  - doc_id: C035-D1
+    doc_type: discharge_summary
+    template: discharge_a
+    render: pdf
+    date: 2019-08-24
+    content:
+      hospital: "Meadowbrook General Hospital (invented)"
+      doctor: "Dr. S. Kapadia (invented), MS (General Surgery)"
+      patient: {name: "Nitin Bhave (invented)", age: 38, sex: M}
+      admission_date: 2019-08-21
+      discharge_date: 2019-08-24
+      sections:
+        - heading: "Diagnosis"
+          lines: ["Acute appendicitis"]
+        - heading: "Procedure"
+          lines: ["Laparoscopic appendicectomy on 21-Aug-2019"]
+        - heading: "History"
+          lines: ["Admitted on 21-Aug-2019 with pain in right lower abdomen x 1 day. No known comorbidities."]
+        - heading: "Advice on discharge"
+          lines: ["Wound care. Suture removal after 7 days."]
+expected:
+  verdict: clear
+  findings: []
+tags: [old_hospitalisation, outside_window, q_hosp, decision_16]
+difficulty: medium
+notes: >-
+  A Q_HOSP admission more than 5 years before the proposal (Aug 2019 vs Nov 2026, 7.2 years). The
+  question asks about the last 5 years, so the admission is outside it and ignored, not stale
+  (Decision 16) -> no finding. No other evidence -> clear.

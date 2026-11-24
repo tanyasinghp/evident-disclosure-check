@@ -1,0 +1,36 @@
+# Draft for Tanya's review (M3 batch 4). All data is synthetic. Not medical advice.
+case_id: C040
+split: dev
+bucket: explicit_gap
+proposal_date: 2026-11-16
+applicant: {age: 50, sex: F}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+documents:
+  - doc_id: C040-D1
+    doc_type: prescription
+    template: rx_clinic_a
+    render: pdf
+    date: 2026-10-28
+    content:
+      clinic: "Palmgrove Clinic (invented)"
+      doctor: "Dr. K. Iyer (invented), MBBS"
+      patient: {name: "Meena Sathaye (invented)", age: 50, sex: F}
+      lines:
+        - "c/o burning feet x 2 months"
+        - "k/c/o T2DM x 2 years, on diet control"
+        - "No k/c/o HTN"
+        - "BP: 124/80 mmHg"
+        - "Advised foot care and regular sugar monitoring"
+expected:
+  verdict: likely_non_disclosure
+  findings:
+    - {question_id: Q_DIABETES, condition: diabetes, kind: diagnosis, strength: explicit, anchor_text: "k/c/o T2DM x 2 years, on diet control"}
+tags: [explicit, kco_shorthand, negation_trap, mixed_negated_and_real, extraction_trap]
+difficulty: hard
+notes: >-
+  A negated condition next to a real explicit gap for a different question, in the same document.
+  "k/c/o T2DM" is a known diagnosis -> explicit Q_DIABETES -> likely_non_disclosure. "No k/c/o HTN"
+  is negated -> no Q_HTN finding, and BP 124/80 is normal. An extractor that ignores negation adds
+  a false Q_HTN finding; one that over-applies negation misses the diabetes.
