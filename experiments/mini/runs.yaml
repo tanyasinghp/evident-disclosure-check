@@ -1,3 +1,14 @@
 # Which run directory feeds each report section. Written by run_mini.py.
-main: runs/mini_20261122-224558
-m1b: runs/mini_m1b_20261123-001611
+main: runs/mini_20261124-144038
+m1b: runs/mini_m1b_20261124-144643
+superseded:
+- experiment: main
+  run: runs/mini_20261122-224558
+  superseded_by: runs/mini_20261124-144038
+  reason: Re-run only to remove a real or near-real invented brand name from case
+    text (Decision 28); prompts unchanged.
+- experiment: m1b
+  run: runs/mini_m1b_20261123-001611
+  superseded_by: runs/mini_m1b_20261124-144643
+  reason: Re-run only to remove a real or near-real invented brand name from case
+    text (Decision 28); prompts unchanged.

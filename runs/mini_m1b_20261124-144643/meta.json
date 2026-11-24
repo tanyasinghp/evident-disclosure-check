@@ -1,0 +1,35 @@
+{
+  "experiment": "m1b",
+  "started_at": "2026-11-24T14:46:43",
+  "model": "qwen2.5:7b-instruct",
+  "ollama_version": "0.40.16",
+  "temperatures": [
+    0.2
+  ],
+  "k_runs": 5,
+  "base_seed": 42,
+  "num_ctx": 8192,
+  "git_commit": "b150290-dirty",
+  "prompts": {
+    "A": {
+      "file": "prompt.md",
+      "sha256": "720472ba2846"
+    },
+    "B": {
+      "file": "prompt_b.md",
+      "sha256": "ec6bf7b6262a"
+    }
+  },
+  "cases_sha256": "6b18108f3b2e",
+  "case_ids": [
+    "M1",
+    "M2",
+    "M2b",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7"
+  ],
+  "finished_at": "2026-11-24T14:56:12"
+}

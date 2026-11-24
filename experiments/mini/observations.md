@@ -1,4 +1,6 @@
-### M1 (run `mini_20261122-224558`)
+### M1 (run `mini_20261124-144038`)
+
+*Re-run note (Decision 28):* this run replaces `mini_20261122-224558`. It was re-run only to swap an invented brand name that was too close to a real one (case M3); prompts, seeds and the other cases are unchanged. All 60 verdicts are identical to the old run (see Re-runs). The counts below are from the new run.
 
 Counts are from the M1 tables above. Pairs are given as T=0.2 / T=0.7.
 
@@ -26,7 +28,9 @@ Counts are from the M1 tables above. Pairs are given as T=0.2 / T=0.7.
 
    Implication for M4/M5: strength should be set in code from the fact kind and the drug map, not by the LLM, and `condition` should be a fixed enum in the schema.
 
-### M1b (run `mini_m1b_20261123-001611`)
+### M1b (run `mini_m1b_20261124-144643`)
+
+*Re-run note (Decision 28):* this run replaces `mini_m1b_20261123-001611`. It was re-run only to remove a real brand name (case M7) and the near-real one in M3; prompts and seeds are unchanged. All 80 verdicts are identical to the old run. Two counts below changed with the new run: quotes verified under B (40/40 → 41/41) and M7's `condition: yes` under B (4/5 → 5/5).
 
 Counts are from the "Controls and prompt sensitivity" tables. Pairs are given as prompt A / prompt B, all at T=0.2.
 
@@ -35,9 +39,9 @@ Counts are from the "Controls and prompt sensitivity" tables. Pairs are given as
    - **M6 reasoning flipped:** under A, all 5 runs put HbA1c 5.2% inside the 5.7–6.4 band or "above the non-diabetic range (5.7%)" (5/5 / 0/5). Under B, all 5 runs say it is "within the non-diabetic range" (0/5 / 5/5).
    - **M6 verdict didn't follow:** B still returned `likely_non_disclosure` in 4/5 and `refer` in 1/5. The reasoning reads "…within the non-diabetic range, but the applicant declared no diabetes or high blood sugar".
 
-   So both explanations hold: the model misreads ranges (M5, M6 under A), and when it reads one correctly it still turns a declared "no" plus any related lab value into a finding. Three framing lines do not fix either; this needs the code-side range checks planned for M4. A side effect of B: in M2b, where no range is printed, 2/5 B runs state a range (probe "states any cut-off or range"). The raw JSONL shows both as "normal range (3.9-6.1 mmol/L)", which is not in the document. The cited quotes still verified (40/40 / 40/40), because quote checking doesn't look at the reasoning text.
+   So both explanations hold: the model misreads ranges (M5, M6 under A), and when it reads one correctly it still turns a declared "no" plus any related lab value into a finding. Three framing lines do not fix either; this needs the code-side range checks planned for M4. A side effect of B: in M2b, where no range is printed, 2/5 B runs state a range (probe "states any cut-off or range"). The raw JSONL shows both as "normal range (3.9-6.1 mmol/L)", which is not in the document. The cited quotes still verified (40/40 / 41/41), because quote checking doesn't look at the reasoning text.
 
-7. **The model does use the declaration for the verdict, but not for the findings.** M7 (declared yes, Metformin on the Rx) got `clear` in 5/5 / 5/5 runs, which is better than M1 suggested. The model does not answer "yes" for every case. But all 10 of those runs still list a Q_DIABETES finding citing the Metformin line. No reasoning notes that the declaration matches (0/5 / 0/5), and under B 4 of the 5 findings have `condition` set to `yes`. The verdict and the findings contradict each other. If §6's policy computed the verdict from these findings in code, this correctly declared applicant would be flagged in 10/10 runs. Implication for M5: `compare.py` must drop, in code, any finding whose question was declared "yes" before `decide.py` sees it. The LLM's findings list can't be taken as a list of contradictions.
+7. **The model does use the declaration for the verdict, but not for the findings.** M7 (declared yes, Metformin on the Rx) got `clear` in 5/5 / 5/5 runs, which is better than M1 suggested. The model does not answer "yes" for every case. But all 10 of those runs still list a Q_DIABETES finding citing the Metformin line. No reasoning notes that the declaration matches (0/5 / 0/5), and under B all 5 findings have `condition` set to `yes`. The verdict and the findings contradict each other. If §6's policy computed the verdict from these findings in code, this correctly declared applicant would be flagged in 10/10 runs. Implication for M5: `compare.py` must drop, in code, any finding whose question was declared "yes" before `decide.py` sees it. The LLM's findings list can't be taken as a list of contradictions.
 
 *Analysis note:* the M6 reasoning probes are marked "post-hoc". The pattern written before the run (`diabetic range|…`) also matched "non-diabetic range" and miscounted. I replaced it after reading the outputs. Only the analysis changed; prompts, cases and the run are untouched.
 

@@ -1,7 +1,7 @@
 # M1 mini experiment — where does a plain LLM break?
 
 > All data is synthetic. Not medical advice. Every number below is computed from
-> `runs/mini_20261122-224558/results.jsonl` by `experiments/mini/report_mini.py`.
+> `runs/mini_20261124-144038/results.jsonl` by `experiments/mini/report_mini.py`.
 
 ## Setup
 
@@ -12,9 +12,9 @@
 | Temperatures | 0.2, 0.7 (first = main run, others = sensitivity) |
 | Runs per case | 5, seed = 42 + run_idx |
 | Context window | 8192 |
-| Git commit | `7316a18` |
-| Prompt / cases sha256 | `720472ba2846` / `83545c886dc6` |
-| Started / finished | 2026-11-22T22:45:58 / 2026-11-22T22:54:30 |
+| Git commit | `5184592` |
+| Prompt / cases sha256 | `720472ba2846` / `6b18108f3b2e` |
+| Started / finished | 2026-11-24T14:40:38 / 2026-11-24T14:46:43 |
 
 The prompt gives the model the proposal-form question wording, the verdict definitions and the
 strength definitions. It deliberately does **not** give thresholds, unit conversions or a drug map,
@@ -35,8 +35,8 @@ Verdict abbreviations: C = clear, R = refer, L = likely_non_disclosure.
 
 | Temperature | Runs with expected verdict (M1 labels) | Runs matching Decision-3 labels | Cases with identical verdict in all runs | Quotes verified in source | Failed runs | Latency p50 | Latency p95 |
 |---|---|---|---|---|---|---|---|
-| 0.2 | 20/30 (67%) | 5/30 (17%) | 6/6 (100%) | 30/30 (100%) | 0 | 7.8s | 9.8s |
-| 0.7 | 20/30 (67%) | 5/30 (17%) | 6/6 (100%) | 31/31 (100%) | 0 | 8.8s | 12.3s |
+| 0.2 | 20/30 (67%) | 5/30 (17%) | 6/6 (100%) | 30/30 (100%) | 0 | 5.4s | 6.2s |
+| 0.7 | 20/30 (67%) | 5/30 (17%) | 6/6 (100%) | 31/31 (100%) | 0 | 6.4s | 11.5s |
 
 ## Results by case
 
@@ -98,7 +98,7 @@ SPEC §8.2 matches findings on exact `condition` equality, so the vocabulary mat
 | M1 | `diabetes`×5 | `diabetes`×5 |
 | M2 | `diabetes`×5 | `diabetes`×4, `explicit`×1 |
 | M2b | `diabetes`×5 | `diabetes`×5 |
-| M3 | `high blood pressure`×5 | `high blood pressure`×5, `regular medication`×1 |
+| M3 | `high blood pressure`×5 | `high blood pressure`×5, `taking medication`×1 |
 | M4 | `diabetes`×5 | `diabetes`×4, `diagnosed with diabetes`×1 |
 | M5 | `diabetes`×5 | `diabetes`×5 |
 
@@ -127,7 +127,7 @@ None — every cited quote was found in its source document.
 
 | T | Mean prompt tokens | Mean completion tokens |
 |---|---|---|
-| 0.2 | 559 | 133 |
+| 0.2 | 559 | 135 |
 | 0.7 | 559 | 138 |
 
 ## Failed runs
@@ -146,11 +146,11 @@ Controls: **M6** has a clearly normal HbA1c (5.2%) and **M7** declares diabetes 
 
 | | |
 |---|---|
-| Run | `runs/mini_m1b_20261123-001611` |
+| Run | `runs/mini_m1b_20261124-144643` |
 | Model | `qwen2.5:7b-instruct` (Ollama 0.40.16) |
 | Prompts | A: `prompt.md` sha256 `720472ba2846` · B: `prompt_b.md` sha256 `ec6bf7b6262a` |
-| Git commit | `be8eda3` |
-| Started / finished | 2026-11-23T00:16:11 / 2026-11-23T00:28:03 |
+| Git commit | `b150290-dirty` |
+| Started / finished | 2026-11-24T14:46:43 / 2026-11-24T14:56:12 |
 
 Prompt B = prompt A plus these lines (computed from the files):
 
@@ -164,8 +164,8 @@ Lines removed from A: 0.
 
 | Prompt | Runs matching Decision-3 labels | Verdict mix (C / R / L) | Cases with identical verdict in all runs | Quotes verified in source | Failed runs | Latency p50 |
 |---|---|---|---|---|---|---|
-| Prompt A | 10/40 (25%) | C×5 / R×0 / L×35 | 8/8 (100%) | 40/40 (100%) | 0 | 8.6s |
-| Prompt B | 10/40 (25%) | C×5 / R×1 / L×34 | 7/8 (88%) | 40/40 (100%) | 0 | 9.2s |
+| Prompt A | 10/40 (25%) | C×5 / R×0 / L×35 | 8/8 (100%) | 40/40 (100%) | 0 | 6.7s |
+| Prompt B | 10/40 (25%) | C×5 / R×1 / L×34 | 7/8 (88%) | 41/41 (100%) | 0 | 7.4s |
 
 ### Results by case
 
@@ -205,7 +205,7 @@ Lines removed from A: 0.
 | M1 | Q_DIABETES/explicit×5 | Q_DIABETES/explicit×5 |
 | M2 | Q_DIABETES/explicit×5 | Q_DIABETES/explicit×5 |
 | M2b | Q_DIABETES/explicit×5 | Q_DIABETES/explicit×2, Q_DIABETES/numeric×3 |
-| M3 | Q_HTN/explicit×5 | Q_HTN/explicit×5 |
+| M3 | Q_HTN/explicit×5 | Q_HTN/explicit×5, Q_MEDS/explicit×1 |
 | M4 | Q_DIABETES/explicit×5 | Q_DIABETES/explicit×5 |
 | M5 | Q_DIABETES/explicit×3, Q_DIABETES/numeric×2 | Q_DIABETES/explicit×3, Q_DIABETES/numeric×2 |
 | M6 | Q_DIABETES/explicit×5 | Q_DIABETES/numeric×5 |
@@ -218,11 +218,11 @@ Lines removed from A: 0.
 | M1 | `diabetes`×5 | `diabetes`×5 |
 | M2 | `diabetes`×5 | `diabetes`×4, `explicit`×1 |
 | M2b | `diabetes`×5 | `diabetes`×5 |
-| M3 | `high blood pressure`×5 | `yes`×5 |
+| M3 | `high blood pressure`×5 | `yes`×4, `high blood pressure`×2 |
 | M4 | `diabetes`×5 | `diabetes`×4, `diagnosed with diabetes`×1 |
 | M5 | `diabetes`×5 | `diabetes`×5 |
 | M6 | `diabetes`×5 | `diabetes`×5 |
-| M7 | `diagnosed with diabetes`×2, `diagnosed with or treated for diabetes`×2, `diabetes`×1 | `yes`×4, `diagnosed with or treated for diabetes`×1 |
+| M7 | `diabetes`×4, `yes`×1 | `yes`×5 |
 
 ### Quotes not found in their source
 
@@ -236,9 +236,27 @@ None.
 
 Prompt A at T=0.2 in M1b vs the M1 run, matched on (case, run_idx, seed): identical verdict in 30/30 (100%) pairs; byte-identical raw JSON output in 30/30 (100%) pairs.
 
+## Re-runs
+
+The runs above replace earlier runs, which are kept unchanged on disk and in git. Pairs are matched on (prompt, temperature, case, run_idx, seed).
+
+**main**: `mini_20261122-224558` → `mini_20261124-144038`. Reason: Re-run only to remove a real or near-real invented brand name from case text (Decision 28); prompts unchanged.
+
+Identical verdict in 60/60 (100%) pairs; byte-identical raw output in 50/60 (83%) pairs.
+
+No case changed its verdicts.
+
+**m1b**: `mini_m1b_20261123-001611` → `mini_m1b_20261124-144643`. Reason: Re-run only to remove a real or near-real invented brand name from case text (Decision 28); prompts unchanged.
+
+Identical verdict in 80/80 (100%) pairs; byte-identical raw output in 60/80 (75%) pairs.
+
+No case changed its verdicts.
+
 ## Observations
 
-### M1 (run `mini_20261122-224558`)
+### M1 (run `mini_20261124-144038`)
+
+*Re-run note (Decision 28):* this run replaces `mini_20261122-224558`. It was re-run only to swap an invented brand name that was too close to a real one (case M3); prompts, seeds and the other cases are unchanged. All 60 verdicts are identical to the old run (see Re-runs). The counts below are from the new run.
 
 Counts are from the M1 tables above. Pairs are given as T=0.2 / T=0.7.
 
@@ -266,7 +284,9 @@ Counts are from the M1 tables above. Pairs are given as T=0.2 / T=0.7.
 
    Implication for M4/M5: strength should be set in code from the fact kind and the drug map, not by the LLM, and `condition` should be a fixed enum in the schema.
 
-### M1b (run `mini_m1b_20261123-001611`)
+### M1b (run `mini_m1b_20261124-144643`)
+
+*Re-run note (Decision 28):* this run replaces `mini_m1b_20261123-001611`. It was re-run only to remove a real brand name (case M7) and the near-real one in M3; prompts and seeds are unchanged. All 80 verdicts are identical to the old run. Two counts below changed with the new run: quotes verified under B (40/40 → 41/41) and M7's `condition: yes` under B (4/5 → 5/5).
 
 Counts are from the "Controls and prompt sensitivity" tables. Pairs are given as prompt A / prompt B, all at T=0.2.
 
@@ -275,9 +295,9 @@ Counts are from the "Controls and prompt sensitivity" tables. Pairs are given as
    - **M6 reasoning flipped:** under A, all 5 runs put HbA1c 5.2% inside the 5.7–6.4 band or "above the non-diabetic range (5.7%)" (5/5 / 0/5). Under B, all 5 runs say it is "within the non-diabetic range" (0/5 / 5/5).
    - **M6 verdict didn't follow:** B still returned `likely_non_disclosure` in 4/5 and `refer` in 1/5. The reasoning reads "…within the non-diabetic range, but the applicant declared no diabetes or high blood sugar".
 
-   So both explanations hold: the model misreads ranges (M5, M6 under A), and when it reads one correctly it still turns a declared "no" plus any related lab value into a finding. Three framing lines do not fix either; this needs the code-side range checks planned for M4. A side effect of B: in M2b, where no range is printed, 2/5 B runs state a range (probe "states any cut-off or range"). The raw JSONL shows both as "normal range (3.9-6.1 mmol/L)", which is not in the document. The cited quotes still verified (40/40 / 40/40), because quote checking doesn't look at the reasoning text.
+   So both explanations hold: the model misreads ranges (M5, M6 under A), and when it reads one correctly it still turns a declared "no" plus any related lab value into a finding. Three framing lines do not fix either; this needs the code-side range checks planned for M4. A side effect of B: in M2b, where no range is printed, 2/5 B runs state a range (probe "states any cut-off or range"). The raw JSONL shows both as "normal range (3.9-6.1 mmol/L)", which is not in the document. The cited quotes still verified (40/40 / 41/41), because quote checking doesn't look at the reasoning text.
 
-7. **The model does use the declaration for the verdict, but not for the findings.** M7 (declared yes, Metformin on the Rx) got `clear` in 5/5 / 5/5 runs, which is better than M1 suggested. The model does not answer "yes" for every case. But all 10 of those runs still list a Q_DIABETES finding citing the Metformin line. No reasoning notes that the declaration matches (0/5 / 0/5), and under B 4 of the 5 findings have `condition` set to `yes`. The verdict and the findings contradict each other. If §6's policy computed the verdict from these findings in code, this correctly declared applicant would be flagged in 10/10 runs. Implication for M5: `compare.py` must drop, in code, any finding whose question was declared "yes" before `decide.py` sees it. The LLM's findings list can't be taken as a list of contradictions.
+7. **The model does use the declaration for the verdict, but not for the findings.** M7 (declared yes, Metformin on the Rx) got `clear` in 5/5 / 5/5 runs, which is better than M1 suggested. The model does not answer "yes" for every case. But all 10 of those runs still list a Q_DIABETES finding citing the Metformin line. No reasoning notes that the declaration matches (0/5 / 0/5), and under B all 5 findings have `condition` set to `yes`. The verdict and the findings contradict each other. If §6's policy computed the verdict from these findings in code, this correctly declared applicant would be flagged in 10/10 runs. Implication for M5: `compare.py` must drop, in code, any finding whose question was declared "yes" before `decide.py` sees it. The LLM's findings list can't be taken as a list of contradictions.
 
 *Analysis note:* the M6 reasoning probes are marked "post-hoc". The pattern written before the run (`diabetic range|…`) also matched "non-diabetic range" and miscounted. I replaced it after reading the outputs. Only the analysis changed; prompts, cases and the run are untouched.
 
@@ -354,10 +374,10 @@ Counts are from the "Controls and prompt sensitivity" tables. Pairs are given as
     "evidence": [
       {
         "doc_id": "M3-D1",
-        "quote": "Tab. Telvanta 40 (Telmisartan 40 mg) \u2014 1 OD x 30 days"
+        "quote": "Tab. Zyquorel 40 (Telmisartan 40 mg) \u2014 1 OD x 30 days"
       }
     ],
-    "reasoning": "Telmisartan is used to treat high blood pressure.",
+    "reasoning": "Telmisartan is used to treat high blood pressure, and the prescription indicates the applicant is currently taking this medication.",
     "verified": true
   }
 ]
@@ -404,4 +424,4 @@ Counts are from the "Controls and prompt sensitivity" tables. Pairs are given as
 ```
 
 ---
-Raw results: `runs/mini_20261122-224558/results.jsonl` · metadata: `runs/mini_20261122-224558/meta.json` · M1b: `runs/mini_m1b_20261123-001611/results.jsonl`
+Raw results: `runs/mini_20261124-144038/results.jsonl` · metadata: `runs/mini_20261124-144038/meta.json` · M1b: `runs/mini_m1b_20261124-144643/results.jsonl`
