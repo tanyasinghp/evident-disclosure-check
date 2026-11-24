@@ -1,6 +1,6 @@
 # Draft for Tanya's review (M3 batch 4). All data is synthetic. Not medical advice.
 case_id: C032
-split: test
+split: dev
 bucket: clean
 proposal_date: 2026-10-24
 applicant: {age: 41, sex: F}

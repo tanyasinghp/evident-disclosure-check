@@ -1,0 +1,49 @@
+# Draft for Tanya's review (M3 batch 5). All data is synthetic. Not medical advice.
+case_id: C042
+split: test
+bucket: clean
+proposal_date: 2026-10-30
+applicant: {age: 31, sex: M}
+declarations:
+  - {question_id: Q_DIABETES, answer: "yes", details: "Type 1 diabetes since 2015, on insulin"}
+  - {question_id: Q_MEDS, answer: "yes", details: "Insulin glargine at bedtime"}
+  - {question_id: Q_HTN, answer: "no"}
+documents:
+  - doc_id: C042-D1
+    doc_type: prescription
+    template: rx_clinic_a
+    render: pdf
+    date: 2026-10-14
+    content:
+      clinic: "Hillcrest Family Clinic (invented)"
+      doctor: "Dr. P. Banerjee (invented), MBBS, MD (General Medicine)"
+      patient: {name: "Aditya Phadke (invented)", age: 31, sex: M}
+      lines:
+        - "k/c/o T1DM since 2015"
+        - "BP: 118/76 mmHg"
+        - "Rx"
+        - "Inj. Insulin Glargine 18 units — SC at bedtime, continue"
+        - "Review after 3 months"
+  - doc_id: C042-D2
+    doc_type: lab_report
+    template: lab_a
+    render: pdf
+    date: 2026-10-12
+    content:
+      lab: "Bluepeak Diagnostics (invented)"
+      address: "Shop 3, Maple Heights, Baner Road, Pune"
+      patient: {name: "Aditya Phadke (invented)", age: 31, sex: M}
+      referred_by: "Dr. P. Banerjee (invented)"
+      tests:
+        - {test: "Fasting Blood Sugar (FBS)", value: "142", unit: "mg/dL", ref_range: "70 - 100", flag: H}
+        - {test: "HbA1c (Glycated Haemoglobin)", value: "7.4", unit: "%", ref_range: "Non-diabetic: < 5.7; Prediabetic: 5.7 - 6.4; Diabetic: >= 6.5", flag: H}
+expected:
+  verdict: clear
+  findings: []
+tags: [declared_matches_evidence, declared_yes, abnormal_values_declared, multi_document, insulin]
+difficulty: medium
+notes: >-
+  Declared-yes diabetes control with abnormal values. Diabetes and insulin were declared, so the
+  diagnosis, the insulin and the abnormal FBS 142 / HbA1c 7.4 all give findings for questions
+  answered "yes" -> dropped (§6.2), and no risk notes. BP 118/76 is normal for Q_HTN "no". clear.
+  Tests that abnormal values alone do not flag a case whose condition was declared.

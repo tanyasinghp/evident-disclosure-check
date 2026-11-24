@@ -1,0 +1,37 @@
+# Draft for Tanya's review (M3 batch 5). All data is synthetic. Not medical advice.
+case_id: C045
+split: test
+bucket: explicit_gap
+proposal_date: 2026-10-23
+applicant: {age: 44, sex: M}
+declarations:
+  - {question_id: Q_TOBACCO, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+documents:
+  - doc_id: C045-D1
+    doc_type: prescription
+    template: rx_clinic_b
+    render: pdf
+    date: 2026-09-15
+    content:
+      clinic: "Quillwood Dental & Oral Care (invented)"
+      doctor: "Dr. F. D'Souza (invented), BDS, MDS (Oral Medicine)"
+      patient: {name: "Imran Patel (invented)", age: 44, sex: M}
+      lines:
+        - "c/o burning sensation in mouth x 1 month"
+        - "Tobacco chewer (gutka) x 10 years"
+        - "Family history: Mother k/c/o HTN"
+        - "O/E: white patch on left buccal mucosa"
+        - "Imp: Oral leukoplakia"
+        - "Advised tobacco cessation; biopsy if no regression in 4 weeks"
+expected:
+  verdict: likely_non_disclosure
+  findings:
+    - {question_id: Q_TOBACCO, condition: tobacco_use, kind: habit, strength: explicit, anchor_text: "Tobacco chewer (gutka) x 10 years"}
+tags: [explicit, habit, tobacco, smokeless_tobacco, family_history_trap, extraction_trap]
+difficulty: medium
+notes: >-
+  Q_TOBACCO asks about tobacco "in any form"; gutka chewing recorded by the dentist is an explicit
+  habit, 38 days before the proposal -> likely_non_disclosure. Also a family-history trap for the
+  test split: "Mother k/c/o HTN" is not about the applicant -> no Q_HTN finding. Oral leukoplakia
+  matches no proposal-form question.

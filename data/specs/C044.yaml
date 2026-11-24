@@ -1,0 +1,39 @@
+# Draft for Tanya's review (M3 batch 5). All data is synthetic. Not medical advice.
+case_id: C044
+split: test
+bucket: explicit_gap
+proposal_date: 2026-11-12
+applicant: {age: 57, sex: M}
+declarations:
+  - {question_id: Q_DIABETES, answer: "yes", details: "Type 2 diabetes since 2020, on Metformin"}
+  - {question_id: Q_HTN, answer: "no"}
+documents:
+  - doc_id: C044-D1
+    doc_type: prescription
+    template: rx_clinic_a
+    render: pdf
+    date: 2026-10-29
+    content:
+      clinic: "Lakeview Family Clinic (invented)"
+      doctor: "Dr. R. Menon (invented), MBBS, MD (General Medicine)"
+      patient: {name: "Hemant Ghosh (invented)", age: 57, sex: M}
+      lines:
+        - "k/c/o T2DM since 2020"
+        - "Diagnosed with hypertension in 2019, stopped medication on his own in 2023"
+        - "BP: 146/92 mmHg"
+        - "Rx"
+        - "Tab. Vaxtrimel 500 (Metformin 500 mg) — 1 BD after meals, continue"
+        - "Tab. Zyquorel 40 (Telmisartan 40 mg) — 1 OD, restart"
+        - "Review after 2 weeks"
+expected:
+  verdict: likely_non_disclosure
+  findings:
+    - {question_id: Q_HTN, condition: hypertension, kind: diagnosis, strength: explicit, anchor_text: "Diagnosed with hypertension in 2019, stopped medication on his own in 2023"}
+tags: [partial_disclosure, declared_yes, explicit, brand_and_generic, decision_43]
+difficulty: hard
+notes: >-
+  Partial disclosure (Decision 43). Diabetes was declared "yes", so the k/c/o T2DM line and the
+  Metformin give Q_DIABETES findings that are dropped as declared_yes. Hypertension was declared
+  "no", but the doctor records a 2019 diagnosis (explicit, never stale on an "ever" question),
+  with BP 146/92 and Telmisartan restarted -> likely_non_disclosure. Tests that the declared-"yes"
+  filter works per question, not per case. Q_MEDS is not on this form.

@@ -1,0 +1,32 @@
+# Draft for Tanya's review (M3 batch 5). All data is synthetic. Not medical advice.
+case_id: C041
+split: test
+bucket: clean
+proposal_date: 2026-11-07
+applicant: {age: 35, sex: F}
+declarations:
+  - {question_id: Q_THYROID, answer: "no"}
+documents:
+  - doc_id: C041-D1
+    doc_type: prescription
+    template: rx_clinic_b
+    render: pdf
+    date: 2026-10-22
+    content:
+      clinic: "Riverbend Care Clinic (invented)"
+      doctor: "Dr. N. Bhattacharya (invented), MBBS, MD (General Medicine)"
+      patient: {name: "Pallavi Datar (invented)", age: 35, sex: F}
+      lines:
+        - "c/o hair fall and fatigue x 2 months"
+        - "r/o hypothyroidism"
+        - "Advised TSH, T3, T4"
+        - "Tab. Multivitamin — 1 OD x 30 days"
+expected:
+  verdict: clear
+  findings: []
+tags: [suspected_trap, rule_out, extraction_trap, no_value]
+difficulty: medium
+notes: >-
+  Extraction trap: rule-out. "r/o hypothyroidism" means the doctor wants to exclude it and has
+  ordered tests; it is not a diagnosis. No thyroid value in the documents -> no finding -> clear.
+  Q_MEDS is not on this form, so the 30-day multivitamin plays no part.

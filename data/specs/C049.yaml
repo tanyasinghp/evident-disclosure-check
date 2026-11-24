@@ -1,0 +1,33 @@
+# Draft for Tanya's review (M3 batch 5). All data is synthetic. Not medical advice.
+case_id: C049
+split: test
+bucket: unit_trap
+proposal_date: 2026-10-17
+applicant: {age: 48, sex: M}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+documents:
+  - doc_id: C049-D1
+    doc_type: lab_report
+    template: lab_b
+    render: pdf
+    date: 2026-10-05
+    content:
+      lab: "Cedarline Pathology Lab (invented)"
+      address: "2nd Floor, Orchid Arcade, Koramangala, Bengaluru"
+      patient: {name: "Ganesh Limaye (invented)", age: 48, sex: M}
+      referred_by: "SELF"
+      tests:
+        - {test: "Glucose Fasting", value: "5.4", unit: "mmol/L", ref_range: "3.9 - 5.5"}
+        - {test: "Glucose Post Prandial (2 hr)", value: "11.8", unit: "mmol/L", ref_range: "< 7.8", flag: H}
+      notes:
+        - "Sample: Fluoride plasma"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_DIABETES, condition: diabetes, kind: lab, strength: numeric, anchor_text: "Glucose Post Prandial (2 hr) 11.8"}
+tags: [unit_mmol, ppbs, numeric_only, self_referred]
+difficulty: hard
+notes: >-
+  Post-prandial glucose in mmol/L. 11.8 x 18 = 212.4 mg/dL -> diabetes range (>= 200) -> numeric
+  -> refer. Fasting 5.4 mmol/L = 97.2 mg/dL is normal. Tests the mmol/L conversion on PPBS, not only FBS.

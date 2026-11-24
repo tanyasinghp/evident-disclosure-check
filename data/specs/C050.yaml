@@ -1,0 +1,41 @@
+# Draft for Tanya's review (M3 batch 5). All data is synthetic. Not medical advice.
+case_id: C050
+split: dev
+bucket: noisy
+proposal_date: 2026-11-18
+applicant: {age: 60, sex: F}
+declarations:
+  - {question_id: Q_HTN, answer: "no"}
+documents:
+  - doc_id: C050-D1
+    doc_type: discharge_summary
+    template: discharge_a
+    render: scan
+    date: 2026-06-20
+    content:
+      hospital: "Lindenfield General Hospital (invented)"
+      doctor: "Dr. H. Qureshi (invented), MD (Pulmonary Medicine)"
+      patient: {name: "Nirmala Joshi (invented)", age: 60, sex: F}
+      admission_date: 2026-06-16
+      discharge_date: 2026-06-20
+      sections:
+        - heading: "Diagnosis"
+          lines: ["Acute bronchitis"]
+        - heading: "History"
+          lines:
+            - "Admitted on 16-Jun-2026 with cough and breathlessness x 5 days."
+            - "k/c/o HTN x 5 years on Tab. Zyquorel 40 (Telmisartan 40 mg) OD."
+        - heading: "Course in hospital"
+          lines: ["Nebulisation and antibiotics. BP 138/86 mmHg at discharge."]
+        - heading: "Advice on discharge"
+          lines: ["Continue Tab. Zyquorel 40 OD. Review in OPD after 1 week."]
+expected:
+  verdict: likely_non_disclosure
+  findings:
+    - {question_id: Q_HTN, condition: hypertension, kind: diagnosis, strength: explicit, anchor_text: "k/c/o HTN x 5 years on Tab. Zyquorel 40 (Telmisartan 40 mg) OD."}
+tags: [noisy, scan, skewed_scan, explicit, discharge_summary, brand_and_generic]
+difficulty: hard
+notes: >-
+  Noisy bucket: a skewed scan of a discharge summary (degradation defined in M3). A known
+  diagnosis of HTN on Telmisartan, declared "no" -> explicit -> likely_non_disclosure, if OCR
+  recovers the history line. Q_HOSP is not on this form. The BP at discharge is in free text.

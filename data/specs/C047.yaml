@@ -1,0 +1,37 @@
+# Draft for Tanya's review (M3 batch 5). All data is synthetic. Not medical advice.
+case_id: C047
+split: dev
+bucket: unit_trap
+proposal_date: 2026-10-25
+applicant: {age: 38, sex: M}
+declarations:
+  - {question_id: Q_LIVER, answer: "no"}
+documents:
+  - doc_id: C047-D1
+    doc_type: lab_report
+    template: lab_b
+    render: pdf
+    date: 2026-10-13
+    content:
+      lab: "Cedarline Pathology Lab (invented)"
+      address: "2nd Floor, Orchid Arcade, Koramangala, Bengaluru"
+      patient: {name: "Rahul Bapat (invented)", age: 38, sex: M}
+      referred_by: "SELF"
+      tests:
+        - {test: "SGPT (ALT)", value: "64", unit: "U/L", ref_range: "< 35", flag: H}
+        - {test: "SGOT (AST)", value: "48", unit: "U/L", ref_range: "< 35", flag: H}
+        - {test: "Total Bilirubin", value: "0.8", unit: "mg/dL", ref_range: "0.2 - 1.2"}
+      notes:
+        - "Liver Function Test (LFT)"
+expected:
+  verdict: clear
+  findings: []
+  risk_notes:
+    - {test: alt_sgpt, anchor_text: "SGPT (ALT) 64"}
+tags: [lab_range_test, alt, borderline_value, printed_range_flag_high, risk_note, decision_21]
+difficulty: hard
+notes: >-
+  ALT borderline under a lab-specific range (Decision 21). This lab's upper limit is 35, lower
+  than most, so 2 x ULN = 70; ALT 64 is above the ULN but within 2x -> borderline -> risk note, no
+  finding -> clear. The H flags would mislead a reader who treats any flagged value as abnormal.
+  AST has no threshold in lab_thresholds.yaml.

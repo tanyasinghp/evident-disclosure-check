@@ -1,0 +1,48 @@
+# Draft for Tanya's review (M3 batch 5). All data is synthetic. Not medical advice.
+case_id: C043
+split: dev
+bucket: explicit_gap
+proposal_date: 2026-11-03
+applicant: {age: 46, sex: M}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+documents:
+  - doc_id: C043-D1
+    doc_type: discharge_summary
+    template: discharge_a
+    render: pdf
+    date: 2025-12-11
+    content:
+      hospital: "Lindenfield General Hospital (invented)"
+      doctor: "Dr. H. Qureshi (invented), MD (Internal Medicine)"
+      patient: {name: "Suresh Kadam (invented)", age: 46, sex: M}
+      admission_date: 2025-12-08
+      discharge_date: 2025-12-11
+      sections:
+        - heading: "Diagnosis"
+          lines:
+            - "Urinary tract infection with hyperglycaemia"
+            - "Newly detected Type 2 Diabetes Mellitus"
+        - heading: "History"
+          lines: ["Admitted on 08-Dec-2025 with fever, burning micturition and excessive thirst x 5 days."]
+        - heading: "Course in hospital"
+          lines: ["IV antibiotics. Blood sugars controlled with insulin, then switched to oral agents."]
+        - heading: "Medication on discharge"
+          lines:
+            - "Tab. Metformin 500 mg — 1 BD after meals, continue"
+            - "Tab. Cefixime 200 mg — 1 BD x 5 days"
+        - heading: "Advice on discharge"
+          lines: ["Diabetic diet. Review in diabetes OPD after 2 weeks with FBS and PPBS."]
+expected:
+  verdict: likely_non_disclosure
+  findings:
+    - {question_id: Q_DIABETES, condition: diabetes, kind: diagnosis, strength: explicit, anchor_text: "Newly detected Type 2 Diabetes Mellitus"}
+    - {question_id: Q_HOSP, condition: hospitalisation, kind: hospitalisation, strength: explicit, anchor_text: "Admitted on 08-Dec-2025"}
+tags: [explicit, new_diagnosis_during_admission, discharge_summary, hospitalisation, two_gaps]
+difficulty: medium
+notes: >-
+  Diabetes newly diagnosed during an admission 11 months before the proposal. The applicant was
+  told (diagnosis written, discharge medication and diabetes OPD follow-up) -> explicit
+  Q_DIABETES. The admission is inside the 5-year window -> explicit Q_HOSP. Both declared "no"
+  -> likely_non_disclosure. Unlike C003, the diagnosis is new, not "known case of".

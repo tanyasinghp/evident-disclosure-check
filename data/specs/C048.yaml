@@ -1,0 +1,33 @@
+# Draft for Tanya's review (M3 batch 5). All data is synthetic. Not medical advice.
+case_id: C048
+split: test
+bucket: unit_trap
+proposal_date: 2026-11-02
+applicant: {age: 55, sex: F}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+documents:
+  - doc_id: C048-D1
+    doc_type: lab_report
+    template: lab_c
+    render: pdf
+    date: 2026-10-19
+    content:
+      lab: "Northgate Clinical Labs (invented)"
+      address: "Plot 22, MIDC Road, Nagpur"
+      patient: {name: "Usha Ranade (invented)", age: 55, sex: F}
+      referred_by: "SELF"
+      tests:
+        - {test: "HbA1c (IFCC)", value: "58", unit: "mmol/mol", ref_range: "< 39", flag: H}
+      notes:
+        - "Method: HPLC, IFCC-standardised"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_DIABETES, condition: diabetes, kind: lab, strength: numeric, anchor_text: "HbA1c (IFCC) 58"}
+tags: [unit_mmol_mol, hba1c_ifcc, numeric_only, self_referred]
+difficulty: hard
+notes: >-
+  HbA1c in mmol/mol, abnormal side. 58 / 10.929 + 2.15 = 7.46% -> diabetes range -> numeric ->
+  refer. Pairs with C013 (44 mmol/mol = 6.18%, borderline -> clear): the same unit, different
+  answers, so the conversion has to be right in both directions.

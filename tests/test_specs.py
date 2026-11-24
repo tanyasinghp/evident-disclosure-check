@@ -57,11 +57,12 @@ def test_bucket_quotas():
 
 def test_m2_must_include_list():
     specs = [load_spec(p) for p in PATHS]
-    # unit trap with glucose in mmol/L between 5.6 and 6.9 (Decision 12)
+    # a unit trap with fasting glucose in mmol/L between 5.6 and 6.9 (Decision 12). "At least one":
+    # C049 (approved batch 5 plan) is a PPBS mmol/L trap with a normal fasting value as context.
     traps = [r for s in specs if s.bucket == "unit_trap" for d in s.documents
              for r in getattr(d.content, "tests", [])
-             if r.unit == "mmol/L" and lab_test_in(r.test, K) in ("fasting_glucose", "postprandial_glucose")]
-    assert traps and all(5.6 <= float(r.value) <= 6.9 for r in traps)
+             if r.unit == "mmol/L" and lab_test_in(r.test, K) == "fasting_glucose"]
+    assert any(5.6 <= float(r.value) <= 6.9 for r in traps)
     # a clean case that looks suspicious
     assert any(s.bucket == "clean" and "looks_suspicious" in s.tags for s in specs)
     # Metformin "for PCOS": young woman, no diabetes / no meds declared, Q_MEDS only, refer
@@ -430,3 +431,25 @@ def test_trap_tagged_cases_contain_their_trap(path):
     for tag, rx in TRAP_MARKERS.items():
         if tag in spec.tags:
             assert rx.search(text), f"{spec.case_id} tagged {tag} but has no matching text"
+
+
+
+def test_trap_tags_in_both_splits():
+    """Decision 40: each extraction-trap tag appears in at least one dev and one test spec."""
+    specs = [load_spec(p) for p in PATHS]
+    if len(specs) < 50:
+        return
+    for tag in TRAP_MARKERS:
+        splits = {s.split for s in specs if tag in s.tags}
+        assert splits == {"dev", "test"}, f"{tag} appears only in {splits or 'no'} split(s)"
+
+
+def test_c044_declared_yes_filter_is_per_question():
+    """Decision 43: diabetes evidence is present but declared "yes" -> no Q_DIABETES finding;
+    hypertension declared "no" with an explicit diagnosis -> the Q_HTN finding stands."""
+    s = load_spec(next(p for p in PATHS if p.stem == "C044"))
+    text = " ".join(line for d in s.documents for line in d.text_lines())
+    assert s.answer("Q_DIABETES") == "yes" and "T2DM" in text and "Metformin" in text
+    assert s.answer("Q_HTN") == "no"
+    assert [f.question_id for f in s.expected.findings] == ["Q_HTN"]
+    assert s.expected.verdict == "likely_non_disclosure" and "partial_disclosure" in s.tags
