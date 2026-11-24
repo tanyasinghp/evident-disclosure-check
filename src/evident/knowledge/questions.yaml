@@ -88,8 +88,10 @@ questions:
       rx_max_age_days: 90
       outside: ignore
     regular_schedule:
-      frequencies: ["OD", "BD", "TDS", "QID", "HS"]
+      frequencies: ["OD", "BD", "TDS", "QID", "HS", "at bedtime"]
       min_course_days: 30
-      open_ended_words: ["continue", "long term", "till further advice"]
+      open_ended_words: ["continue", "long term", "till further advice", "restart"]
+    excluded_supplements: ["Multivitamin", "Vitamin D", "Vitamin D3", "Cholecalciferol", "Calcium",
+                           "Vitamin B12", "Methylcobalamin", "Iron", "Ferrous", "Omega-3", "Omega 3"]
     verify: true
-    verify_note: "Decision 16 / §6.1. QID and the open-ended phrases beyond 'continue' added by agent."
+    verify_note: "Decision 16 / §6.1. QID, 'at bedtime' (= HS) and the open-ended phrases beyond 'continue' added by agent. Routine supplements are not regular medication (Decision 44, design choice). An open-ended course with no duration counts as current only via the 90-day rule (Decision 50). 'restart' is open-ended (Decision 49)."

@@ -6,6 +6,13 @@ proposal_date: 2026-10-16
 applicant: {age: 41, sex: F}
 declarations:
   - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C020-D1
     doc_type: lab_report
@@ -20,14 +27,21 @@ documents:
       tests:
         - {test: "Glucose Fasting", value: "104", unit: "mg/dL", ref_range: "70 - 100", flag: H}
         - {test: "Glucose Post Prandial (2 hr)", value: "212", unit: "mg/dL", ref_range: "< 140", flag: H}
+        - {test: "HbA1c (Glycated Haemoglobin)", value: "6.4", unit: "%", ref_range: "Non-diabetic: < 5.7; Prediabetic: 5.7 - 6.4; Diabetic: >= 6.5"}
+        - {test: "Haemoglobin", value: "12.6", unit: "g/dL", ref_range: "12.0 - 15.5"}
+        - {test: "Total WBC Count", value: "7,400", unit: "/cumm", ref_range: "4,000 - 11,000"}
+        - {test: "Platelet Count", value: "2.6", unit: "lakh/cumm", ref_range: "1.5 - 4.5"}
+        - {test: "Blood Urea", value: "26", unit: "mg/dL", ref_range: "15 - 40"}
+        - {test: "Serum Creatinine", value: "0.7", unit: "mg/dL", ref_range: "0.5 - 1.1"}
 expected:
   verdict: refer
   findings:
     - {question_id: Q_DIABETES, condition: diabetes, kind: lab, strength: numeric, anchor_text: "Glucose Post Prandial (2 hr) 212"}
   risk_notes:
     - {test: fasting_glucose, anchor_text: "Glucose Fasting 104"}
-tags: [numeric_only, ppbs, risk_note_with_finding, self_referred]
+    - {test: hba1c, anchor_text: "HbA1c (Glycated Haemoglobin) 6.4"}
+tags: [unrelated_panels, numeric_only, ppbs, risk_note_with_finding, self_referred]
 difficulty: medium
 notes: >-
   PPBS 212 is in the diabetes range (>= 200) -> numeric finding -> refer (Decision 3). FBS 104 is
-  borderline -> risk note, kept even though a numeric finding exists for the same question.
+  borderline and HbA1c 6.4 is the top of the prediabetic band -> two risk notes, kept even though a numeric finding exists for the same question.

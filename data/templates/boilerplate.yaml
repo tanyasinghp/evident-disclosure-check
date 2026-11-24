@@ -1,0 +1,16 @@
+# Static text the M3 templates add to every rendered document (Decision 48).
+# Names print without the "(invented)" marker, which stays in the specs only.
+# Tested: nothing here may contain a lab-test, drug or supplement alias.
+footer: "SYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD"
+lab_report:
+  - "Results relate only to the sample tested."
+  - "Please correlate clinically."
+  - "Report verified by: Consultant Pathologist"
+  - "*** End of Report ***"
+prescription:
+  - "Clinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)"
+  - "Signature"
+discharge_summary:
+  - "In case of emergency, contact the hospital casualty department."
+  - "Summary prepared by: Resident Medical Officer"
+  - "Signature of consultant"

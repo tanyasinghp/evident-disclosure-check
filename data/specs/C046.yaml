@@ -6,6 +6,13 @@ proposal_date: 2026-11-09
 applicant: {age: 49, sex: F}
 declarations:
   - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C046-D1
     doc_type: lab_report
@@ -18,7 +25,7 @@ documents:
       patient: {name: "Sujata Waghmare (invented)", age: 49, sex: F}
       referred_by: "SELF"
       tests:
-        - {test: "Fasting Blood Sugar (FBS)", value: "138", unit: "mg/dL", ref_range: "70 - 110", flag: H}
+        - {test: "Fasting Blood Sugar (FBS)", value: "126", unit: "mg/dL", ref_range: "70 - 110", flag: H}
   - doc_id: C046-D2
     doc_type: prescription
     template: rx_clinic_b
@@ -26,20 +33,20 @@ documents:
     date: 2026-10-29
     content:
       clinic: "Greenfield Medical Centre (invented)"
-      doctor: "Dr. A. Fernandes (invented), MBBS"
+      doctor: "Dr. B. Sequeira (invented), MBBS"
       patient: {name: "Sujata Waghmare (invented)", age: 49, sex: F}
       lines:
-        - "Reports reviewed: FBS 138 mg/dL"
+        - "Reports reviewed: FBS 126 mg/dL"
         - "?DM"
         - "Advised repeat FBS and HbA1c after 2 weeks"
         - "Diet advice given"
 expected:
   verdict: refer
   findings:
-    - {question_id: Q_DIABETES, condition: diabetes, kind: lab, strength: numeric, anchor_text: "Fasting Blood Sugar (FBS) 138"}
+    - {question_id: Q_DIABETES, condition: diabetes, kind: lab, strength: numeric, anchor_text: "Fasting Blood Sugar (FBS) 126"}
 tags: [suspected_trap, question_mark_diagnosis, numeric_only, multi_document, extraction_trap]
 difficulty: hard
 notes: >-
   Suspected diagnosis with an abnormal value. "?DM" is a suspicion, not a diagnosis; the advice is
-  a repeat test plus diet (monitoring and lifestyle, Decision 19). FBS 138 is in the diabetes range
+  a repeat test plus diet (monitoring and lifestyle, Decision 19). FBS 126 is exactly on the diabetes cut-off (>= 126)
   -> numeric -> refer. A reader who takes "?DM" as a diagnosis would say likely_non_disclosure.

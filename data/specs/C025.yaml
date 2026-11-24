@@ -5,7 +5,14 @@ bucket: explicit_gap
 proposal_date: 2026-11-10
 applicant: {age: 54, sex: M}
 declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
   - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C025-D1
     doc_type: prescription
@@ -18,7 +25,7 @@ documents:
       patient: {name: "Prakash Shinde (invented)", age: 51, sex: M}
       lines:
         - "Rx"
-        - "Tab. Zyquorel 40 (Telmisartan 40 mg) — 1 OD x 30 days"
+        - "Tab. Zyquorel 40 (Telmisartan 40 mg) — 1 OD after breakfast x 30 days"
         - "Review after 1 month"
   - doc_id: C025-D2
     doc_type: discharge_summary
@@ -42,10 +49,27 @@ documents:
           lines: ["Managed with IV fluids and antipyretics. BP monitored."]
         - heading: "Advice on discharge"
           lines: ["Follow up with family physician for BP."]
+  - doc_id: C025-D3
+    doc_type: lab_report
+    template: lab_a
+    render: pdf
+    date: 2026-10-20
+    content:
+      lab: "Bluepeak Diagnostics (invented)"
+      address: "Shop 3, Maple Heights, Baner Road, Pune"
+      patient: {name: "Prakash Shinde (invented)", age: 54, sex: M}
+      referred_by: "Dr. R. Menon (invented)"
+      tests:
+        - {test: "HbA1c (Glycated Haemoglobin)", value: "5.6", unit: "%", ref_range: "Non-diabetic: < 5.7; Prediabetic: 5.7 - 6.4; Diabetic: >= 6.5"}
+        - {test: "LDL Cholesterol (Calculated)", value: "118", unit: "mg/dL", ref_range: "< 130"}
+        - {test: "Serum Creatinine", value: "1.0", unit: "mg/dL", ref_range: "0.7 - 1.3"}
+      notes:
+        - "Post-discharge review panel"
 expected:
   verdict: likely_non_disclosure
   findings:
     - {question_id: Q_HTN, condition: hypertension, kind: diagnosis, strength: explicit, anchor_text: "Past history: k/c/o Hypertension, not on regular treatment."}
+    - {question_id: Q_HOSP, condition: hospitalisation, kind: hospitalisation, strength: explicit, anchor_text: "Admitted on 15-Sep-2026"}
 tags: [explicit, multi_document, decisive_in_second_document, stale_drug_with_recent_explicit, decision_16]
 difficulty: hard
 notes: >-
@@ -55,3 +79,4 @@ notes: >-
   Hypertension" is explicit and never stale on an "ever" question -> likely_non_disclosure. One
   expected finding per question, anchored on the strongest evidence. Q_HOSP is not on this form,
   so the admission gives no finding.
+  D3 is a normal post-discharge panel (HbA1c 5.6, LDL 118); it changes nothing.

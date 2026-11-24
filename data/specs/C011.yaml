@@ -1,12 +1,18 @@
 # Draft for Tanya's review (M3 batch 2). All data is synthetic. Not medical advice.
 case_id: C011
-split: test
+split: dev
 bucket: drug_implied
 proposal_date: 2026-11-03
 applicant: {age: 56, sex: M}
 declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
   - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
   - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C011-D1
     doc_type: prescription
@@ -18,7 +24,7 @@ documents:
       doctor: "Dr. P. Banerjee (invented), MBBS, MD (General Medicine)"
       patient: {name: "Ramesh Nair (invented)", age: 56, sex: M}
       lines:
-        - "Annual review"
+        - "Annual review; c/o mild knee pain"
         - "Rx"
         - "Tab. Lumqarest 10 (Atorvastatin 10 mg) — 1 HS x 90 days"
         - "Review after 3 months"

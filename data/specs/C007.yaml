@@ -1,12 +1,18 @@
 # Draft for Tanya's review (M2 batch 1). All data is synthetic. Not medical advice.
 case_id: C007
-split: dev
+split: test
 bucket: drug_implied
 proposal_date: 2026-11-05
 applicant: {age: 34, sex: F}
 declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
   - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
   - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C007-D1
     doc_type: prescription
@@ -19,6 +25,7 @@ documents:
       patient: {name: "Pooja Rane (invented)", age: 34, sex: F}
       lines:
         - "c/o fatigue, weight gain x 3 months"
+        - "Wt: 64 kg; Pulse: 68/min"
         - "Rx"
         - "Tab. Quembrolin 50 (Levothyroxine 50 mcg) — 1 OD empty stomach x 90 days"
         - "Repeat TSH after 6 weeks"

@@ -213,6 +213,11 @@ class CaseSpec(Strict):
 
 # --- cross-checks ---------------------------------------------------------------
 
+def display_name(name: str) -> str:
+    """Name as printed on a rendered document: the "(invented)" marker stays in specs only (Decision 48)."""
+    return re.sub(r"\s*\(invented\)", "", name)
+
+
 def normalise_ws(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
@@ -300,6 +305,83 @@ def check_strength_by_kind(spec: CaseSpec, k: Knowledge) -> list[str]:
     return errors
 
 
+MED_LINE = re.compile(r"\b(Tab|Cap|Inj|Syp)\.\s", re.IGNORECASE)
+DURATION = re.compile(r"\bx\s*(\d+)\s*(day|week|month)s?\b", re.IGNORECASE)
+DAYS_PER = {"day": 1, "week": 7, "month": 30}
+
+
+DOSING_ONLY = re.compile(r"^\s*\d+\s*(OD|BD|TDS|QID|HS)\b", re.IGNORECASE)
+
+
+def medication_lines(doc: SpecDocument) -> list[str]:
+    """Drug lines, with a following dosing-only line ("1 BD after meals x 3 months") joined on."""
+    c = doc.content
+    lines = c.lines if isinstance(c, PrescriptionContent) else (
+        [x for sec in c.sections for x in sec.lines] if isinstance(c, DischargeContent) else [])
+    out: list[str] = []
+    for i, line in enumerate(lines):
+        if MED_LINE.search(line):
+            nxt = lines[i + 1] if i + 1 < len(lines) else ""
+            out.append(f"{line} {nxt}" if DOSING_ONLY.search(nxt) else line)
+    return out
+
+
+def _has_word(line: str, words: list[str]) -> bool:
+    return any(re.search(rf"(?<![A-Za-z]){re.escape(w)}(?![A-Za-z])", line, re.IGNORECASE) for w in words)
+
+
+def regular_current_medication(spec: CaseSpec, k: Knowledge) -> list[str]:
+    """Medication lines that count for Q_MEDS (§6.1, §6.5): a regular schedule (frequency plus a
+    course >= min_course_days or an open-ended word), current at proposal_date (course covers it,
+    or the document is <= rx_max_age_days old), and not a routine supplement (Decision 44)."""
+    q = k.questions["Q_MEDS"]
+    sched, cur = q.regular_schedule, q.current
+    out = []
+    for doc in spec.documents:
+        age_days = (spec.proposal_date - doc.date).days
+        for line in medication_lines(doc):
+            if _has_word(line, q.excluded_supplements) or _has_word(line, ["SOS"]):
+                continue
+            m = DURATION.search(line)
+            course = int(m.group(1)) * DAYS_PER[m.group(2).lower()] if m else None
+            regular = _has_word(line, sched.frequencies) and (
+                (course is not None and course >= sched.min_course_days) or _has_word(line, sched.open_ended_words))
+            current = (course is not None and age_days <= course) or age_days <= cur.rx_max_age_days
+            if regular and current:
+                out.append(line)
+    return out
+
+
+def check_q_meds(spec: CaseSpec, k: Knowledge) -> list[str]:
+    """With Q_MEDS answered "no": a Q_MEDS finding is expected iff some medication line counts, and
+    its anchor must sit in such a line."""
+    if spec.answer("Q_MEDS") != "no":
+        return []
+    meds = [normalise_ws(x) for x in regular_current_medication(spec, k)]
+    found = [f for f in spec.expected.findings if f.question_id == "Q_MEDS"]
+    errors = []
+    if meds and not found:
+        errors.append(f"Q_MEDS answered 'no' but regular current medication present: {meds[0]!r}")
+    for f in found:
+        if not any(normalise_ws(f.anchor_text) in m for m in meds):
+            errors.append(f"Q_MEDS finding anchor is not in a regular, current, non-supplement medication line: "
+                          f"{f.anchor_text!r}")
+    return errors
+
+
+def check_q_hosp(spec: CaseSpec, k: Knowledge) -> list[str]:
+    """With Q_HOSP answered "no": an admission inside the window needs a Q_HOSP finding."""
+    if spec.answer("Q_HOSP") != "no":
+        return []
+    window = k.questions["Q_HOSP"].lookback.explicit.window_days
+    recent = [d for d in spec.documents if isinstance(d.content, DischargeContent)
+              and (spec.proposal_date - d.content.admission_date).days <= window]
+    has = any(f.question_id == "Q_HOSP" for f in spec.expected.findings)
+    if recent and not has:
+        return [f"Q_HOSP answered 'no' but {recent[0].doc_id} records an admission within the window"]
+    return []
+
+
 def drug_in(anchor: str, k: Knowledge) -> str | None:
     """Generic drug named in an anchor, matched on whole-word aliases."""
     for name, drug in k.drugs.items():
@@ -373,7 +455,8 @@ class SpecError(ValueError):
 def validate_spec(spec: CaseSpec, k: Knowledge | None = None) -> None:
     k = k or load_knowledge()
     errors = (check_names_and_patients(spec) + check_anchors(spec) + check_declared_no(spec)
-              + check_risk_notes(spec, k) + check_strength_by_kind(spec, k))
+              + check_risk_notes(spec, k) + check_strength_by_kind(spec, k)
+              + check_q_meds(spec, k) + check_q_hosp(spec, k))
     if not errors:  # the policy check needs anchors that resolve
         errors += check_policy(spec, k)
     if errors:

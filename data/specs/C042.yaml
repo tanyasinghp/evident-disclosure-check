@@ -6,8 +6,13 @@ proposal_date: 2026-10-30
 applicant: {age: 31, sex: M}
 declarations:
   - {question_id: Q_DIABETES, answer: "yes", details: "Type 1 diabetes since 2015, on insulin"}
-  - {question_id: Q_MEDS, answer: "yes", details: "Insulin glargine at bedtime"}
   - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "yes", details: "Insulin glargine at bedtime"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C042-D1
     doc_type: prescription
@@ -16,7 +21,7 @@ documents:
     date: 2026-10-14
     content:
       clinic: "Hillcrest Family Clinic (invented)"
-      doctor: "Dr. P. Banerjee (invented), MBBS, MD (General Medicine)"
+      doctor: "Dr. L. Fonseca (invented), MBBS"
       patient: {name: "Aditya Phadke (invented)", age: 31, sex: M}
       lines:
         - "k/c/o T1DM since 2015"
@@ -33,10 +38,23 @@ documents:
       lab: "Bluepeak Diagnostics (invented)"
       address: "Shop 3, Maple Heights, Baner Road, Pune"
       patient: {name: "Aditya Phadke (invented)", age: 31, sex: M}
-      referred_by: "Dr. P. Banerjee (invented)"
+      referred_by: "Dr. L. Fonseca (invented)"
       tests:
         - {test: "Fasting Blood Sugar (FBS)", value: "142", unit: "mg/dL", ref_range: "70 - 100", flag: H}
         - {test: "HbA1c (Glycated Haemoglobin)", value: "7.4", unit: "%", ref_range: "Non-diabetic: < 5.7; Prediabetic: 5.7 - 6.4; Diabetic: >= 6.5", flag: H}
+  - doc_id: C042-D3
+    doc_type: lab_report
+    template: lab_a
+    render: pdf
+    date: 2025-11-05
+    content:
+      lab: "Bluepeak Diagnostics (invented)"
+      address: "Shop 3, Maple Heights, Baner Road, Pune"
+      patient: {name: "Aditya Phadke (invented)", age: 30, sex: M}
+      referred_by: "Dr. L. Fonseca (invented)"
+      tests:
+        - {test: "HbA1c (Glycated Haemoglobin)", value: "8.2", unit: "%", ref_range: "Non-diabetic: < 5.7; Prediabetic: 5.7 - 6.4; Diabetic: >= 6.5", flag: H}
+        - {test: "Serum Creatinine", value: "0.9", unit: "mg/dL", ref_range: "0.7 - 1.3"}
 expected:
   verdict: clear
   findings: []
@@ -47,3 +65,4 @@ notes: >-
   diagnosis, the insulin and the abnormal FBS 142 / HbA1c 7.4 all give findings for questions
   answered "yes" -> dropped (§6.2), and no risk notes. BP 118/76 is normal for Q_HTN "no". clear.
   Tests that abnormal values alone do not flag a case whose condition was declared.
+  D3 is last year's HbA1c 8.2; Q_DIABETES was answered yes, so it is dropped.

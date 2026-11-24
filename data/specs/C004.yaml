@@ -5,7 +5,14 @@ bucket: explicit_gap
 proposal_date: 2026-10-15
 applicant: {age: 48, sex: M}
 declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
   - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C004-D1
     doc_type: prescription
@@ -18,7 +25,7 @@ documents:
       patient: {name: "Rajesh Pillai (invented)", age: 41, sex: M}
       lines:
         - "c/o occasional headache"
-        - "k/c/o HTN, irregular with medication"
+        - "H/o HTN, irregular with medication"
         - "BP: 146/94 mmHg"
         - "Rx"
         - "Tab. Amlodipine 5 mg — 1 OD x 30 days"
@@ -26,8 +33,8 @@ documents:
 expected:
   verdict: likely_non_disclosure
   findings:
-    - {question_id: Q_HTN, condition: hypertension, kind: diagnosis, strength: explicit, anchor_text: "k/c/o HTN, irregular with medication"}
-tags: [explicit, old_document, explicit_never_stale, kco_shorthand, decision_16]
+    - {question_id: Q_HTN, condition: hypertension, kind: diagnosis, strength: explicit, anchor_text: "H/o HTN, irregular with medication"}
+tags: [explicit, old_document, explicit_never_stale, history_of_shorthand, decision_16]
 difficulty: medium
 notes: >-
   A 2019 prescription, 7 years before the proposal, records a known HTN diagnosis. On an "ever"

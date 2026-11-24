@@ -5,8 +5,14 @@ bucket: explicit_gap
 proposal_date: 2026-10-23
 applicant: {age: 44, sex: M}
 declarations:
-  - {question_id: Q_TOBACCO, answer: "no"}
+  - {question_id: Q_DIABETES, answer: "no"}
   - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C045-D1
     doc_type: prescription

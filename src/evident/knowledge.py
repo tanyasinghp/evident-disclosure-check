@@ -155,6 +155,7 @@ class Question(Verified):
     lookback: Lookback | None = None
     current: Current | None = None
     regular_schedule: RegularSchedule | None = None
+    excluded_supplements: list[str] = []
 
 
 class Knowledge(BaseModel):

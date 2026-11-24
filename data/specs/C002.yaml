@@ -5,9 +5,14 @@ bucket: clean
 proposal_date: 2026-10-20
 applicant: {age: 58, sex: M}
 declarations:
-  - {question_id: Q_HTN, answer: "yes", details: "Hypertension since 2022, on Telmisartan 40 mg daily"}
-  - {question_id: Q_MEDS, answer: "yes", details: "Telmisartan 40 mg daily"}
   - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "yes", details: "Hypertension since 2022, on Telmisartan 40 mg daily"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "yes", details: "Telmisartan 40 mg daily"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C002-D1
     doc_type: prescription

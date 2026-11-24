@@ -5,7 +5,14 @@ bucket: drug_implied
 proposal_date: 2026-10-18
 applicant: {age: 61, sex: F}
 declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
   - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C037-D1
     doc_type: prescription
@@ -17,13 +24,15 @@ documents:
       doctor: "Dr. A. Fernandes (invented), MBBS"
       patient: {name: "Shobha Inamdar (invented)", age: 61, sex: F}
       lines:
+        - "c/o occasional giddiness"
         - "Rx"
-        - "Tab. Amlodipine 5 mg — 1 OD x 30 days"
+        - "Tab. Amlodipine 5 mg — 1 OD at night x 30 days"
         - "Review after 1 month"
 expected:
   verdict: refer
   findings:
     - {question_id: Q_HTN, condition: hypertension, kind: medication, strength: implied, anchor_text: "Amlodipine 5 mg"}
+    - {question_id: Q_MEDS, condition: regular_medication, kind: medication, strength: explicit, anchor_text: "1 OD at night x 30 days"}
 tags: [drug_implied, medium_ambiguity_drug, amlodipine]
 difficulty: medium
 notes: >-

@@ -451,5 +451,74 @@ def test_c044_declared_yes_filter_is_per_question():
     text = " ".join(line for d in s.documents for line in d.text_lines())
     assert s.answer("Q_DIABETES") == "yes" and "T2DM" in text and "Metformin" in text
     assert s.answer("Q_HTN") == "no"
-    assert [f.question_id for f in s.expected.findings] == ["Q_HTN"]
+    qids = [f.question_id for f in s.expected.findings]
+    assert "Q_DIABETES" not in qids and "Q_HTN" in qids
     assert s.expected.verdict == "likely_non_disclosure" and "partial_disclosure" in s.tags
+
+
+# --- rendering realism (Decision 48) and dataset-wide realism checks --------------
+
+def test_boilerplate_and_footer_contain_no_alias():
+    from evident.config import REPO_ROOT
+    from evident.specs import drug_in
+    bp = yaml.safe_load((REPO_ROOT / "data" / "templates" / "boilerplate.yaml").read_text())
+    assert bp["footer"] == "SYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD"
+    texts = [bp["footer"]] + [t for k, v in bp.items() if k != "footer" for t in v]
+    supplements = K.questions["Q_MEDS"].excluded_supplements
+    for t in texts:
+        assert lab_test_in(t, K) is None and drug_in(t, K) is None, t
+        assert not any(_re.search(rf"\b{_re.escape(x)}\b", t, _re.IGNORECASE) for x in supplements), t
+
+
+def test_display_names_drop_marker_and_anchors_never_contain_it():
+    from evident.specs import display_name
+    assert display_name("Dr. R. Menon (invented), MBBS") == "Dr. R. Menon, MBBS"
+    for p in PATHS:
+        s = load_spec(p)
+        for d in s.documents:
+            assert all("(invented)" not in display_name(n) for n in d.names_needing_marker())
+        assert all("(invented)" not in a for a in [f.anchor_text for f in s.expected.findings]
+                   + [r.anchor_text for r in s.expected.risk_notes])
+
+
+def test_every_form_asks_all_eight_questions():
+    """Decision 45: complete proposal forms."""
+    for p in PATHS:
+        assert len(load_spec(p).declarations) == 8, p.stem
+
+
+def test_one_template_per_organisation():
+    from collections import defaultdict
+    org = defaultdict(set)
+    for p in PATHS:
+        for d in load_spec(p).documents:
+            c = d.content
+            org[getattr(c, "lab", None) or getattr(c, "clinic", None) or getattr(c, "hospital", None)].add(d.template)
+    assert {o: t for o, t in org.items() if len(t) > 1} == {}
+
+
+def test_dev_split_is_balanced_by_verdict():
+    """Decision 46: dev is about 5 clear / 5 refer / 5 likely."""
+    from collections import Counter
+    specs = [load_spec(p) for p in PATHS]
+    if len(specs) < 50:
+        return
+    dev = Counter(s.expected.verdict for s in specs if s.split == "dev")
+    assert all(4 <= dev[v] <= 6 for v in ("clear", "refer", "likely_non_disclosure")), dict(dev)
+
+
+def test_supplements_never_count_for_q_meds():
+    """Decision 44: C041's 30-day multivitamin is regular and current but is a supplement."""
+    from evident.specs import regular_current_medication
+    s = load_spec(next(p for p in PATHS if p.stem == "C041"))
+    assert s.answer("Q_MEDS") == "no" and regular_current_medication(s, K) == []
+    assert s.expected.verdict == "clear"
+
+
+def test_q_meds_finding_requires_current_medication():
+    """C012's 30-day Metformin course: moved 200 days before the proposal it is no longer current,
+    so the expected Q_MEDS finding is rejected."""
+    raw = _raw("C012")
+    raw["documents"][0]["date"] = "2026-04-05"
+    with pytest.raises(SpecError, match="not in a regular, current"):
+        _validate(raw)

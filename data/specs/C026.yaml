@@ -6,11 +6,17 @@ proposal_date: 2026-10-29
 applicant: {age: 58, sex: M}
 declarations:
   - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
   - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C026-D1
     doc_type: prescription
-    template: rx_clinic_b
+    template: rx_clinic_a
     render: pdf
     date: 2026-09-30
     content:
@@ -43,6 +49,7 @@ expected:
   findings:
     - {question_id: Q_DIABETES, condition: diabetes, kind: medication, strength: implied, anchor_text: "Glimepiride 2 mg"}
     - {question_id: Q_LIPIDS, condition: dyslipidemia, kind: lab, strength: numeric, anchor_text: "LDL Cholesterol (Direct) 172"}
+    - {question_id: Q_MEDS, condition: regular_medication, kind: medication, strength: explicit, anchor_text: "1 OD before breakfast x 30 days"}
 tags: [drug_implied, low_ambiguity, two_questions_different_strengths, multi_document, brand_and_generic]
 difficulty: medium
 notes: >-

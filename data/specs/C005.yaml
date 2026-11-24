@@ -6,7 +6,13 @@ proposal_date: 2026-10-08
 applicant: {age: 44, sex: M}
 declarations:
   - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
   - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C005-D1
     doc_type: lab_report
@@ -19,23 +25,28 @@ documents:
       patient: {name: "Amit Joshi (invented)", age: 44, sex: M}
       referred_by: "SELF"
       tests:
-        - {test: "HbA1c (Glycated Haemoglobin)", value: "7.2", unit: "%", ref_range: "4.0 - 5.6", flag: H}
+        - {test: "HbA1c (Glycated Haemoglobin)", value: "6.5", unit: "%", ref_range: "4.0 - 5.6", flag: H}
         - {test: "Fasting Blood Sugar (FBS)", value: "142", unit: "mg/dL", ref_range: "70 - 110", flag: H}
         - {test: "Total Cholesterol", value: "252", unit: "mg/dL", ref_range: "< 200", flag: H}
         - {test: "Triglycerides", value: "180", unit: "mg/dL", ref_range: "< 150", flag: H}
         - {test: "HDL Cholesterol", value: "38", unit: "mg/dL", ref_range: "> 40", flag: L}
         - {test: "LDL Cholesterol (Calculated)", value: "178", unit: "mg/dL", ref_range: "< 130", flag: H}
+        - {test: "Haemoglobin", value: "14.2", unit: "g/dL", ref_range: "13.0 - 17.0"}
+        - {test: "Total WBC Count", value: "7,400", unit: "/cumm", ref_range: "4,000 - 11,000"}
+        - {test: "Platelet Count", value: "2.6", unit: "lakh/cumm", ref_range: "1.5 - 4.5"}
+        - {test: "Blood Urea", value: "26", unit: "mg/dL", ref_range: "15 - 40"}
+        - {test: "Serum Creatinine", value: "0.9", unit: "mg/dL", ref_range: "0.7 - 1.3"}
       notes:
         - "Executive health package"
 expected:
   verdict: refer
   findings:
-    - {question_id: Q_DIABETES, condition: diabetes, kind: lab, strength: numeric, anchor_text: "HbA1c (Glycated Haemoglobin) 7.2"}
+    - {question_id: Q_DIABETES, condition: diabetes, kind: lab, strength: numeric, anchor_text: "HbA1c (Glycated Haemoglobin) 6.5"}
     - {question_id: Q_LIPIDS, condition: dyslipidemia, kind: lab, strength: numeric, anchor_text: "LDL Cholesterol (Calculated) 178"}
-tags: [numeric_only, multi_analyte, lipid_profile, self_referred, decision_3]
+tags: [unrelated_panels, numeric_only, multi_analyte, lipid_profile, self_referred, decision_3]
 difficulty: medium
 notes: >-
-  Clearly abnormal values for two conditions (HbA1c 7.2%, FBS 142, TC 252, LDL 178), but no
+  Abnormal values for two conditions (HbA1c 6.5%, exactly on the diabetes cut-off, FBS 142, TC 252, LDL 178), but no
   diagnosis, treatment or doctor's advice, and the test was self-referred. A lab value alone does
   not show the applicant knew -> refer (Decision 3, §6.3 rule 2). Triglycerides and HDL have no
   threshold in lab_thresholds.yaml and give no finding.

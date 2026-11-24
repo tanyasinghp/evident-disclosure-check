@@ -5,8 +5,14 @@ bucket: ambiguous
 proposal_date: 2026-10-05
 applicant: {age: 55, sex: M}
 declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
   - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
   - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C009-D1
     doc_type: prescription
@@ -18,6 +24,7 @@ documents:
       doctor: "Dr. R. Menon (invented), MBBS, MD (General Medicine)"
       patient: {name: "Mahesh Gokhale (invented)", age: 52, sex: M}
       lines:
+        - "c/o neck pain x 1 week"
         - "Rx"
         - "Tab. Zyquorel 40 (Telmisartan 40 mg) — 1 OD x 30 days"
         - "Review after 1 month"

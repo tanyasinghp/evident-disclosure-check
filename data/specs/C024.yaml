@@ -5,8 +5,14 @@ bucket: explicit_gap
 proposal_date: 2026-11-14
 applicant: {age: 38, sex: F}
 declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
   - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
   - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C024-D1
     doc_type: prescription
@@ -15,10 +21,10 @@ documents:
     date: 2026-10-03
     content:
       clinic: "Riverbend Care Clinic (invented)"
-      doctor: "Dr. N. Bhattacharya (invented), MBBS, MD (General Medicine)"
+      doctor: "Dr. Y. Kale (invented), MBBS, DNB (Family Medicine)"
       patient: {name: "Asha Pillai (invented)", age: 38, sex: F}
       lines:
-        - "k/c/o Hypothyroidism x 3 years"
+        - "Dx: Hypothyroidism (x 3 years)"
         - "TSH (01-Oct-2026): 3.1 mIU/L on treatment"
         - "Rx"
         - "Tab. Quembrolin 75 (Levothyroxine 75 mcg) — 1 OD empty stomach, continue"
@@ -26,9 +32,9 @@ documents:
 expected:
   verdict: likely_non_disclosure
   findings:
-    - {question_id: Q_THYROID, condition: thyroid_disorder, kind: diagnosis, strength: explicit, anchor_text: "k/c/o Hypothyroidism x 3 years"}
+    - {question_id: Q_THYROID, condition: thyroid_disorder, kind: diagnosis, strength: explicit, anchor_text: "Dx: Hypothyroidism (x 3 years)"}
     - {question_id: Q_MEDS, condition: regular_medication, kind: medication, strength: explicit, anchor_text: "1 OD empty stomach, continue"}
-tags: [explicit, diagnosis, thyroid, kco_shorthand, treated_value_normal, q_meds]
+tags: [explicit, diagnosis, thyroid, dx_shorthand, treated_value_normal, q_meds]
 difficulty: medium
 notes: >-
   Explicit Q_THYROID gap: a known diagnosis of hypothyroidism, in a document 42 days old (inside

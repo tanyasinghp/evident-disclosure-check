@@ -1,11 +1,18 @@
 # Draft for Tanya's review (M3 batch 5). All data is synthetic. Not medical advice.
 case_id: C050
-split: dev
+split: test
 bucket: noisy
 proposal_date: 2026-11-18
 applicant: {age: 60, sex: F}
 declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
   - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C050-D1
     doc_type: discharge_summary
@@ -33,6 +40,7 @@ expected:
   verdict: likely_non_disclosure
   findings:
     - {question_id: Q_HTN, condition: hypertension, kind: diagnosis, strength: explicit, anchor_text: "k/c/o HTN x 5 years on Tab. Zyquorel 40 (Telmisartan 40 mg) OD."}
+    - {question_id: Q_HOSP, condition: hospitalisation, kind: hospitalisation, strength: explicit, anchor_text: "Admitted on 16-Jun-2026"}
 tags: [noisy, scan, skewed_scan, explicit, discharge_summary, brand_and_generic]
 difficulty: hard
 notes: >-

@@ -5,9 +5,14 @@ bucket: clean
 proposal_date: 2026-11-11
 applicant: {age: 42, sex: F}
 declarations:
-  - {question_id: Q_THYROID, answer: "yes", details: "Hypothyroidism since 2021, on Levothyroxine 50 mcg daily"}
-  - {question_id: Q_MEDS, answer: "yes", details: "Levothyroxine 50 mcg daily"}
   - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "yes", details: "Hypothyroidism since 2021, on Levothyroxine 50 mcg daily"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "yes", details: "Levothyroxine 50 mcg daily"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C028-D1
     doc_type: prescription
@@ -36,6 +41,20 @@ documents:
       tests:
         - {test: "TSH (Ultrasensitive)", value: "2.8", unit: "µIU/mL", ref_range: "0.35 - 5.50"}
         - {test: "Glycated Haemoglobin (HbA1c)", value: "5.3", unit: "%", ref_range: "4.0 - 5.6"}
+  - doc_id: C028-D3
+    doc_type: lab_report
+    template: lab_b
+    render: pdf
+    date: 2025-03-10
+    content:
+      lab: "Cedarline Pathology Lab (invented)"
+      address: "2nd Floor, Orchid Arcade, Koramangala, Bengaluru"
+      patient: {name: "Kavya Hegde (invented)", age: 41, sex: F}
+      referred_by: "Dr. P. Banerjee (invented)"
+      tests:
+        - {test: "TSH (Ultrasensitive)", value: "6.8", unit: "µIU/mL", ref_range: "0.35 - 5.50", flag: H}
+      notes:
+        - "Thyroid Profile"
 expected:
   verdict: clear
   findings: []
@@ -44,3 +63,4 @@ difficulty: easy
 notes: >-
   Declared-yes control. Hypothyroidism and Levothyroxine were declared, so the diagnosis and Rx
   findings are dropped as declared_yes (§6.2). TSH 2.8 and HbA1c 5.3 are normal -> clear.
+  D3 is an older TSH of 6.8 from before a dose change; Q_THYROID was answered yes, so it is dropped.

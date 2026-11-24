@@ -5,7 +5,14 @@ bucket: numeric_gap
 proposal_date: 2026-10-19
 applicant: {age: 43, sex: M}
 declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
   - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C015-D1
     doc_type: lab_report
@@ -23,13 +30,18 @@ documents:
         - {test: "GGT", value: "88", unit: "U/L", ref_range: "< 55", flag: H}
         - {test: "Total Bilirubin", value: "0.9", unit: "mg/dL", ref_range: "0.2 - 1.2"}
         - {test: "Alkaline Phosphatase", value: "102", unit: "U/L", ref_range: "40 - 129"}
+        - {test: "Haemoglobin", value: "14.2", unit: "g/dL", ref_range: "13.0 - 17.0"}
+        - {test: "Total WBC Count", value: "7,400", unit: "/cumm", ref_range: "4,000 - 11,000"}
+        - {test: "Platelet Count", value: "2.6", unit: "lakh/cumm", ref_range: "1.5 - 4.5"}
+        - {test: "Blood Urea", value: "26", unit: "mg/dL", ref_range: "15 - 40"}
+        - {test: "Serum Creatinine", value: "0.9", unit: "mg/dL", ref_range: "0.7 - 1.3"}
       notes:
         - "Liver Function Test (LFT)"
 expected:
   verdict: refer
   findings:
     - {question_id: Q_LIVER, condition: liver_disorder, kind: lab, strength: numeric, anchor_text: "SGPT (ALT) 128"}
-tags: [numeric_only, lab_range_test, alt, liver, decision_21]
+tags: [unrelated_panels, numeric_only, lab_range_test, alt, liver, decision_21]
 difficulty: medium
 notes: >-
   Batch 2 must-includes: Q_LIVER and a lab-range test. The printed ULN is 45, so 2 x ULN = 90;

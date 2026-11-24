@@ -7,6 +7,12 @@ applicant: {age: 57, sex: M}
 declarations:
   - {question_id: Q_DIABETES, answer: "yes", details: "Type 2 diabetes since 2020, on Metformin"}
   - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "yes", details: "Metformin 500 mg BD"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
 documents:
   - doc_id: C044-D1
     doc_type: prescription
@@ -15,7 +21,7 @@ documents:
     date: 2026-10-29
     content:
       clinic: "Lakeview Family Clinic (invented)"
-      doctor: "Dr. R. Menon (invented), MBBS, MD (General Medicine)"
+      doctor: "Dr. T. Wadhwa (invented), MBBS, MD (General Medicine)"
       patient: {name: "Hemant Ghosh (invented)", age: 57, sex: M}
       lines:
         - "k/c/o T2DM since 2020"
@@ -36,4 +42,5 @@ notes: >-
   Metformin give Q_DIABETES findings that are dropped as declared_yes. Hypertension was declared
   "no", but the doctor records a 2019 diagnosis (explicit, never stale on an "ever" question),
   with BP 146/92 and Telmisartan restarted -> likely_non_disclosure. Tests that the declared-"yes"
-  filter works per question, not per case. Q_MEDS is not on this form.
+  filter works per question, not per case. Q_MEDS was answered yes (Metformin), so the Metformin
+  and restarted Telmisartan lines give Q_MEDS findings that are also dropped as declared_yes.
