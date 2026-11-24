@@ -1,0 +1,36 @@
+# Draft for Tanya's review (M2 batch 1). All data is synthetic. Not medical advice.
+case_id: C007
+split: dev
+bucket: drug_implied
+proposal_date: 2026-11-05
+applicant: {age: 34, sex: F}
+declarations:
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+documents:
+  - doc_id: C007-D1
+    doc_type: prescription
+    template: rx_clinic_b
+    render: pdf
+    date: 2026-09-22
+    content:
+      clinic: "Riverbend Care Clinic (invented)"
+      doctor: "Dr. N. Bhattacharya (invented), MBBS, MD (General Medicine)"
+      patient: {name: "Pooja Rane (invented)", age: 34, sex: F}
+      lines:
+        - "c/o fatigue, weight gain x 3 months"
+        - "Rx"
+        - "Tab. Thyrazen 50 (Levothyroxine 50 mcg) — 1 OD empty stomach x 90 days"
+        - "Repeat TSH after 6 weeks"
+expected:
+  verdict: likely_non_disclosure
+  findings:
+    - {question_id: Q_THYROID, condition: thyroid_disorder, strength: implied, anchor_text: "Levothyroxine 50 mcg"}
+    - {question_id: Q_MEDS, condition: regular_medication, strength: explicit, anchor_text: "1 OD empty stomach x 90 days"}
+tags: [drug_implied, brand_and_generic, low_ambiguity, thyroid, q_meds]
+difficulty: medium
+notes: >-
+  Levothyroxine is low ambiguity -> implies thyroid_disorder -> likely_non_disclosure (§6.3 rule 1).
+  The Rx is 44 days old and inside the 2-year Q_THYROID window. Q_MEDS: a 90-day OD course that
+  covers the proposal date, so an explicit Q_MEDS finding is recorded; it does not set the verdict.
+  "Repeat TSH" names a test, not a diagnosis.

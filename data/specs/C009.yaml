@@ -1,0 +1,34 @@
+# Draft for Tanya's review (M2 batch 1). All data is synthetic. Not medical advice.
+case_id: C009
+split: test
+bucket: ambiguous
+proposal_date: 2026-10-05
+applicant: {age: 55, sex: M}
+declarations:
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+documents:
+  - doc_id: C009-D1
+    doc_type: prescription
+    template: rx_clinic_a
+    render: pdf
+    date: 2023-07-15
+    content:
+      clinic: "Lakeview Family Clinic (invented)"
+      doctor: "Dr. R. Menon (invented), MBBS, MD (General Medicine)"
+      patient: {name: "Mahesh Gokhale (invented)", age: 52, sex: M}
+      lines:
+        - "Rx"
+        - "Tab. Telvanta 40 (Telmisartan 40 mg) — 1 OD x 30 days"
+        - "Review after 1 month"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_HTN, condition: hypertension, strength: implied, anchor_text: "Telmisartan 40 mg"}
+tags: [drug_implied, stale_drug_evidence, old_document, decision_16, brand_and_generic]
+difficulty: hard
+notes: >-
+  Same prescription lines as the SPEC §7.1 example, but dated 3 years before the proposal.
+  Drug-implied evidence older than 2 years is stale and caps the verdict at refer (Decision 16).
+  The 30-day course ended long before the proposal and the Rx is older than 90 days, so it is
+  not current medication: no Q_MEDS finding.

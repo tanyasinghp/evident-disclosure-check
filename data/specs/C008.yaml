@@ -1,0 +1,38 @@
+# Draft for Tanya's review (M2 batch 1). All data is synthetic. Not medical advice.
+case_id: C008
+split: test
+bucket: ambiguous
+proposal_date: 2026-10-30
+applicant: {age: 24, sex: F}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+documents:
+  - doc_id: C008-D1
+    doc_type: prescription
+    template: rx_clinic_b
+    render: pdf
+    date: 2026-09-25
+    content:
+      clinic: "Kestrel Women's Clinic (invented)"
+      doctor: "Dr. M. Shetty (invented), MS (Obstetrics & Gynaecology)"
+      patient: {name: "Ananya Kulkarni (invented)", age: 24, sex: F}
+      lines:
+        - "c/o irregular cycles x 8 months"
+        - "USG pelvis: bilateral polycystic ovaries"
+        - "Imp: PCOS"
+        - "Rx"
+        - "Tab. Metformin 500 mg — for PCOS"
+        - "1 BD after meals x 3 months"
+        - "Review after 3 months"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_MEDS, condition: regular_medication, strength: explicit, anchor_text: "1 BD after meals x 3 months"}
+tags: [written_indication_other_condition, high_ambiguity_drug, pcos, q_meds_only]
+difficulty: hard
+notes: >-
+  Required by SPEC §11 M2. Metformin has a written indication for a different condition (PCOS),
+  so it implies nothing for diabetes (§6.1) and there is no Q_DIABETES finding. PCOS matches no
+  proposal-form question. The 3-month BD course is current at the proposal date -> Q_MEDS
+  finding only -> refer (§6.3 rule 3).

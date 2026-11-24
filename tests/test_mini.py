@@ -5,7 +5,6 @@ import sys
 from pathlib import Path
 
 from evident.config import REPO_ROOT
-from evident.models import LLMCaseOutput
 
 sys.path.insert(0, str(REPO_ROOT / "experiments" / "mini"))
 # Content pins: documents + declarations. Changing either is deliberate and must update the pin.
@@ -14,6 +13,7 @@ sys.path.insert(0, str(REPO_ROOT / "experiments" / "mini"))
 CONTENT_SHA_M1 = "bc524be5896b"
 CONTENT_SHA_M1B = "1d884bc9c98a"
 import report_mini  # noqa: E402
+from m1_schema import CaseResult, Finding, LLMCaseOutput  # noqa: E402
 import run_mini  # noqa: E402
 
 
@@ -183,3 +183,11 @@ def test_m1b_section_from_fake_runs(tmp_path: Path):
     assert "One-shot check, not prompt tuning" in md and "Warning" not in md
     # main-run sections ignore M6/M7
     assert "| M6 |" not in md.split("## Controls and prompt sensitivity")[0]
+
+
+def test_frozen_m1_schema_unchanged():
+    """The mini runs sent this exact schema to Ollama; editing m1_schema.py would break reproduction."""
+    import hashlib
+    def h(m):
+        return hashlib.sha256(json.dumps(m.model_json_schema(), sort_keys=True).encode()).hexdigest()[:12]
+    assert (h(LLMCaseOutput), h(CaseResult), h(Finding)) == ("dc06f8e0ab62", "7103d9bed335", "9de5c4329bb9")

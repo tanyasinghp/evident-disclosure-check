@@ -1,0 +1,37 @@
+# Draft for Tanya's review (M2 batch 1). All data is synthetic. Not medical advice.
+case_id: C004
+split: test
+bucket: explicit_gap
+proposal_date: 2026-10-15
+applicant: {age: 48, sex: M}
+declarations:
+  - {question_id: Q_HTN, answer: "no"}
+documents:
+  - doc_id: C004-D1
+    doc_type: prescription
+    template: rx_clinic_a
+    render: pdf
+    date: 2019-06-10
+    content:
+      clinic: "Palmgrove Clinic (invented)"
+      doctor: "Dr. K. Iyer (invented), MBBS"
+      patient: {name: "Rajesh Pillai (invented)", age: 41, sex: M}
+      lines:
+        - "c/o occasional headache"
+        - "k/c/o HTN, irregular with medication"
+        - "BP: 146/94 mmHg"
+        - "Rx"
+        - "Tab. Amlodipine 5 mg — 1 OD x 30 days"
+        - "Review after 1 month"
+expected:
+  verdict: likely_non_disclosure
+  findings:
+    - {question_id: Q_HTN, condition: hypertension, strength: explicit, anchor_text: "k/c/o HTN, irregular with medication"}
+tags: [explicit, old_document, explicit_never_stale, kco_shorthand, decision_16]
+difficulty: medium
+notes: >-
+  A 2019 prescription, 7 years before the proposal, records a known HTN diagnosis. On an "ever"
+  question explicit evidence never goes stale (Decision 16), so -> likely_non_disclosure. The
+  same document also has BP 146/94 (numeric) and Amlodipine (medium ambiguity, stale after 2
+  years); both are weaker than the diagnosis line. One expected finding per question, anchored
+  on the strongest evidence.

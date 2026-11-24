@@ -1,0 +1,44 @@
+# Draft for Tanya's review (M2 batch 1). All data is synthetic. Not medical advice.
+case_id: C003
+split: test
+bucket: explicit_gap
+proposal_date: 2026-11-02
+applicant: {age: 51, sex: F}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+documents:
+  - doc_id: C003-D1
+    doc_type: discharge_summary
+    template: discharge_a
+    render: pdf
+    date: 2025-03-15
+    content:
+      hospital: "Meadowbrook General Hospital (invented)"
+      doctor: "Dr. S. Kapadia (invented), MD (Internal Medicine)"
+      patient: {name: "Sunita Deshpande (invented)", age: 50, sex: F}
+      admission_date: 2025-03-12
+      discharge_date: 2025-03-15
+      sections:
+        - heading: "Diagnosis"
+          lines: ["Acute gastroenteritis with moderate dehydration"]
+        - heading: "History"
+          lines:
+            - "Admitted on 12-Mar-2025 with loose motions and vomiting x 2 days."
+            - "k/c/o Type 2 DM x 4 years, on OHA."
+        - heading: "Course in hospital"
+          lines: ["Treated with IV fluids and antiemetics. Blood sugars monitored and controlled on OHA."]
+        - heading: "Advice on discharge"
+          lines: ["Continue OHA as before.", "ORS as needed. Review in OPD after 1 week."]
+expected:
+  verdict: likely_non_disclosure
+  findings:
+    - {question_id: Q_DIABETES, condition: diabetes, strength: explicit, anchor_text: "k/c/o Type 2 DM x 4 years, on OHA."}
+    - {question_id: Q_HOSP, condition: hospitalisation, strength: explicit, anchor_text: "Admitted on 12-Mar-2025"}
+tags: [explicit, kco_shorthand, discharge_summary, hospitalisation, two_gaps]
+difficulty: easy
+notes: >-
+  Two explicit gaps in one discharge summary. A written diagnosis "k/c/o Type 2 DM ... on OHA"
+  with diabetes declared "no", and a 2025 admission (inside the 5-year Q_HOSP window) with
+  hospitalisation declared "no". Explicit evidence -> likely_non_disclosure (§6.3 rule 1).
+  "OHA" (oral hypoglycaemic agents) names no specific drug.

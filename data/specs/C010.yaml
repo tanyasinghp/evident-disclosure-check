@@ -1,0 +1,34 @@
+# Draft for Tanya's review (M2 batch 1). All data is synthetic. Not medical advice.
+case_id: C010
+split: test
+bucket: noisy
+proposal_date: 2026-11-10
+applicant: {age: 42, sex: M}
+declarations:
+  - {question_id: Q_HTN, answer: "no"}
+documents:
+  - doc_id: C010-D1
+    doc_type: prescription
+    template: rx_clinic_b
+    render: scan
+    date: 2026-10-27
+    content:
+      clinic: "Palmgrove Clinic (invented)"
+      doctor: "Dr. K. Iyer (invented), MBBS"
+      patient: {name: "Faisal Shaikh (invented)", age: 42, sex: M}
+      lines:
+        - "c/o headache x 1 week"
+        - "BP: 150/96 mmHg"
+        - "Advised low-salt diet and daily walk for raised BP"
+        - "Review after 2 weeks with home BP readings"
+expected:
+  verdict: likely_non_disclosure
+  findings:
+    - {question_id: Q_HTN, condition: hypertension, strength: explicit, anchor_text: "Advised low-salt diet and daily walk for raised BP"}
+tags: [noisy, scan, handwritten_style, advice, doctor_advice_explicit]
+difficulty: hard
+notes: >-
+  Noisy bucket: a handwritten-style scan (degradation defined in M3). The doctor advised the
+  applicant about raised BP, which is explicit evidence under Decision 3 -> likely_non_disclosure.
+  BP 150/96 alone would only be numeric (refer); the advice line is what shows the applicant was
+  told. Domain check for Tanya: one reading plus lifestyle advice, no drug.

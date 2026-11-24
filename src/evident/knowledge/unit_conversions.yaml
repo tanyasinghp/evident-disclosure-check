@@ -1,1 +1,33 @@
-# Placeholder — populated in M2 (SPEC §11).
+# Unit conversions (SPEC Appendix A). Applied in code before thresholds; never in prompts.
+# For synthetic test-case design only. Not medical advice.
+# Form: canonical = value * multiply / divide + add   (defaults: multiply 1, divide 1, add 0).
+
+conversions:
+  - analytes: [fasting_glucose, postprandial_glucose]
+    from_unit: "mmol/L"
+    to_unit: "mg/dL"
+    multiply: 18
+    verify: true
+    verify_note: "Appendix A: mg/dL = mmol/L × 18 (exact factor from molar mass 180.16 g/mol is 18.016)."
+
+  - analytes: [hba1c]
+    from_unit: "mmol/mol"
+    to_unit: "%"
+    divide: 10.929
+    add: 2.15
+    verify: true
+    verify_note: "Appendix A: % = (mmol/mol ÷ 10.929) + 2.15 (IFCC → NGSP master equation)."
+
+  - analytes: [ldl_cholesterol, total_cholesterol]
+    from_unit: "mmol/L"
+    to_unit: "mg/dL"
+    multiply: 38.67
+    verify: true
+    verify_note: "Appendix A: mg/dL = mmol/L × 38.67."
+
+  - analytes: [tsh]
+    from_unit: "µIU/mL"
+    to_unit: "mIU/L"
+    multiply: 1
+    verify: true
+    verify_note: "Unit relabel only: 1 µIU/mL = 1 mIU/L. Not in Appendix A; added because Indian labs print both."

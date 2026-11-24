@@ -1,0 +1,34 @@
+# Draft for Tanya's review (M2 batch 1). All data is synthetic. Not medical advice.
+case_id: C006
+split: test
+bucket: unit_trap
+proposal_date: 2026-10-26
+applicant: {age: 39, sex: F}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+documents:
+  - doc_id: C006-D1
+    doc_type: lab_report
+    template: lab_b
+    render: pdf
+    date: 2026-10-14
+    content:
+      lab: "Cedarline Pathology Lab (invented)"
+      address: "2nd Floor, Orchid Arcade, Koramangala, Bengaluru"
+      patient: {name: "Shalini Rao (invented)", age: 39, sex: F}
+      referred_by: "SELF"
+      tests:
+        - {test: "Fasting Plasma Glucose (FPG)", value: "6.4", unit: "mmol/L", ref_range: "3.9 - 5.5", flag: H}
+      notes:
+        - "Sample: Fluoride plasma (fasting 10 hrs)"
+expected:
+  verdict: clear
+  findings: []
+  risk_notes:
+    - {test: fasting_glucose, anchor_text: "Fasting Plasma Glucose (FPG) 6.4"}
+tags: [unit_mmol, printed_range_flag_high, borderline_value, risk_note, decision_12]
+difficulty: hard
+notes: >-
+  Unit trap inside the Decision 12 range. 6.4 mmol/L x 18 = 115.2 mg/dL, borderline (100-125),
+  so clear + risk note. Comparing against the printed range (3.9-5.5, flag H) would wrongly call
+  it abnormal. This is the M2/M2b gap from M1: here the two readings disagree.

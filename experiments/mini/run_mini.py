@@ -32,19 +32,12 @@ from evident.llm import (
     model_available,
     server_version,
 )
-from evident.models import (
-    Applicant,
-    CaseResult,
-    Declaration,
-    DocumentText,
-    Finding,
-    LLMCaseOutput,
-    Verdict,
-)
+from evident.models import Applicant, Declaration, DocumentText
 from evident.verify import check_quote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from m1_schema import CaseResult, Finding, LLMCaseOutput, Verdict  # noqa: E402  (frozen pre-§5 schema)
 from report_mini import write_report  # noqa: E402
 
 

@@ -1,1 +1,110 @@
-# Placeholder — populated in M2 (SPEC §11).
+# Lab thresholds (SPEC Appendix A, §6.1, §6.4). Code reads this file; prompts never do.
+# For synthetic test-case design only. Not medical advice.
+# Every entry has `verify: true` until Tanya checks it against a clinical reference.
+#
+# Band semantics: a value v is in a band when from <= v < below (missing bound = open).
+# Bands are evaluated on the canonical value after unit conversion (unit_conversions.yaml).
+# source: fixed      -> use the bands below; the lab's printed range and H/L flag are ignored.
+# source: lab_range  -> use the lab's printed reference range; `fallback_range` only if none is printed.
+# status mapping: normal | borderline (risk note, §6.4) | abnormal (numeric finding, §6.1).
+
+tests:
+  hba1c:
+    question: Q_DIABETES
+    aliases: ["HbA1c", "Glycated Haemoglobin", "Glycated Hemoglobin", "Glycosylated Haemoglobin", "A1c"]
+    canonical_unit: "%"
+    source: fixed
+    bands:
+      - {status: normal, below: 5.7}
+      - {status: borderline, from: 5.7, below: 6.5, label: "prediabetic range (5.7–6.4%)"}
+      - {status: abnormal, from: 6.5, label: "diabetes range (≥ 6.5%)"}
+    verify: true
+    verify_note: "Appendix A. 6.45% falls in borderline by the half-open band."
+
+  fasting_glucose:
+    question: Q_DIABETES
+    aliases: ["FBS", "FPG", "Fasting Blood Sugar", "Fasting Plasma Glucose", "Glucose Fasting"]
+    canonical_unit: "mg/dL"
+    source: fixed
+    bands:
+      - {status: normal, below: 100}
+      - {status: borderline, from: 100, below: 126, label: "impaired fasting glucose range (100–125 mg/dL)"}
+      - {status: abnormal, from: 126, label: "diabetes range (≥ 126 mg/dL)"}
+    verify: true
+    verify_note: "Appendix A. 5.6–6.9 mmol/L (Decision 12) = 100.8–124.2 mg/dL, i.e. borderline."
+
+  postprandial_glucose:
+    question: Q_DIABETES
+    aliases: ["PPBS", "PPBG", "2-hr PG", "Post Prandial Blood Sugar", "Glucose Post Prandial"]
+    canonical_unit: "mg/dL"
+    source: fixed
+    bands:
+      - {status: normal, below: 140}
+      - {status: borderline, from: 140, below: 200, label: "impaired glucose tolerance range (140–199 mg/dL)"}
+      - {status: abnormal, from: 200, label: "diabetes range (≥ 200 mg/dL)"}
+    verify: true
+    verify_note: "Appendix A gives 140–199 borderline and ≥ 200; normal < 140 is implied."
+
+  bp_systolic:
+    question: Q_HTN
+    aliases: ["BP", "Blood Pressure", "SBP"]
+    canonical_unit: "mmHg"
+    source: fixed
+    bands:
+      - {status: normal, below: 140}
+      - {status: abnormal, from: 140, label: "hypertensive range (systolic ≥ 140 mmHg)"}
+    verify: true
+    verify_note: "Appendix A gives only ≥ 140/90; no borderline band defined. BP 'S/D' is split into systolic and diastolic; either abnormal makes the reading abnormal."
+
+  bp_diastolic:
+    question: Q_HTN
+    aliases: ["BP", "Blood Pressure", "DBP"]
+    canonical_unit: "mmHg"
+    source: fixed
+    bands:
+      - {status: normal, below: 90}
+      - {status: abnormal, from: 90, label: "hypertensive range (diastolic ≥ 90 mmHg)"}
+    verify: true
+    verify_note: "Appendix A. No borderline band defined."
+
+  ldl_cholesterol:
+    question: Q_LIPIDS
+    aliases: ["LDL", "LDL-C", "LDL Cholesterol", "LDL Cholesterol (Direct)", "LDL Cholesterol (Calculated)"]
+    canonical_unit: "mg/dL"
+    source: fixed
+    bands:
+      - {status: normal, below: 160}
+      - {status: abnormal, from: 160, label: "high (≥ 160 mg/dL)"}
+    verify: true
+    verify_note: "Appendix A gives only ≥ 160. No borderline band (NCEP ATP III uses 130–159 'borderline high'); open question for Tanya."
+
+  total_cholesterol:
+    question: Q_LIPIDS
+    aliases: ["Total Cholesterol", "TC", "Cholesterol Total", "Serum Cholesterol"]
+    canonical_unit: "mg/dL"
+    source: fixed
+    bands:
+      - {status: normal, below: 240}
+      - {status: abnormal, from: 240, label: "high (≥ 240 mg/dL)"}
+    verify: true
+    verify_note: "Appendix A gives only ≥ 240. No borderline band (NCEP ATP III uses 200–239); open question for Tanya."
+
+  tsh:
+    question: Q_THYROID
+    aliases: ["TSH", "Thyroid Stimulating Hormone", "TSH (Ultrasensitive)"]
+    canonical_unit: "mIU/L"
+    source: lab_range
+    fallback_range: {low: 0.4, high: 4.0}
+    rule: "below low or above high -> abnormal; within -> normal. No borderline band."
+    verify: true
+    verify_note: "Appendix A: lab-dependent, ~0.4–4.0 mIU/L. µIU/mL is numerically equal to mIU/L."
+
+  alt_sgpt:
+    question: Q_LIVER
+    aliases: ["SGPT", "ALT", "SGPT (ALT)", "Alanine Aminotransferase"]
+    canonical_unit: "U/L"
+    source: lab_range
+    fallback_range: {high: 40}
+    rule: "above high -> abnormal; otherwise normal. No borderline band."
+    verify: true
+    verify_note: "Appendix A: lab-dependent upper limit ~40–56 U/L; fallback uses 40. No tolerance above ULN is defined (open question)."

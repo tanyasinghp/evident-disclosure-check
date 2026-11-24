@@ -1,0 +1,343 @@
+"""Case-spec validator (SPEC §7.1). Specs are the single source of truth for labels.
+
+Two layers:
+1. Pydantic models check structure (types, enums, required fields, per-doc-type content).
+2. `load_spec` adds cross-checks that need the whole case or the knowledge files:
+   anchors present in document text, findings only for questions answered "no",
+   invented-name markers, patient consistency, and the expected verdict recomputed
+   from the expected findings under SPEC §6.3.
+
+The §6.3 recomputation here labels *expected* findings only. It is not decide.py (M5),
+which works on predicted findings; M5 tests can compare the two.
+"""
+
+import re
+from datetime import date
+from pathlib import Path
+from typing import Literal
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from evident.knowledge import Knowledge, load_knowledge
+from evident.models import (
+    Applicant,
+    Condition,
+    Declaration,
+    QuestionId,
+    Strength,
+    Verdict,
+    check_condition_matches_question,
+)
+from evident.config import REPO_ROOT
+
+SPECS_DIR = REPO_ROOT / "data" / "specs"
+INVENTED = "(invented)"
+TEMPLATES = {
+    "lab_report": {"lab_a", "lab_b", "lab_c"},
+    "prescription": {"rx_clinic_a", "rx_clinic_b"},
+    "discharge_summary": {"discharge_a"},
+}
+Bucket = Literal["clean", "explicit_gap", "numeric_gap", "unit_trap", "drug_implied", "ambiguous", "noisy"]
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+# --- document content ---------------------------------------------------------
+
+class Patient(Strict):
+    name: str
+    age: int
+    sex: Literal["F", "M"]
+
+
+class LabRow(Strict):
+    test: str
+    value: str                # string so rendering keeps "7.20" or "152/96" exactly
+    unit: str | None = None
+    ref_range: str | None = None
+    flag: Literal["H", "L"] | None = None
+
+    def line(self) -> str:
+        return " ".join(p for p in (self.test, self.value, self.unit, self.ref_range, self.flag) if p)
+
+
+class LabReportContent(Strict):
+    lab: str
+    address: str | None = None
+    patient: Patient
+    referred_by: str
+    tests: list[LabRow] = Field(min_length=1)
+    notes: list[str] = []
+
+
+class PrescriptionContent(Strict):
+    clinic: str
+    doctor: str
+    patient: Patient
+    lines: list[str] = Field(min_length=1)
+
+
+class Section(Strict):
+    heading: str
+    lines: list[str] = Field(min_length=1)
+
+
+class DischargeContent(Strict):
+    hospital: str
+    doctor: str
+    patient: Patient
+    admission_date: date
+    discharge_date: date
+    sections: list[Section] = Field(min_length=1)
+
+
+CONTENT_FOR_TYPE = {
+    "lab_report": LabReportContent,
+    "prescription": PrescriptionContent,
+    "discharge_summary": DischargeContent,
+}
+
+
+class SpecDocument(Strict):
+    doc_id: str
+    doc_type: Literal["lab_report", "prescription", "discharge_summary"]
+    template: str
+    render: Literal["pdf", "scan"]
+    date: date
+    content: LabReportContent | PrescriptionContent | DischargeContent
+
+    @model_validator(mode="before")
+    @classmethod
+    def _typed_content(cls, data: dict) -> dict:
+        """Parse `content` with the model for its doc_type, so errors name the right fields."""
+        model = CONTENT_FOR_TYPE.get(data.get("doc_type"))
+        if model is not None and isinstance(data.get("content"), dict):
+            data = {**data, "content": model.model_validate(data["content"])}
+        return data
+
+    @model_validator(mode="after")
+    def _template_and_dates(self) -> "SpecDocument":
+        if self.template not in TEMPLATES[self.doc_type]:
+            raise ValueError(f"{self.doc_id}: template {self.template!r} not valid for {self.doc_type}")
+        c = self.content
+        if isinstance(c, DischargeContent) and not (c.admission_date <= c.discharge_date <= self.date):
+            raise ValueError(f"{self.doc_id}: need admission_date <= discharge_date <= document date")
+        return self
+
+    def text_lines(self) -> list[str]:
+        """Every line of text the document will show. Rendering (M3) must not add or drop content."""
+        c = self.content
+        p = f"{c.patient.name} {c.patient.age} Y / {c.patient.sex}"
+        if isinstance(c, LabReportContent):
+            return [c.lab, *([c.address] if c.address else []), p, f"Ref. by: {c.referred_by}",
+                    *(r.line() for r in c.tests), *c.notes]
+        if isinstance(c, PrescriptionContent):
+            return [c.clinic, c.doctor, p, *c.lines]
+        return [c.hospital, c.doctor, p, *(x for s in c.sections for x in (s.heading, *s.lines))]
+
+    def names_needing_marker(self) -> list[str]:
+        c = self.content
+        names = [c.patient.name]
+        if isinstance(c, LabReportContent):
+            names.append(c.lab)
+            if c.referred_by.upper() != "SELF":
+                names.append(c.referred_by)
+        elif isinstance(c, PrescriptionContent):
+            names += [c.clinic, c.doctor]
+        else:
+            names += [c.hospital, c.doctor]
+        return names
+
+
+# --- expected labels ----------------------------------------------------------
+
+class ExpectedFinding(Strict):
+    question_id: QuestionId
+    condition: Condition
+    strength: Strength
+    anchor_text: str
+
+    @model_validator(mode="after")
+    def _condition_matches(self) -> "ExpectedFinding":
+        check_condition_matches_question(self.question_id, self.condition)
+        return self
+
+
+class ExpectedRiskNote(Strict):
+    test: str                 # key in lab_thresholds.yaml
+    anchor_text: str
+
+
+class Expected(Strict):
+    verdict: Verdict
+    findings: list[ExpectedFinding] = []
+    risk_notes: list[ExpectedRiskNote] = []
+
+
+class CaseSpec(Strict):
+    case_id: str = Field(pattern=r"^C\d{3}$")
+    split: Literal["dev", "test"]
+    bucket: Bucket
+    proposal_date: date
+    applicant: Applicant
+    declarations: list[Declaration] = Field(min_length=1)
+    documents: list[SpecDocument] = Field(min_length=1, max_length=3)
+    expected: Expected
+    tags: list[str] = Field(min_length=1)
+    difficulty: Literal["easy", "medium", "hard"]
+    notes: str
+
+    @model_validator(mode="after")
+    def _structure(self) -> "CaseSpec":
+        qids = [d.question_id for d in self.declarations]
+        if len(qids) != len(set(qids)):
+            raise ValueError("duplicate question_id in declarations")
+        want_ids = [f"{self.case_id}-D{i}" for i in range(1, len(self.documents) + 1)]
+        if [d.doc_id for d in self.documents] != want_ids:
+            raise ValueError(f"doc_ids must be {want_ids}")
+        for d in self.documents:
+            if d.date > self.proposal_date:
+                raise ValueError(f"{d.doc_id}: document dated after proposal_date")
+        return self
+
+    def answer(self, question_id: str) -> str | None:
+        return next((d.answer for d in self.declarations if d.question_id == question_id), None)
+
+
+# --- cross-checks ---------------------------------------------------------------
+
+def normalise_ws(s: str) -> str:
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def docs_containing(spec: CaseSpec, anchor: str) -> list[SpecDocument]:
+    a = normalise_ws(anchor)
+    return [d for d in spec.documents if any(a in normalise_ws(line) for line in d.text_lines())]
+
+
+def full_years(start: date, end: date) -> int:
+    return end.year - start.year - ((end.month, end.day) < (start.month, start.day))
+
+
+def check_names_and_patients(spec: CaseSpec) -> list[str]:
+    errors = []
+    for d in spec.documents:
+        errors += [f"{d.doc_id}: name without {INVENTED!r}: {n!r}" for n in d.names_needing_marker()
+                   if INVENTED not in n]
+        p, y = d.content.patient, full_years(d.date, spec.proposal_date)
+        if p.sex != spec.applicant.sex:
+            errors.append(f"{d.doc_id}: patient sex {p.sex} != applicant {spec.applicant.sex}")
+        if p.age not in (spec.applicant.age - y, spec.applicant.age - y - 1):
+            errors.append(f"{d.doc_id}: patient age {p.age} inconsistent with applicant age "
+                          f"{spec.applicant.age} and a document {y} full year(s) old")
+    return errors
+
+
+def check_anchors(spec: CaseSpec) -> list[str]:
+    anchors = [f.anchor_text for f in spec.expected.findings] + [r.anchor_text for r in spec.expected.risk_notes]
+    return [f"anchor_text not found in any document: {a!r}" for a in anchors if not docs_containing(spec, a)]
+
+
+def check_declared_no(spec: CaseSpec) -> list[str]:
+    """§6.2: findings exist only for questions answered "no"."""
+    return [f"expected finding for {f.question_id}, which was answered {spec.answer(f.question_id)!r}"
+            for f in spec.expected.findings if spec.answer(f.question_id) != "no"]
+
+
+def check_risk_note_tests(spec: CaseSpec, k: Knowledge) -> list[str]:
+    return [f"risk note test {r.test!r} not in lab_thresholds.yaml"
+            for r in spec.expected.risk_notes if r.test not in k.lab_tests]
+
+
+def drug_in(anchor: str, k: Knowledge) -> str | None:
+    """Generic drug named in an anchor, matched on whole-word aliases."""
+    for name, drug in k.drugs.items():
+        if any(re.search(rf"\b{re.escape(a)}\b", anchor, re.IGNORECASE) for a in drug.aliases):
+            return name
+    return None
+
+
+def is_stale(spec: CaseSpec, f: ExpectedFinding, k: Knowledge) -> bool:
+    """Stale per questions.yaml, using the oldest document that contains the anchor."""
+    q = k.questions[f.question_id]
+    if q.lookback is None:
+        return False
+    window = getattr(q.lookback, f.strength)
+    if window.window_days is None:
+        return False
+    oldest = min(evidence_date(d, f.question_id) for d in docs_containing(spec, f.anchor_text))
+    return (spec.proposal_date - oldest).days > window.window_days
+
+
+def evidence_date(doc: SpecDocument, question_id: str) -> date:
+    """Q_HOSP is measured from the admission date (questions.yaml); everything else from the document date."""
+    if question_id == "Q_HOSP" and isinstance(doc.content, DischargeContent):
+        return doc.content.admission_date
+    return doc.date
+
+
+def check_policy(spec: CaseSpec, k: Knowledge) -> list[str]:
+    """Recompute the expected verdict from the expected findings under SPEC §6.3."""
+    errors: list[str] = []
+    level = [f for f in spec.expected.findings if f.question_id != "Q_MEDS"]
+    meds = [f for f in spec.expected.findings if f.question_id == "Q_MEDS"]
+    for f in spec.expected.findings:
+        q = k.questions[f.question_id]
+        if q.lookback and is_stale(spec, f, k) and getattr(q.lookback, f.strength).outside == "ignore":
+            errors.append(f"{f.question_id} finding is outside the question's window; it should not be expected")
+    supports_ldn = []
+    for f in level:
+        if is_stale(spec, f, k):
+            continue
+        if f.strength == "explicit":
+            supports_ldn.append(f)
+        elif f.strength == "implied":
+            drug = drug_in(f.anchor_text, k)
+            if drug is None:
+                errors.append(f"implied finding anchor names no drug in the map: {f.anchor_text!r}")
+            elif k.drugs[drug].ambiguity == "low":
+                supports_ldn.append(f)
+    if supports_ldn:
+        policy: Verdict = "likely_non_disclosure"
+    elif level or meds:
+        policy = "refer"
+    else:
+        policy = "clear"
+    if spec.expected.verdict != policy:
+        errors.append(f"expected verdict {spec.expected.verdict!r} but §6.3 gives {policy!r} "
+                      "for the expected findings")
+    return errors
+
+
+class SpecError(ValueError):
+    pass
+
+
+def validate_spec(spec: CaseSpec, k: Knowledge | None = None) -> None:
+    k = k or load_knowledge()
+    errors = (check_names_and_patients(spec) + check_anchors(spec) + check_declared_no(spec)
+              + check_risk_note_tests(spec, k))
+    if not errors:  # the policy check needs anchors that resolve
+        errors += check_policy(spec, k)
+    if errors:
+        raise SpecError(f"{spec.case_id}: " + "; ".join(errors))
+
+
+def load_spec(path: Path) -> CaseSpec:
+    with open(path) as f:
+        spec = CaseSpec.model_validate(yaml.safe_load(f))
+    if path.stem != spec.case_id:
+        raise SpecError(f"{path.name}: case_id {spec.case_id} does not match the file name")
+    validate_spec(spec)
+    return spec
+
+
+def spec_paths(specs_dir: Path = SPECS_DIR) -> list[Path]:
+    return sorted(specs_dir.glob("C*.yaml"))
+
+
+def load_all_specs(specs_dir: Path = SPECS_DIR) -> list[CaseSpec]:
+    return [load_spec(p) for p in spec_paths(specs_dir)]

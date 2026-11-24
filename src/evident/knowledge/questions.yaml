@@ -1,0 +1,95 @@
+# Proposal-form questions (SPEC Appendix C) and look-back windows (SPEC §6.5, Decision 16).
+# Windows are measured back from the case's proposal_date.
+# For synthetic test-case design only. Not medical advice.
+#
+# lookback.<strength>:
+#   window_days: null          -> no window; evidence never goes stale
+#   window_days: N, outside: stale  -> older evidence counts but is stale (caps verdict at refer)
+#   window_days: N, outside: ignore -> older evidence is outside the question; no finding
+# Q_MEDS uses `current` instead: the Rx course covers proposal_date, or the Rx is <= rx_max_age_days old.
+# Years are written as days (365 per year) so code needs no calendar logic.
+
+questions:
+  Q_DIABETES:
+    text: "Have you ever been diagnosed with or treated for diabetes or high blood sugar?"
+    condition: diabetes
+    lookback:
+      explicit: {window_days: null}
+      implied: {window_days: 730, outside: stale}
+      numeric: {window_days: null}
+    verify: true
+    verify_note: "Decision 16: explicit never stale; drug-implied stale after 2 years; numeric has no window."
+
+  Q_HTN:
+    text: "Have you ever been diagnosed with or treated for high blood pressure?"
+    condition: hypertension
+    lookback:
+      explicit: {window_days: null}
+      implied: {window_days: 730, outside: stale}
+      numeric: {window_days: null}
+    verify: true
+    verify_note: "Decision 16."
+
+  Q_LIPIDS:
+    text: "Have you ever been told you have high cholesterol?"
+    condition: dyslipidemia
+    lookback:
+      explicit: {window_days: null}
+      implied: {window_days: 730, outside: stale}
+      numeric: {window_days: null}
+    verify: true
+    verify_note: "Decision 16."
+
+  Q_LIVER:
+    text: "Have you had any liver disorder or abnormal liver tests?"
+    condition: liver_disorder
+    lookback:
+      explicit: {window_days: null}
+      implied: {window_days: 730, outside: stale}
+      numeric: {window_days: null}
+    verify: true
+    verify_note: "Decision 16. No drug in the map implies liver_disorder yet."
+
+  Q_THYROID:
+    text: "Do you have any thyroid disorder?"
+    condition: thyroid_disorder
+    lookback:
+      explicit: {window_days: 730, outside: stale}
+      implied: {window_days: 730, outside: stale}
+      numeric: {window_days: 730, outside: stale}
+    verify: true
+    verify_note: "Decision 16: 2 years for any evidence; stale caps at refer."
+
+  Q_TOBACCO:
+    text: "Do you use tobacco in any form?"
+    condition: tobacco_use
+    lookback:
+      explicit: {window_days: 730, outside: stale}
+      implied: {window_days: 730, outside: stale}
+      numeric: {window_days: 730, outside: stale}
+    verify: true
+    verify_note: "Decision 16: 2 years for any evidence; stale caps at refer."
+
+  Q_HOSP:
+    text: "Have you been hospitalised in the last 5 years?"
+    condition: hospitalisation
+    lookback:
+      explicit: {window_days: 1825, outside: ignore}
+      implied: {window_days: 1825, outside: ignore}
+      numeric: {window_days: 1825, outside: ignore}
+    verify: true
+    verify_note: "Decision 16: 5 years; older admissions are outside the question. Measured from the admission date."
+
+  Q_MEDS:
+    text: "Are you currently taking any medication regularly?"
+    condition: regular_medication
+    current:
+      course_covers_proposal_date: true
+      rx_max_age_days: 90
+      outside: ignore
+    regular_schedule:
+      frequencies: ["OD", "BD", "TDS", "QID", "HS"]
+      min_course_days: 30
+      open_ended_words: ["continue", "long term", "till further advice"]
+    verify: true
+    verify_note: "Decision 16 / §6.1. QID and the open-ended phrases beyond 'continue' added by agent."

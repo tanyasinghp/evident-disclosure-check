@@ -1,0 +1,87 @@
+"""Knowledge files load, are internally consistent, and every entry awaits human verification."""
+
+import pytest
+
+from evident.knowledge import load_knowledge
+
+K = load_knowledge()
+
+
+def test_every_entry_marked_verify_true_with_note():
+    entries = K.all_entries()
+    assert len(entries) == len(K.lab_tests) + len(K.conversions) + len(K.drugs) + len(K.questions)
+    assert [name for name, e in entries if e.verify is not True or not e.verify_note.strip()] == []
+
+
+def test_all_eight_questions_present():
+    assert len(K.questions) == 8
+
+
+@pytest.mark.parametrize("test,value,status", [
+    ("hba1c", 5.69, "normal"), ("hba1c", 5.7, "borderline"), ("hba1c", 6.4, "borderline"),
+    ("hba1c", 6.49, "borderline"), ("hba1c", 6.5, "abnormal"),
+    ("fasting_glucose", 99.9, "normal"), ("fasting_glucose", 100, "borderline"),
+    ("fasting_glucose", 125.9, "borderline"), ("fasting_glucose", 126, "abnormal"),
+    ("postprandial_glucose", 139.9, "normal"), ("postprandial_glucose", 140, "borderline"),
+    ("postprandial_glucose", 200, "abnormal"),
+    ("bp_systolic", 139, "normal"), ("bp_systolic", 140, "abnormal"),
+    ("bp_diastolic", 89, "normal"), ("bp_diastolic", 90, "abnormal"),
+    ("ldl_cholesterol", 159, "normal"), ("ldl_cholesterol", 160, "abnormal"),
+    ("total_cholesterol", 239, "normal"), ("total_cholesterol", 240, "abnormal"),
+])
+def test_fixed_band_edges(test, value, status):
+    assert K.lab_tests[test].status_for(value) == status
+
+
+def test_lab_range_tests_have_fallbacks():
+    assert K.lab_tests["tsh"].fallback_range.model_dump() == {"low": 0.4, "high": 4.0}
+    assert K.lab_tests["alt_sgpt"].fallback_range.high == 40
+
+
+def _conv(analyte, from_unit):
+    return next(c for c in K.conversions if analyte in c.analytes and c.from_unit == from_unit)
+
+
+def test_conversions_match_appendix_a():
+    assert _conv("fasting_glucose", "mmol/L").apply(7.4) == pytest.approx(133.2)
+    assert _conv("hba1c", "mmol/mol").apply(48) == pytest.approx(48 / 10.929 + 2.15)
+    assert _conv("ldl_cholesterol", "mmol/L").apply(4.0) == pytest.approx(154.68)
+
+
+@pytest.mark.parametrize("mmol", [5.6, 6.0, 6.4, 6.9])
+def test_decision_12_unit_trap_range_is_borderline(mmol):
+    """5.6–6.9 mmol/L sits above a typical printed range (3.9–5.5) but is borderline by fixed cut-off."""
+    mg = _conv("fasting_glucose", "mmol/L").apply(mmol)
+    assert K.lab_tests["fasting_glucose"].status_for(mg) == "borderline"
+
+
+def test_drug_map_matches_appendix_b():
+    d = {k: (v.condition, v.ambiguity) for k, v in K.drugs.items()}
+    assert d["metformin"] == ("diabetes", "high")
+    assert d["telmisartan"] == ("hypertension", "low")
+    assert d["amlodipine"] == ("hypertension", "medium")
+    assert d["atorvastatin"] == ("dyslipidemia", "medium")
+    assert d["levothyroxine"] == ("thyroid_disorder", "low")
+    assert d["clopidogrel"] == (None, "high")          # Q_MEDS only
+    assert d["salbutamol"] == (None, "medium")         # Q_MEDS only
+
+
+def test_aliases_unique_across_drugs():
+    seen: dict[str, str] = {}
+    for name, drug in K.drugs.items():
+        for a in drug.aliases:
+            assert a.lower() not in seen, f"{a} in both {seen.get(a.lower())} and {name}"
+            seen[a.lower()] = name
+
+
+def test_lookback_windows_match_decision_16():
+    q = K.questions
+    for qid in ("Q_DIABETES", "Q_HTN", "Q_LIPIDS", "Q_LIVER"):
+        lb = q[qid].lookback
+        assert lb.explicit.window_days is None and lb.numeric.window_days is None
+        assert (lb.implied.window_days, lb.implied.outside) == (730, "stale")
+    for qid in ("Q_THYROID", "Q_TOBACCO"):
+        for w in (q[qid].lookback.explicit, q[qid].lookback.implied, q[qid].lookback.numeric):
+            assert (w.window_days, w.outside) == (730, "stale")
+    assert (q["Q_HOSP"].lookback.explicit.window_days, q["Q_HOSP"].lookback.explicit.outside) == (1825, "ignore")
+    assert q["Q_MEDS"].current.rx_max_age_days == 90 and q["Q_MEDS"].lookback is None

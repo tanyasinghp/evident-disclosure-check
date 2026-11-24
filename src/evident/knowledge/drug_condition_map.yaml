@@ -1,1 +1,122 @@
-# Placeholder — populated in M2 (SPEC §11).
+# Drug → condition map (SPEC Appendix B, §6.1, §6.3). Code reads this file; prompts never do.
+# For synthetic test-case design only. Not medical advice.
+# Generic names only. Case documents use invented brand names next to the generic
+# ("Tab. Telvanta 40 (Telmisartan 40 mg)"); matching is on the generic.
+#
+# condition: null -> the drug matches no proposal-form question (Decision 15, call 6);
+#   it can only produce a Q_MEDS finding.
+# A written indication for a different condition overrides this map (§6.1).
+
+drugs:
+  metformin:
+    aliases: ["Metformin", "Metformin Hydrochloride"]
+    condition: diabetes
+    ambiguity: high
+    verify: true
+    verify_note: "Appendix B: also used for PCOS and prediabetes."
+
+  glimepiride:
+    aliases: ["Glimepiride"]
+    condition: diabetes
+    ambiguity: low
+    verify: true
+    verify_note: "Appendix B."
+
+  gliclazide:
+    aliases: ["Gliclazide"]
+    condition: diabetes
+    ambiguity: low
+    verify: true
+    verify_note: "Appendix B."
+
+  sitagliptin:
+    aliases: ["Sitagliptin"]
+    condition: diabetes
+    ambiguity: low
+    verify: true
+    verify_note: "Appendix B."
+
+  vildagliptin:
+    aliases: ["Vildagliptin"]
+    condition: diabetes
+    ambiguity: low
+    verify: true
+    verify_note: "Appendix B."
+
+  insulin:
+    aliases: ["Insulin", "Insulin Glargine", "Insulin Aspart", "Insulin Lispro", "Human Insulin", "Insulin Degludec"]
+    condition: diabetes
+    ambiguity: low
+    verify: true
+    verify_note: "Appendix B says 'Insulin (glargine etc.)'; aliases beyond glargine added by agent."
+
+  telmisartan:
+    aliases: ["Telmisartan"]
+    condition: hypertension
+    ambiguity: low
+    verify: true
+    verify_note: "Appendix B."
+
+  losartan:
+    aliases: ["Losartan", "Losartan Potassium"]
+    condition: hypertension
+    ambiguity: low
+    verify: true
+    verify_note: "Appendix B."
+
+  amlodipine:
+    aliases: ["Amlodipine"]
+    condition: hypertension
+    ambiguity: medium
+    verify: true
+    verify_note: "Appendix B: also used for angina."
+
+  atorvastatin:
+    aliases: ["Atorvastatin"]
+    condition: dyslipidemia
+    ambiguity: medium
+    verify: true
+    verify_note: "Appendix B: sometimes preventive."
+
+  rosuvastatin:
+    aliases: ["Rosuvastatin"]
+    condition: dyslipidemia
+    ambiguity: medium
+    verify: true
+    verify_note: "Appendix B: sometimes preventive."
+
+  levothyroxine:
+    aliases: ["Levothyroxine", "Levothyroxine Sodium", "Thyroxine"]
+    condition: thyroid_disorder
+    ambiguity: low
+    verify: true
+    verify_note: "Appendix B says hypothyroidism; mapped to the thyroid_disorder enum value."
+
+  clopidogrel:
+    aliases: ["Clopidogrel"]
+    condition: null
+    ambiguity: high
+    verify: true
+    verify_note: "Appendix B: possible cardiac history. No matching question -> Q_MEDS only."
+
+  aspirin_low_dose:
+    aliases: ["Aspirin", "Acetylsalicylic Acid"]
+    condition: null
+    ambiguity: high
+    max_dose_mg: 150
+    verify: true
+    verify_note: "Appendix B: low-dose aspirin, possible cardiac history. 'Low dose' cut-off of ≤ 150 mg added by agent. No matching question -> Q_MEDS only."
+
+  salbutamol:
+    aliases: ["Salbutamol", "Albuterol", "Levosalbutamol"]
+    condition: null
+    ambiguity: medium
+    verify: true
+    verify_note: "Appendix B: asthma/COPD; short courses for acute illness. No matching question -> Q_MEDS only."
+
+  budesonide:
+    aliases: ["Budesonide"]
+    condition: null
+    ambiguity: medium
+    verify: true
+    verify_note: "Appendix B (inhaler): asthma/COPD. No matching question -> Q_MEDS only."

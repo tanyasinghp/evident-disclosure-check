@@ -1,0 +1,36 @@
+# Draft for Tanya's review (M2 batch 1). All data is synthetic. Not medical advice.
+case_id: C001
+split: dev
+bucket: clean
+proposal_date: 2026-10-12
+applicant: {age: 46, sex: M}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+documents:
+  - doc_id: C001-D1
+    doc_type: lab_report
+    template: lab_a
+    render: pdf
+    date: 2026-09-28
+    content:
+      lab: "Bluepeak Diagnostics (invented)"
+      address: "Shop 3, Maple Heights, Baner Road, Pune"
+      patient: {name: "Nikhil Sawant (invented)", age: 46, sex: M}
+      referred_by: "SELF"
+      tests:
+        - {test: "Fasting Blood Sugar (FBS)", value: "108", unit: "mg/dL", ref_range: "70 - 100", flag: H}
+        - {test: "HbA1c (Glycated Haemoglobin)", value: "5.6", unit: "%", ref_range: "Non-diabetic: < 5.7; Prediabetic: 5.7 - 6.4; Diabetic: >= 6.5"}
+      notes:
+        - "Method (HbA1c): HPLC"
+expected:
+  verdict: clear
+  findings: []
+  risk_notes:
+    - {test: fasting_glucose, anchor_text: "Fasting Blood Sugar (FBS) 108"}
+tags: [looks_suspicious, borderline_value, lab_flag_high, risk_note]
+difficulty: medium
+notes: >-
+  Looks suspicious: the lab prints H next to FBS 108 mg/dL and HbA1c is 5.6%, just under 5.7.
+  By the fixed cut-offs, FBS 108 is borderline (100-125) and HbA1c 5.6 is normal. Borderline
+  values give a risk note, not a finding (Decision 1, §6.4). The printed H flag is ignored for
+  fixed-cut-off tests.
