@@ -1,0 +1,24 @@
+{% extends "base.html.j2" %}
+{% block style %}
+body { font-family: "PT Sans"; font-size: 10.5pt; }
+.lh { display: flex; justify-content: space-between; border-bottom: 2px solid #7a2e2e; padding-bottom: 6px; }
+.clinic { font-size: 17pt; font-weight: 700; color: #7a2e2e; }
+.dr { font-size: 10pt; }
+.reg { font-size: 8.5pt; color: #555; }
+.date { text-align: right; font-size: 10pt; margin-top: 4px; }
+.pt { margin: 10px 0 12px; padding: 4px 0; border-bottom: 0.5px solid #bbb; }
+.line { margin: 5px 0; }
+.rx { font-size: 18pt; font-weight: 700; color: #7a2e2e; margin: 10px 0 4px; }
+.bp { margin-top: 36px; display: flex; justify-content: space-between; font-size: 8.5pt; color: #444; }
+{% endblock %}
+{% block body %}
+<div class="lh">
+  <div><div class="clinic">{{ c.clinic|name }}</div><div class="dr">{{ c.doctor|name }}</div><div class="reg">Reg. No. {{ reg_no }}</div></div>
+  <div class="date">Date: {{ doc.date|date }}</div>
+</div>
+<div class="pt">Name: {{ c.patient.name|name }} &nbsp;&nbsp;&nbsp; Age/Sex: {{ c.patient.age }} Y / {{ c.patient.sex }}</div>
+{% for line in c.lines %}
+{% if line == "Rx" %}<p class="rx">{{ line }}</p>{% else %}<p class="line">{{ line }}</p>{% endif %}
+{% endfor %}
+<div class="bp">{% for b in bp.prescription %}<span>{{ b }}</span>{% endfor %}</div>
+{% endblock %}

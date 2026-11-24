@@ -1,0 +1,36 @@
+{% extends "base.html.j2" %}
+{% block style %}
+body { font-family: "Lato"; }
+.hdr { border-bottom: 3px solid #1f5fa8; padding-bottom: 6px; margin-bottom: 8px; }
+.lab { font-size: 18pt; font-weight: 700; color: #1f5fa8; }
+.addr { font-size: 9pt; color: #444; }
+.pt { border: 1px solid #9db6d6; margin: 6px 0 10px; }
+.pt td { padding: 4px 6px; font-size: 9.5pt; width: 50%; }
+.title { background: #e8f0fa; font-weight: 700; padding: 4px 6px; margin-bottom: 4px; }
+.res th { text-align: left; font-size: 9pt; border-bottom: 1.5px solid #1f5fa8; padding: 4px; }
+.res td { padding: 4px; border-bottom: 0.5px solid #ccd8e8; vertical-align: top; }
+.flag { font-weight: 700; color: #b00; }
+.notes p { font-size: 8.5pt; font-style: italic; margin-top: 3px; }
+.bp p { font-size: 8.5pt; color: #333; margin-top: 2px; }
+.sig { margin-top: 18px; text-align: right; font-size: 9pt; }
+{% endblock %}
+{% block body %}
+<div class="hdr">
+  <div class="lab">{{ c.lab|name }}</div>
+  {% if c.address %}<div class="addr">{{ c.address }}</div>{% endif %}
+</div>
+<table class="pt">
+  <tr><td>Patient: <b>{{ c.patient.name|name }}</b></td><td>Age/Sex: {{ c.patient.age }} Y / {{ c.patient.sex }}</td></tr>
+  <tr><td>Ref. by: {{ c.referred_by|name }}</td><td>Lab No.: BPD{{ ref_no }}</td></tr>
+  <tr><td>Collected: {{ doc.date|date }}</td><td>Reported: {{ doc.date|date }}</td></tr>
+</table>
+<div class="title">Laboratory Report</div>
+<table class="res">
+  <tr><th>Test</th><th>Result</th><th>Flag</th><th>Units</th><th>Biological Ref. Interval</th></tr>
+  {% for r in c.tests %}
+  <tr><td>{{ r.test }}</td><td>{{ r.value }}</td><td class="flag">{{ r.flag or "" }}</td><td>{{ r.unit or "" }}</td><td>{{ r.ref_range or "" }}</td></tr>
+  {% endfor %}
+</table>
+<div class="notes">{% for n in c.notes %}<p>{{ n }}</p>{% endfor %}</div>
+<div class="bp">{% for b in bp.lab_report %}<p>{{ b }}</p>{% endfor %}</div>
+{% endblock %}

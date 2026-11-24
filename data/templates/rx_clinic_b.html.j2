@@ -1,0 +1,25 @@
+{% extends "base.html.j2" %}
+{% block style %}
+body { font-family: "Lato"; }
+.pad { border-left: 8px solid #3b5b92; padding-left: 12px; }
+.clinic { font-family: "PT Serif"; font-size: 16pt; font-weight: 700; color: #3b5b92; }
+.dr { font-family: "PT Serif"; font-size: 10pt; }
+.reg { font-size: 8.5pt; color: #555; }
+.meta { display: flex; justify-content: space-between; margin: 8px 0 6px; font-size: 9.5pt; border-bottom: 1px solid #3b5b92; padding-bottom: 4px; }
+.body { min-height: 120mm; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, #d6deea 27px, #d6deea 28px); padding-top: 4px; }
+.line { margin: 0; line-height: 28px; font-size: 10.5pt; }
+.hand .line { font-family: "Kalam"; font-size: 13pt; color: #1a2a6c; }
+.bp { margin-top: 18px; display: flex; justify-content: space-between; font-size: 8.5pt; color: #444; }
+{% endblock %}
+{% block body %}
+<div class="pad">
+  <div class="clinic">{{ c.clinic|name }}</div>
+  <div class="dr">{{ c.doctor|name }}</div>
+  <div class="reg">Reg. No. {{ reg_no }}</div>
+  <div class="meta"><span>Name: {{ c.patient.name|name }} &nbsp; Age/Sex: {{ c.patient.age }} Y / {{ c.patient.sex }}</span><span>Date: {{ doc.date|date }}</span></div>
+  <div class="body{% if handwritten %} hand{% endif %}">
+    {% for line in c.lines %}<p class="line">{{ line }}</p>{% endfor %}
+  </div>
+  <div class="bp">{% for b in bp.prescription %}<span>{{ b }}</span>{% endfor %}</div>
+</div>
+{% endblock %}

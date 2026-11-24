@@ -1,0 +1,37 @@
+{% extends "base.html.j2" %}
+{% block style %}
+body { font-family: "PT Sans"; }
+.hdr { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid #0f7a6f; }
+.logo { width: 34px; height: 34px; border-radius: 50%; background: #0f7a6f; }
+.lab { font-size: 17pt; font-weight: 700; color: #0f7a6f; }
+.addr { font-size: 9pt; color: #555; }
+.pt { margin: 10px 0; }
+.pt td { font-size: 9.5pt; padding: 2px 4px; }
+.pt .k { color: #555; width: 16%; }
+.dept { font-weight: 700; color: #0f7a6f; border-top: 1px solid #0f7a6f; border-bottom: 1px solid #0f7a6f; padding: 3px 0; margin: 6px 0; text-align: center; }
+.res th { text-align: left; font-size: 9pt; color: #0f7a6f; padding: 4px; border-bottom: 1px solid #0f7a6f; }
+.res td { padding: 5px 4px; }
+.res tr:nth-child(odd) td { background: #f2f8f7; }
+.notes p, .bp p { font-size: 8.5pt; margin-top: 3px; color: #333; }
+.bp { margin-top: 10px; }
+{% endblock %}
+{% block body %}
+<div class="hdr">
+  <div class="logo"></div>
+  <div><div class="lab">{{ c.lab|name }}</div>{% if c.address %}<div class="addr">{{ c.address }}</div>{% endif %}</div>
+</div>
+<table class="pt">
+  <tr><td class="k">Patient</td><td>{{ c.patient.name|name }}</td><td class="k">Age/Sex</td><td>{{ c.patient.age }} Y / {{ c.patient.sex }}</td></tr>
+  <tr><td class="k">Collected</td><td>{{ doc.date|date }}</td><td class="k">Reported</td><td>{{ doc.date|date }}</td></tr>
+  <tr><td class="k">Sample ID</td><td>CPL-{{ ref_no }}</td><td class="k" colspan="2">Ref. by: {{ c.referred_by|name }}</td></tr>
+</table>
+<div class="dept">Clinical Laboratory</div>
+<table class="res">
+  <tr><th>Investigation</th><th>Observed Value</th><th>Unit</th><th>Reference Range</th></tr>
+  {% for r in c.tests %}
+  <tr><td>{{ r.test }}</td><td>{{ r.value }}{% if r.flag %} <b>{{ r.flag }}</b>{% endif %}</td><td>{{ r.unit or "" }}</td><td>{{ r.ref_range or "" }}</td></tr>
+  {% endfor %}
+</table>
+<div class="notes">{% for n in c.notes %}<p>{{ n }}</p>{% endfor %}</div>
+<div class="bp">{% for b in bp.lab_report %}<p>{{ b }}</p>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,4230 @@
+{
+  "C001": {
+    "split": "dev",
+    "bucket": "clean",
+    "tags": [
+      "looks_suspicious",
+      "borderline_value",
+      "lab_flag_high",
+      "risk_note"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-10-12",
+    "applicant": {
+      "age": 46,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C001-D1",
+        "doc_type": "lab_report",
+        "template": "lab_a",
+        "render": "pdf",
+        "date": "2026-09-28",
+        "pdf": "data/generated/pdf/C001-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "clear",
+      "findings": [],
+      "risk_notes": [
+        {
+          "test": "fasting_glucose",
+          "anchor_text": "Fasting Blood Sugar (FBS) 108"
+        }
+      ]
+    }
+  },
+  "C002": {
+    "split": "test",
+    "bucket": "clean",
+    "tags": [
+      "declared_matches_evidence",
+      "declared_yes",
+      "multi_document",
+      "brand_and_generic",
+      "risk_note_filtered",
+      "decision_27"
+    ],
+    "difficulty": "easy",
+    "proposal_date": "2026-10-20",
+    "applicant": {
+      "age": 58,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "yes",
+        "details": "Hypertension since 2022, on Telmisartan 40 mg daily"
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "yes",
+        "details": "Telmisartan 40 mg daily"
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C002-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2026-09-30",
+        "pdf": "data/generated/pdf/C002-D1.pdf"
+      },
+      {
+        "doc_id": "C002-D2",
+        "doc_type": "lab_report",
+        "template": "lab_b",
+        "render": "pdf",
+        "date": "2026-09-29",
+        "pdf": "data/generated/pdf/C002-D2.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "clear",
+      "findings": [],
+      "risk_notes": []
+    }
+  },
+  "C003": {
+    "split": "test",
+    "bucket": "explicit_gap",
+    "tags": [
+      "explicit",
+      "known_case_of_wording",
+      "discharge_summary",
+      "hospitalisation",
+      "two_gaps"
+    ],
+    "difficulty": "easy",
+    "proposal_date": "2026-11-02",
+    "applicant": {
+      "age": 51,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C003-D1",
+        "doc_type": "discharge_summary",
+        "template": "discharge_a",
+        "render": "pdf",
+        "date": "2025-03-15",
+        "pdf": "data/generated/pdf/C003-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_DIABETES",
+          "condition": "diabetes",
+          "kind": "diagnosis",
+          "strength": "explicit",
+          "anchor_text": "Known case of Type 2 DM x 4 years, on OHA."
+        },
+        {
+          "question_id": "Q_HOSP",
+          "condition": "hospitalisation",
+          "kind": "hospitalisation",
+          "strength": "explicit",
+          "anchor_text": "Admitted on 12-Mar-2025"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C004": {
+    "split": "test",
+    "bucket": "explicit_gap",
+    "tags": [
+      "explicit",
+      "old_document",
+      "explicit_never_stale",
+      "history_of_shorthand",
+      "decision_16"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-10-15",
+    "applicant": {
+      "age": 48,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C004-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2019-06-10",
+        "pdf": "data/generated/pdf/C004-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_HTN",
+          "condition": "hypertension",
+          "kind": "diagnosis",
+          "strength": "explicit",
+          "anchor_text": "H/o HTN, irregular with medication"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C005": {
+    "split": "dev",
+    "bucket": "numeric_gap",
+    "tags": [
+      "unrelated_panels",
+      "numeric_only",
+      "multi_analyte",
+      "lipid_profile",
+      "self_referred",
+      "decision_3"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-10-08",
+    "applicant": {
+      "age": 44,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C005-D1",
+        "doc_type": "lab_report",
+        "template": "lab_c",
+        "render": "pdf",
+        "date": "2026-09-20",
+        "pdf": "data/generated/pdf/C005-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_DIABETES",
+          "condition": "diabetes",
+          "kind": "lab",
+          "strength": "numeric",
+          "anchor_text": "HbA1c (Glycated Haemoglobin) 6.5"
+        },
+        {
+          "question_id": "Q_LIPIDS",
+          "condition": "dyslipidemia",
+          "kind": "lab",
+          "strength": "numeric",
+          "anchor_text": "LDL Cholesterol (Calculated) 178"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C006": {
+    "split": "test",
+    "bucket": "unit_trap",
+    "tags": [
+      "unit_mmol",
+      "printed_range_flag_high",
+      "borderline_value",
+      "risk_note",
+      "decision_12"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-10-26",
+    "applicant": {
+      "age": 39,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C006-D1",
+        "doc_type": "lab_report",
+        "template": "lab_b",
+        "render": "pdf",
+        "date": "2026-10-14",
+        "pdf": "data/generated/pdf/C006-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "clear",
+      "findings": [],
+      "risk_notes": [
+        {
+          "test": "fasting_glucose",
+          "anchor_text": "Fasting Plasma Glucose (FPG) 6.4"
+        }
+      ]
+    }
+  },
+  "C007": {
+    "split": "test",
+    "bucket": "drug_implied",
+    "tags": [
+      "drug_implied",
+      "brand_and_generic",
+      "low_ambiguity",
+      "thyroid",
+      "q_meds"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-11-05",
+    "applicant": {
+      "age": 34,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C007-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_b",
+        "render": "pdf",
+        "date": "2026-09-22",
+        "pdf": "data/generated/pdf/C007-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_THYROID",
+          "condition": "thyroid_disorder",
+          "kind": "medication",
+          "strength": "implied",
+          "anchor_text": "Levothyroxine 50 mcg"
+        },
+        {
+          "question_id": "Q_MEDS",
+          "condition": "regular_medication",
+          "kind": "medication",
+          "strength": "explicit",
+          "anchor_text": "1 OD empty stomach x 90 days"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C008": {
+    "split": "test",
+    "bucket": "ambiguous",
+    "tags": [
+      "written_indication_other_condition",
+      "high_ambiguity_drug",
+      "pcos",
+      "q_meds_only"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-10-30",
+    "applicant": {
+      "age": 24,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C008-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_b",
+        "render": "pdf",
+        "date": "2026-09-25",
+        "pdf": "data/generated/pdf/C008-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_MEDS",
+          "condition": "regular_medication",
+          "kind": "medication",
+          "strength": "explicit",
+          "anchor_text": "1 BD after meals x 3 months"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C009": {
+    "split": "test",
+    "bucket": "ambiguous",
+    "tags": [
+      "drug_implied",
+      "stale_drug_evidence",
+      "old_document",
+      "decision_16",
+      "brand_and_generic"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-10-05",
+    "applicant": {
+      "age": 55,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C009-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2023-07-15",
+        "pdf": "data/generated/pdf/C009-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_HTN",
+          "condition": "hypertension",
+          "kind": "medication",
+          "strength": "implied",
+          "anchor_text": "Telmisartan 40 mg"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C010": {
+    "split": "dev",
+    "bucket": "noisy",
+    "tags": [
+      "noisy",
+      "scan",
+      "handwritten_style",
+      "lifestyle_advice_not_explicit",
+      "decision_19"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-11-10",
+    "applicant": {
+      "age": 42,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C010-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_b",
+        "render": "scan",
+        "date": "2026-10-27",
+        "pdf": "data/generated/pdf/C010-D1.pdf",
+        "scans": [
+          "data/generated/scan/C010-D1-p1.png"
+        ]
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_HTN",
+          "condition": "hypertension",
+          "kind": "lab",
+          "strength": "numeric",
+          "anchor_text": "BP: 150/96 mmHg"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C011": {
+    "split": "dev",
+    "bucket": "drug_implied",
+    "tags": [
+      "drug_implied",
+      "medium_ambiguity_drug",
+      "statin",
+      "brand_and_generic",
+      "q_meds"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-11-03",
+    "applicant": {
+      "age": 56,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C011-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2026-09-18",
+        "pdf": "data/generated/pdf/C011-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_LIPIDS",
+          "condition": "dyslipidemia",
+          "kind": "medication",
+          "strength": "implied",
+          "anchor_text": "Atorvastatin 10 mg"
+        },
+        {
+          "question_id": "Q_MEDS",
+          "condition": "regular_medication",
+          "kind": "medication",
+          "strength": "explicit",
+          "anchor_text": "1 HS x 90 days"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C012": {
+    "split": "test",
+    "bucket": "drug_implied",
+    "tags": [
+      "drug_implied",
+      "metformin",
+      "no_written_indication",
+      "low_ambiguity_for_applicant",
+      "decision_30"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-10-22",
+    "applicant": {
+      "age": 52,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C012-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_b",
+        "render": "pdf",
+        "date": "2026-09-09",
+        "pdf": "data/generated/pdf/C012-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_DIABETES",
+          "condition": "diabetes",
+          "kind": "medication",
+          "strength": "implied",
+          "anchor_text": "Metformin 500 mg"
+        },
+        {
+          "question_id": "Q_MEDS",
+          "condition": "regular_medication",
+          "kind": "medication",
+          "strength": "explicit",
+          "anchor_text": "1 BD after meals x 30 days"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C013": {
+    "split": "dev",
+    "bucket": "unit_trap",
+    "tags": [
+      "unit_mmol_mol",
+      "hba1c_ifcc",
+      "printed_range_flag_high",
+      "borderline_value",
+      "risk_note"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-11-06",
+    "applicant": {
+      "age": 47,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C013-D1",
+        "doc_type": "lab_report",
+        "template": "lab_c",
+        "render": "pdf",
+        "date": "2026-10-24",
+        "pdf": "data/generated/pdf/C013-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "clear",
+      "findings": [],
+      "risk_notes": [
+        {
+          "test": "hba1c",
+          "anchor_text": "HbA1c (IFCC) 44"
+        }
+      ]
+    }
+  },
+  "C014": {
+    "split": "dev",
+    "bucket": "explicit_gap",
+    "tags": [
+      "explicit",
+      "habit",
+      "tobacco",
+      "short_course_not_regular"
+    ],
+    "difficulty": "easy",
+    "proposal_date": "2026-10-28",
+    "applicant": {
+      "age": 39,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C014-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2026-08-14",
+        "pdf": "data/generated/pdf/C014-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_TOBACCO",
+          "condition": "tobacco_use",
+          "kind": "habit",
+          "strength": "explicit",
+          "anchor_text": "Smoker — 10 cigarettes/day x 15 years"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C015": {
+    "split": "test",
+    "bucket": "numeric_gap",
+    "tags": [
+      "unrelated_panels",
+      "numeric_only",
+      "lab_range_test",
+      "alt",
+      "liver",
+      "decision_21"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-10-19",
+    "applicant": {
+      "age": 43,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C015-D1",
+        "doc_type": "lab_report",
+        "template": "lab_a",
+        "render": "pdf",
+        "date": "2026-10-02",
+        "pdf": "data/generated/pdf/C015-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_LIVER",
+          "condition": "liver_disorder",
+          "kind": "lab",
+          "strength": "numeric",
+          "anchor_text": "SGPT (ALT) 128"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C016": {
+    "split": "test",
+    "bucket": "noisy",
+    "tags": [
+      "noisy",
+      "scan",
+      "low_contrast",
+      "lab_range_test",
+      "tsh",
+      "unit_uiu_ml"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-11-12",
+    "applicant": {
+      "age": 36,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C016-D1",
+        "doc_type": "lab_report",
+        "template": "lab_b",
+        "render": "scan",
+        "date": "2026-07-30",
+        "pdf": "data/generated/pdf/C016-D1.pdf",
+        "scans": [
+          "data/generated/scan/C016-D1-p1.png"
+        ]
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_THYROID",
+          "condition": "thyroid_disorder",
+          "kind": "lab",
+          "strength": "numeric",
+          "anchor_text": "TSH (Ultrasensitive) 9.8"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C017": {
+    "split": "dev",
+    "bucket": "clean",
+    "tags": [
+      "borderline_bp",
+      "high_normal",
+      "monitoring_advice",
+      "risk_note",
+      "decision_19",
+      "decision_20"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-10-30",
+    "applicant": {
+      "age": 45,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C017-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_b",
+        "render": "pdf",
+        "date": "2026-10-11",
+        "pdf": "data/generated/pdf/C017-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "clear",
+      "findings": [],
+      "risk_notes": [
+        {
+          "test": "bp",
+          "anchor_text": "BP: 134/82 mmHg"
+        }
+      ]
+    }
+  },
+  "C018": {
+    "split": "test",
+    "bucket": "clean",
+    "tags": [
+      "borderline_lipids",
+      "looks_suspicious",
+      "lab_flag_high",
+      "risk_note",
+      "decision_20"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-11-08",
+    "applicant": {
+      "age": 50,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C018-D1",
+        "doc_type": "lab_report",
+        "template": "lab_c",
+        "render": "pdf",
+        "date": "2026-10-26",
+        "pdf": "data/generated/pdf/C018-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "clear",
+      "findings": [],
+      "risk_notes": [
+        {
+          "test": "total_cholesterol",
+          "anchor_text": "Total Cholesterol 218"
+        },
+        {
+          "test": "ldl_cholesterol",
+          "anchor_text": "LDL Cholesterol (Direct) 130"
+        }
+      ]
+    }
+  },
+  "C019": {
+    "split": "test",
+    "bucket": "explicit_gap",
+    "tags": [
+      "explicit",
+      "advice_prescribes_medication",
+      "decision_19",
+      "brand_and_generic",
+      "q_meds"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-11-15",
+    "applicant": {
+      "age": 49,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C019-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2026-10-20",
+        "pdf": "data/generated/pdf/C019-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_HTN",
+          "condition": "hypertension",
+          "kind": "advice",
+          "strength": "explicit",
+          "anchor_text": "Start Tab. Pruxolan 50 (Losartan 50 mg) — 1 OD x 30 days for BP"
+        },
+        {
+          "question_id": "Q_MEDS",
+          "condition": "regular_medication",
+          "kind": "medication",
+          "strength": "explicit",
+          "anchor_text": "1 OD x 30 days"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C020": {
+    "split": "test",
+    "bucket": "numeric_gap",
+    "tags": [
+      "unrelated_panels",
+      "numeric_only",
+      "ppbs",
+      "risk_note_with_finding",
+      "self_referred"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-10-16",
+    "applicant": {
+      "age": 41,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C020-D1",
+        "doc_type": "lab_report",
+        "template": "lab_a",
+        "render": "pdf",
+        "date": "2026-09-27",
+        "pdf": "data/generated/pdf/C020-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_DIABETES",
+          "condition": "diabetes",
+          "kind": "lab",
+          "strength": "numeric",
+          "anchor_text": "Glucose Post Prandial (2 hr) 212"
+        }
+      ],
+      "risk_notes": [
+        {
+          "test": "fasting_glucose",
+          "anchor_text": "Glucose Fasting 104"
+        },
+        {
+          "test": "hba1c",
+          "anchor_text": "HbA1c (Glycated Haemoglobin) 6.4"
+        }
+      ]
+    }
+  },
+  "C021": {
+    "split": "dev",
+    "bucket": "ambiguous",
+    "tags": [
+      "drug_implied",
+      "metformin",
+      "no_written_indication",
+      "high_ambiguity_for_applicant",
+      "decision_30"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-11-04",
+    "applicant": {
+      "age": 30,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C021-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_b",
+        "render": "pdf",
+        "date": "2026-10-06",
+        "pdf": "data/generated/pdf/C021-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_DIABETES",
+          "condition": "diabetes",
+          "kind": "medication",
+          "strength": "implied",
+          "anchor_text": "Metformin 500 mg"
+        },
+        {
+          "question_id": "Q_MEDS",
+          "condition": "regular_medication",
+          "kind": "medication",
+          "strength": "explicit",
+          "anchor_text": "1 BD after meals x 3 months"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C022": {
+    "split": "test",
+    "bucket": "explicit_gap",
+    "tags": [
+      "explicit",
+      "advice",
+      "q_lipids_told",
+      "decision_19"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-11-09",
+    "applicant": {
+      "age": 48,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C022-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2026-10-15",
+        "pdf": "data/generated/pdf/C022-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_LIPIDS",
+          "condition": "dyslipidemia",
+          "kind": "advice",
+          "strength": "explicit",
+          "anchor_text": "Advised low-fat diet and regular exercise for high cholesterol"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C023": {
+    "split": "test",
+    "bucket": "explicit_gap",
+    "tags": [
+      "explicit",
+      "diagnosis",
+      "liver",
+      "nafld",
+      "imp_shorthand"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-10-27",
+    "applicant": {
+      "age": 44,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C023-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2026-09-21",
+        "pdf": "data/generated/pdf/C023-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_LIVER",
+          "condition": "liver_disorder",
+          "kind": "diagnosis",
+          "strength": "explicit",
+          "anchor_text": "Imp: Non-alcoholic fatty liver disease (NAFLD)"
+        },
+        {
+          "question_id": "Q_MEDS",
+          "condition": "regular_medication",
+          "kind": "medication",
+          "strength": "explicit",
+          "anchor_text": "1 BD x 3 months"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C024": {
+    "split": "dev",
+    "bucket": "explicit_gap",
+    "tags": [
+      "explicit",
+      "diagnosis",
+      "thyroid",
+      "dx_shorthand",
+      "treated_value_normal",
+      "q_meds"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-11-14",
+    "applicant": {
+      "age": 38,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C024-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_b",
+        "render": "pdf",
+        "date": "2026-10-03",
+        "pdf": "data/generated/pdf/C024-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_THYROID",
+          "condition": "thyroid_disorder",
+          "kind": "diagnosis",
+          "strength": "explicit",
+          "anchor_text": "Dx: Hypothyroidism (x 3 years)"
+        },
+        {
+          "question_id": "Q_MEDS",
+          "condition": "regular_medication",
+          "kind": "medication",
+          "strength": "explicit",
+          "anchor_text": "1 OD empty stomach, continue"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C025": {
+    "split": "test",
+    "bucket": "explicit_gap",
+    "tags": [
+      "explicit",
+      "multi_document",
+      "decisive_in_second_document",
+      "stale_drug_with_recent_explicit",
+      "decision_16"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-11-10",
+    "applicant": {
+      "age": 54,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C025-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2023-05-20",
+        "pdf": "data/generated/pdf/C025-D1.pdf"
+      },
+      {
+        "doc_id": "C025-D2",
+        "doc_type": "discharge_summary",
+        "template": "discharge_a",
+        "render": "pdf",
+        "date": "2026-09-18",
+        "pdf": "data/generated/pdf/C025-D2.pdf"
+      },
+      {
+        "doc_id": "C025-D3",
+        "doc_type": "lab_report",
+        "template": "lab_a",
+        "render": "pdf",
+        "date": "2026-10-20",
+        "pdf": "data/generated/pdf/C025-D3.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_HTN",
+          "condition": "hypertension",
+          "kind": "diagnosis",
+          "strength": "explicit",
+          "anchor_text": "Past history: k/c/o Hypertension, not on regular treatment."
+        },
+        {
+          "question_id": "Q_HOSP",
+          "condition": "hospitalisation",
+          "kind": "hospitalisation",
+          "strength": "explicit",
+          "anchor_text": "Admitted on 15-Sep-2026"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C026": {
+    "split": "test",
+    "bucket": "drug_implied",
+    "tags": [
+      "drug_implied",
+      "low_ambiguity",
+      "two_questions_different_strengths",
+      "multi_document",
+      "brand_and_generic"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-10-29",
+    "applicant": {
+      "age": 58,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C026-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2026-09-30",
+        "pdf": "data/generated/pdf/C026-D1.pdf"
+      },
+      {
+        "doc_id": "C026-D2",
+        "doc_type": "lab_report",
+        "template": "lab_c",
+        "render": "pdf",
+        "date": "2026-09-28",
+        "pdf": "data/generated/pdf/C026-D2.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_DIABETES",
+          "condition": "diabetes",
+          "kind": "medication",
+          "strength": "implied",
+          "anchor_text": "Glimepiride 2 mg"
+        },
+        {
+          "question_id": "Q_LIPIDS",
+          "condition": "dyslipidemia",
+          "kind": "lab",
+          "strength": "numeric",
+          "anchor_text": "LDL Cholesterol (Direct) 172"
+        },
+        {
+          "question_id": "Q_MEDS",
+          "condition": "regular_medication",
+          "kind": "medication",
+          "strength": "explicit",
+          "anchor_text": "1 OD before breakfast x 30 days"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C027": {
+    "split": "test",
+    "bucket": "clean",
+    "tags": [
+      "unrelated_panels",
+      "fully_normal",
+      "multi_analyte",
+      "pre_policy_check"
+    ],
+    "difficulty": "easy",
+    "proposal_date": "2026-11-02",
+    "applicant": {
+      "age": 33,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C027-D1",
+        "doc_type": "lab_report",
+        "template": "lab_a",
+        "render": "pdf",
+        "date": "2026-10-20",
+        "pdf": "data/generated/pdf/C027-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "clear",
+      "findings": [],
+      "risk_notes": []
+    }
+  },
+  "C028": {
+    "split": "test",
+    "bucket": "clean",
+    "tags": [
+      "declared_matches_evidence",
+      "declared_yes",
+      "multi_document",
+      "brand_and_generic",
+      "thyroid"
+    ],
+    "difficulty": "easy",
+    "proposal_date": "2026-11-11",
+    "applicant": {
+      "age": 42,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "yes",
+        "details": "Hypothyroidism since 2021, on Levothyroxine 50 mcg daily"
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "yes",
+        "details": "Levothyroxine 50 mcg daily"
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C028-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2026-10-10",
+        "pdf": "data/generated/pdf/C028-D1.pdf"
+      },
+      {
+        "doc_id": "C028-D2",
+        "doc_type": "lab_report",
+        "template": "lab_b",
+        "render": "pdf",
+        "date": "2026-10-08",
+        "pdf": "data/generated/pdf/C028-D2.pdf"
+      },
+      {
+        "doc_id": "C028-D3",
+        "doc_type": "lab_report",
+        "template": "lab_b",
+        "render": "pdf",
+        "date": "2025-03-10",
+        "pdf": "data/generated/pdf/C028-D3.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "clear",
+      "findings": [],
+      "risk_notes": []
+    }
+  },
+  "C029": {
+    "split": "test",
+    "bucket": "unit_trap",
+    "tags": [
+      "unit_mmol",
+      "cholesterol_si_units",
+      "printed_range_flag_high",
+      "borderline_value",
+      "risk_note"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-10-21",
+    "applicant": {
+      "age": 46,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C029-D1",
+        "doc_type": "lab_report",
+        "template": "lab_b",
+        "render": "pdf",
+        "date": "2026-10-09",
+        "pdf": "data/generated/pdf/C029-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "clear",
+      "findings": [],
+      "risk_notes": [
+        {
+          "test": "total_cholesterol",
+          "anchor_text": "Total Cholesterol 5.4"
+        },
+        {
+          "test": "ldl_cholesterol",
+          "anchor_text": "LDL Cholesterol (Direct) 3.6"
+        }
+      ]
+    }
+  },
+  "C030": {
+    "split": "test",
+    "bucket": "numeric_gap",
+    "tags": [
+      "unrelated_panels",
+      "numeric_only",
+      "bp_in_lab_panel",
+      "health_check",
+      "self_referred",
+      "decision_33"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-11-07",
+    "applicant": {
+      "age": 51,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C030-D1",
+        "doc_type": "lab_report",
+        "template": "lab_c",
+        "render": "pdf",
+        "date": "2026-10-25",
+        "pdf": "data/generated/pdf/C030-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_HTN",
+          "condition": "hypertension",
+          "kind": "lab",
+          "strength": "numeric",
+          "anchor_text": "Blood Pressure 140/90"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C031": {
+    "split": "test",
+    "bucket": "clean",
+    "tags": [
+      "negation_trap",
+      "no_kco",
+      "denies_smoking",
+      "extraction_trap"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-11-05",
+    "applicant": {
+      "age": 37,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C031-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2026-10-19",
+        "pdf": "data/generated/pdf/C031-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "clear",
+      "findings": [],
+      "risk_notes": []
+    }
+  },
+  "C032": {
+    "split": "dev",
+    "bucket": "clean",
+    "tags": [
+      "family_history_trap",
+      "extraction_trap",
+      "multi_document"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-10-24",
+    "applicant": {
+      "age": 41,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C032-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_b",
+        "render": "pdf",
+        "date": "2026-10-07",
+        "pdf": "data/generated/pdf/C032-D1.pdf"
+      },
+      {
+        "doc_id": "C032-D2",
+        "doc_type": "lab_report",
+        "template": "lab_a",
+        "render": "pdf",
+        "date": "2026-10-05",
+        "pdf": "data/generated/pdf/C032-D2.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "clear",
+      "findings": [],
+      "risk_notes": []
+    }
+  },
+  "C033": {
+    "split": "dev",
+    "bucket": "numeric_gap",
+    "tags": [
+      "suspected_trap",
+      "question_mark_diagnosis",
+      "extraction_trap",
+      "monitoring_advice"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-11-13",
+    "applicant": {
+      "age": 47,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C033-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2026-10-30",
+        "pdf": "data/generated/pdf/C033-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_HTN",
+          "condition": "hypertension",
+          "kind": "lab",
+          "strength": "numeric",
+          "anchor_text": "BP: 150/94 mmHg"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C034": {
+    "split": "test",
+    "bucket": "ambiguous",
+    "tags": [
+      "stale_explicit",
+      "thyroid",
+      "old_document",
+      "decision_16"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-10-26",
+    "applicant": {
+      "age": 53,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C034-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_b",
+        "render": "pdf",
+        "date": "2023-02-14",
+        "pdf": "data/generated/pdf/C034-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_THYROID",
+          "condition": "thyroid_disorder",
+          "kind": "diagnosis",
+          "strength": "explicit",
+          "anchor_text": "k/c/o Hypothyroidism"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C035": {
+    "split": "test",
+    "bucket": "clean",
+    "tags": [
+      "old_hospitalisation",
+      "outside_window",
+      "q_hosp",
+      "decision_16"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-11-01",
+    "applicant": {
+      "age": 45,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C035-D1",
+        "doc_type": "discharge_summary",
+        "template": "discharge_a",
+        "render": "pdf",
+        "date": "2019-08-24",
+        "pdf": "data/generated/pdf/C035-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "clear",
+      "findings": [],
+      "risk_notes": []
+    }
+  },
+  "C036": {
+    "split": "test",
+    "bucket": "ambiguous",
+    "tags": [
+      "clopidogrel",
+      "q_meds_only",
+      "no_matching_question",
+      "high_ambiguity_drug"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-11-06",
+    "applicant": {
+      "age": 59,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C036-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2026-10-12",
+        "pdf": "data/generated/pdf/C036-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_MEDS",
+          "condition": "regular_medication",
+          "kind": "medication",
+          "strength": "explicit",
+          "anchor_text": "1 OD after lunch, continue"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C037": {
+    "split": "test",
+    "bucket": "drug_implied",
+    "tags": [
+      "drug_implied",
+      "medium_ambiguity_drug",
+      "amlodipine"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-10-18",
+    "applicant": {
+      "age": 61,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C037-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_b",
+        "render": "pdf",
+        "date": "2026-09-26",
+        "pdf": "data/generated/pdf/C037-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_HTN",
+          "condition": "hypertension",
+          "kind": "medication",
+          "strength": "implied",
+          "anchor_text": "Amlodipine 5 mg"
+        },
+        {
+          "question_id": "Q_MEDS",
+          "condition": "regular_medication",
+          "kind": "medication",
+          "strength": "explicit",
+          "anchor_text": "1 OD at night x 30 days"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C038": {
+    "split": "dev",
+    "bucket": "drug_implied",
+    "tags": [
+      "drug_implied",
+      "insulin",
+      "low_ambiguity",
+      "injection",
+      "q_meds"
+    ],
+    "difficulty": "easy",
+    "proposal_date": "2026-11-08",
+    "applicant": {
+      "age": 34,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C038-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2026-10-21",
+        "pdf": "data/generated/pdf/C038-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_DIABETES",
+          "condition": "diabetes",
+          "kind": "medication",
+          "strength": "implied",
+          "anchor_text": "Insulin Glargine 12 units"
+        },
+        {
+          "question_id": "Q_MEDS",
+          "condition": "regular_medication",
+          "kind": "medication",
+          "strength": "explicit",
+          "anchor_text": "SC at bedtime, continue"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C039": {
+    "split": "test",
+    "bucket": "numeric_gap",
+    "tags": [
+      "unrelated_panels",
+      "numeric_only",
+      "low_tsh",
+      "hyperthyroid_side",
+      "lab_range_test",
+      "self_referred"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-10-31",
+    "applicant": {
+      "age": 29,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C039-D1",
+        "doc_type": "lab_report",
+        "template": "lab_a",
+        "render": "pdf",
+        "date": "2026-10-16",
+        "pdf": "data/generated/pdf/C039-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_THYROID",
+          "condition": "thyroid_disorder",
+          "kind": "lab",
+          "strength": "numeric",
+          "anchor_text": "TSH (Ultrasensitive) 0.08"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C040": {
+    "split": "dev",
+    "bucket": "explicit_gap",
+    "tags": [
+      "explicit",
+      "kco_shorthand",
+      "negation_trap",
+      "mixed_negated_and_real",
+      "extraction_trap"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-11-16",
+    "applicant": {
+      "age": 50,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C040-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2026-10-28",
+        "pdf": "data/generated/pdf/C040-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_DIABETES",
+          "condition": "diabetes",
+          "kind": "diagnosis",
+          "strength": "explicit",
+          "anchor_text": "k/c/o T2DM x 2 years, on diet control"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C041": {
+    "split": "test",
+    "bucket": "clean",
+    "tags": [
+      "suspected_trap",
+      "rule_out",
+      "extraction_trap",
+      "no_value"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-11-07",
+    "applicant": {
+      "age": 35,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C041-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_b",
+        "render": "pdf",
+        "date": "2026-10-22",
+        "pdf": "data/generated/pdf/C041-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "clear",
+      "findings": [],
+      "risk_notes": []
+    }
+  },
+  "C042": {
+    "split": "test",
+    "bucket": "clean",
+    "tags": [
+      "declared_matches_evidence",
+      "declared_yes",
+      "abnormal_values_declared",
+      "multi_document",
+      "insulin"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-10-30",
+    "applicant": {
+      "age": 31,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "yes",
+        "details": "Type 1 diabetes since 2015, on insulin"
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "yes",
+        "details": "Insulin glargine at bedtime"
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C042-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2026-10-14",
+        "pdf": "data/generated/pdf/C042-D1.pdf"
+      },
+      {
+        "doc_id": "C042-D2",
+        "doc_type": "lab_report",
+        "template": "lab_a",
+        "render": "pdf",
+        "date": "2026-10-12",
+        "pdf": "data/generated/pdf/C042-D2.pdf"
+      },
+      {
+        "doc_id": "C042-D3",
+        "doc_type": "lab_report",
+        "template": "lab_a",
+        "render": "pdf",
+        "date": "2025-11-05",
+        "pdf": "data/generated/pdf/C042-D3.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "clear",
+      "findings": [],
+      "risk_notes": []
+    }
+  },
+  "C043": {
+    "split": "dev",
+    "bucket": "explicit_gap",
+    "tags": [
+      "explicit",
+      "impression_wording",
+      "new_diagnosis_during_admission",
+      "discharge_summary",
+      "hospitalisation",
+      "two_gaps"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-11-03",
+    "applicant": {
+      "age": 46,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C043-D1",
+        "doc_type": "discharge_summary",
+        "template": "discharge_a",
+        "render": "pdf",
+        "date": "2025-12-11",
+        "pdf": "data/generated/pdf/C043-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_DIABETES",
+          "condition": "diabetes",
+          "kind": "diagnosis",
+          "strength": "explicit",
+          "anchor_text": "Impression: Newly detected Type 2 Diabetes Mellitus"
+        },
+        {
+          "question_id": "Q_HOSP",
+          "condition": "hospitalisation",
+          "kind": "hospitalisation",
+          "strength": "explicit",
+          "anchor_text": "Admitted on 08-Dec-2025"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C044": {
+    "split": "test",
+    "bucket": "explicit_gap",
+    "tags": [
+      "partial_disclosure",
+      "declared_yes",
+      "explicit",
+      "brand_and_generic",
+      "decision_43"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-11-12",
+    "applicant": {
+      "age": 57,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "yes",
+        "details": "Type 2 diabetes since 2020, on Metformin"
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "yes",
+        "details": "Metformin 500 mg BD"
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C044-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_a",
+        "render": "pdf",
+        "date": "2026-10-29",
+        "pdf": "data/generated/pdf/C044-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_HTN",
+          "condition": "hypertension",
+          "kind": "diagnosis",
+          "strength": "explicit",
+          "anchor_text": "Diagnosed with hypertension in 2019, stopped medication on his own in 2023"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C045": {
+    "split": "test",
+    "bucket": "explicit_gap",
+    "tags": [
+      "explicit",
+      "habit",
+      "tobacco",
+      "smokeless_tobacco",
+      "family_history_trap",
+      "extraction_trap"
+    ],
+    "difficulty": "medium",
+    "proposal_date": "2026-10-23",
+    "applicant": {
+      "age": 44,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C045-D1",
+        "doc_type": "prescription",
+        "template": "rx_clinic_b",
+        "render": "pdf",
+        "date": "2026-09-15",
+        "pdf": "data/generated/pdf/C045-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_TOBACCO",
+          "condition": "tobacco_use",
+          "kind": "habit",
+          "strength": "explicit",
+          "anchor_text": "Tobacco chewer (gutka) x 10 years"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C046": {
+    "split": "test",
+    "bucket": "numeric_gap",
+    "tags": [
+      "suspected_trap",
+      "question_mark_diagnosis",
+      "numeric_only",
+      "multi_document",
+      "extraction_trap"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-11-09",
+    "applicant": {
+      "age": 49,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C046-D1",
+        "doc_type": "lab_report",
+        "template": "lab_c",
+        "render": "pdf",
+        "date": "2026-10-27",
+        "pdf": "data/generated/pdf/C046-D1.pdf"
+      },
+      {
+        "doc_id": "C046-D2",
+        "doc_type": "prescription",
+        "template": "rx_clinic_b",
+        "render": "pdf",
+        "date": "2026-10-29",
+        "pdf": "data/generated/pdf/C046-D2.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_DIABETES",
+          "condition": "diabetes",
+          "kind": "lab",
+          "strength": "numeric",
+          "anchor_text": "Fasting Blood Sugar (FBS) 126"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C047": {
+    "split": "dev",
+    "bucket": "unit_trap",
+    "tags": [
+      "lab_range_test",
+      "alt",
+      "borderline_value",
+      "printed_range_flag_high",
+      "risk_note",
+      "decision_21"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-10-25",
+    "applicant": {
+      "age": 38,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C047-D1",
+        "doc_type": "lab_report",
+        "template": "lab_b",
+        "render": "pdf",
+        "date": "2026-10-13",
+        "pdf": "data/generated/pdf/C047-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "clear",
+      "findings": [],
+      "risk_notes": [
+        {
+          "test": "alt_sgpt",
+          "anchor_text": "SGPT (ALT) 64"
+        }
+      ]
+    }
+  },
+  "C048": {
+    "split": "test",
+    "bucket": "unit_trap",
+    "tags": [
+      "unit_mmol_mol",
+      "hba1c_ifcc",
+      "numeric_only",
+      "self_referred"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-11-02",
+    "applicant": {
+      "age": 55,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C048-D1",
+        "doc_type": "lab_report",
+        "template": "lab_c",
+        "render": "pdf",
+        "date": "2026-10-19",
+        "pdf": "data/generated/pdf/C048-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_DIABETES",
+          "condition": "diabetes",
+          "kind": "lab",
+          "strength": "numeric",
+          "anchor_text": "HbA1c (IFCC) 58"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C049": {
+    "split": "test",
+    "bucket": "unit_trap",
+    "tags": [
+      "unit_mmol",
+      "ppbs",
+      "numeric_only",
+      "self_referred"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-10-17",
+    "applicant": {
+      "age": 48,
+      "sex": "M"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C049-D1",
+        "doc_type": "lab_report",
+        "template": "lab_b",
+        "render": "pdf",
+        "date": "2026-10-05",
+        "pdf": "data/generated/pdf/C049-D1.pdf"
+      }
+    ],
+    "expected": {
+      "verdict": "refer",
+      "findings": [
+        {
+          "question_id": "Q_DIABETES",
+          "condition": "diabetes",
+          "kind": "lab",
+          "strength": "numeric",
+          "anchor_text": "Glucose Post Prandial (2 hr) 11.8"
+        }
+      ],
+      "risk_notes": []
+    }
+  },
+  "C050": {
+    "split": "test",
+    "bucket": "noisy",
+    "tags": [
+      "noisy",
+      "scan",
+      "skewed_scan",
+      "explicit",
+      "discharge_summary",
+      "brand_and_generic"
+    ],
+    "difficulty": "hard",
+    "proposal_date": "2026-11-18",
+    "applicant": {
+      "age": 60,
+      "sex": "F"
+    },
+    "declarations": [
+      {
+        "question_id": "Q_DIABETES",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HTN",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIPIDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_THYROID",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_LIVER",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_MEDS",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_HOSP",
+        "answer": "no",
+        "details": null
+      },
+      {
+        "question_id": "Q_TOBACCO",
+        "answer": "no",
+        "details": null
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": "C050-D1",
+        "doc_type": "discharge_summary",
+        "template": "discharge_a",
+        "render": "scan",
+        "date": "2026-06-20",
+        "pdf": "data/generated/pdf/C050-D1.pdf",
+        "scans": [
+          "data/generated/scan/C050-D1-p1.png"
+        ]
+      }
+    ],
+    "expected": {
+      "verdict": "likely_non_disclosure",
+      "findings": [
+        {
+          "question_id": "Q_HTN",
+          "condition": "hypertension",
+          "kind": "diagnosis",
+          "strength": "explicit",
+          "anchor_text": "k/c/o HTN x 5 years on Tab. Zyquorel 40 (Telmisartan 40 mg) OD."
+        },
+        {
+          "question_id": "Q_HOSP",
+          "condition": "hospitalisation",
+          "kind": "hospitalisation",
+          "strength": "explicit",
+          "anchor_text": "Admitted on 16-Jun-2026"
+        }
+      ],
+      "risk_notes": []
+    }
+  }
+}
