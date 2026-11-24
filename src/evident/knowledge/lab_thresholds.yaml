@@ -6,6 +6,9 @@
 # Bands are evaluated on the canonical value after unit conversion (unit_conversions.yaml).
 # source: fixed      -> use the bands below; the lab's printed range and H/L flag are ignored.
 # source: lab_range  -> use the lab's printed reference range; `fallback_range` only if none is printed.
+#   borderline_up_to_x_uln: values above the upper limit (ULN) up to and including this multiple are
+#   borderline; above it, abnormal.
+# BP: systolic and diastolic are banded separately; the reading's status is the worse of the two.
 # status mapping: normal | borderline (risk note, §6.4) | abnormal (numeric finding, §6.1).
 
 tests:
@@ -51,10 +54,11 @@ tests:
     canonical_unit: "mmHg"
     source: fixed
     bands:
-      - {status: normal, below: 140}
+      - {status: normal, below: 130}
+      - {status: borderline, from: 130, below: 140, label: "high-normal (systolic 130–139 mmHg)"}
       - {status: abnormal, from: 140, label: "hypertensive range (systolic ≥ 140 mmHg)"}
     verify: true
-    verify_note: "Appendix A gives only ≥ 140/90; no borderline band defined. BP 'S/D' is split into systolic and diastolic; either abnormal makes the reading abnormal."
+    verify_note: "Appendix A (≥ 140) + Decision 20 (high-normal 130–139). Reading status = worse of systolic and diastolic."
 
   bp_diastolic:
     question: Q_HTN
@@ -62,10 +66,11 @@ tests:
     canonical_unit: "mmHg"
     source: fixed
     bands:
-      - {status: normal, below: 90}
+      - {status: normal, below: 85}
+      - {status: borderline, from: 85, below: 90, label: "high-normal (diastolic 85–89 mmHg)"}
       - {status: abnormal, from: 90, label: "hypertensive range (diastolic ≥ 90 mmHg)"}
     verify: true
-    verify_note: "Appendix A. No borderline band defined."
+    verify_note: "Appendix A (≥ 90) + Decision 20 (high-normal 85–89)."
 
   ldl_cholesterol:
     question: Q_LIPIDS
@@ -73,10 +78,11 @@ tests:
     canonical_unit: "mg/dL"
     source: fixed
     bands:
-      - {status: normal, below: 160}
+      - {status: normal, below: 130}
+      - {status: borderline, from: 130, below: 160, label: "borderline high (130–159 mg/dL)"}
       - {status: abnormal, from: 160, label: "high (≥ 160 mg/dL)"}
     verify: true
-    verify_note: "Appendix A gives only ≥ 160. No borderline band (NCEP ATP III uses 130–159 'borderline high'); open question for Tanya."
+    verify_note: "Appendix A (≥ 160) + Decision 20 (borderline 130–159, as NCEP ATP III)."
 
   total_cholesterol:
     question: Q_LIPIDS
@@ -84,10 +90,11 @@ tests:
     canonical_unit: "mg/dL"
     source: fixed
     bands:
-      - {status: normal, below: 240}
+      - {status: normal, below: 200}
+      - {status: borderline, from: 200, below: 240, label: "borderline high (200–239 mg/dL)"}
       - {status: abnormal, from: 240, label: "high (≥ 240 mg/dL)"}
     verify: true
-    verify_note: "Appendix A gives only ≥ 240. No borderline band (NCEP ATP III uses 200–239); open question for Tanya."
+    verify_note: "Appendix A (≥ 240) + Decision 20 (borderline 200–239, as NCEP ATP III)."
 
   tsh:
     question: Q_THYROID
@@ -105,6 +112,7 @@ tests:
     canonical_unit: "U/L"
     source: lab_range
     fallback_range: {high: 40}
-    rule: "above high -> abnormal; otherwise normal. No borderline band."
+    borderline_up_to_x_uln: 2.0
+    rule: "<= ULN -> normal; > ULN and <= 2 × ULN -> borderline (risk note); > 2 × ULN -> abnormal."
     verify: true
-    verify_note: "Appendix A: lab-dependent upper limit ~40–56 U/L; fallback uses 40. No tolerance above ULN is defined (open question)."
+    verify_note: "Appendix A: lab-dependent ULN ~40–56 U/L; fallback ULN 40. Borderline up to 2 × ULN is a design choice (Decision 21)."

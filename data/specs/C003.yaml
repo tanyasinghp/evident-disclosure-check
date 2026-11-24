@@ -33,8 +33,8 @@ documents:
 expected:
   verdict: likely_non_disclosure
   findings:
-    - {question_id: Q_DIABETES, condition: diabetes, strength: explicit, anchor_text: "k/c/o Type 2 DM x 4 years, on OHA."}
-    - {question_id: Q_HOSP, condition: hospitalisation, strength: explicit, anchor_text: "Admitted on 12-Mar-2025"}
+    - {question_id: Q_DIABETES, condition: diabetes, kind: diagnosis, strength: explicit, anchor_text: "k/c/o Type 2 DM x 4 years, on OHA."}
+    - {question_id: Q_HOSP, condition: hospitalisation, kind: hospitalisation, strength: explicit, anchor_text: "Admitted on 12-Mar-2025"}
 tags: [explicit, kco_shorthand, discharge_summary, hospitalisation, two_gaps]
 difficulty: easy
 notes: >-

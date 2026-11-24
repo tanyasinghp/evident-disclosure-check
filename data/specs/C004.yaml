@@ -26,7 +26,7 @@ documents:
 expected:
   verdict: likely_non_disclosure
   findings:
-    - {question_id: Q_HTN, condition: hypertension, strength: explicit, anchor_text: "k/c/o HTN, irregular with medication"}
+    - {question_id: Q_HTN, condition: hypertension, kind: diagnosis, strength: explicit, anchor_text: "k/c/o HTN, irregular with medication"}
 tags: [explicit, old_document, explicit_never_stale, kco_shorthand, decision_16]
 difficulty: medium
 notes: >-

@@ -28,7 +28,7 @@ documents:
 expected:
   verdict: refer
   findings:
-    - {question_id: Q_MEDS, condition: regular_medication, strength: explicit, anchor_text: "1 BD after meals x 3 months"}
+    - {question_id: Q_MEDS, condition: regular_medication, kind: medication, strength: explicit, anchor_text: "1 BD after meals x 3 months"}
 tags: [written_indication_other_condition, high_ambiguity_drug, pcos, q_meds_only]
 difficulty: hard
 notes: >-

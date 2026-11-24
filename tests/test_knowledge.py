@@ -24,13 +24,32 @@ def test_all_eight_questions_present():
     ("fasting_glucose", 125.9, "borderline"), ("fasting_glucose", 126, "abnormal"),
     ("postprandial_glucose", 139.9, "normal"), ("postprandial_glucose", 140, "borderline"),
     ("postprandial_glucose", 200, "abnormal"),
-    ("bp_systolic", 139, "normal"), ("bp_systolic", 140, "abnormal"),
-    ("bp_diastolic", 89, "normal"), ("bp_diastolic", 90, "abnormal"),
-    ("ldl_cholesterol", 159, "normal"), ("ldl_cholesterol", 160, "abnormal"),
-    ("total_cholesterol", 239, "normal"), ("total_cholesterol", 240, "abnormal"),
+    ("bp_systolic", 129, "normal"), ("bp_systolic", 130, "borderline"), ("bp_systolic", 139, "borderline"),
+    ("bp_systolic", 140, "abnormal"),
+    ("bp_diastolic", 84, "normal"), ("bp_diastolic", 85, "borderline"), ("bp_diastolic", 89, "borderline"),
+    ("bp_diastolic", 90, "abnormal"),
+    ("ldl_cholesterol", 129, "normal"), ("ldl_cholesterol", 130, "borderline"),
+    ("ldl_cholesterol", 159, "borderline"), ("ldl_cholesterol", 160, "abnormal"),
+    ("total_cholesterol", 199, "normal"), ("total_cholesterol", 200, "borderline"),
+    ("total_cholesterol", 239, "borderline"), ("total_cholesterol", 240, "abnormal"),
 ])
 def test_fixed_band_edges(test, value, status):
     assert K.lab_tests[test].status_for(value) == status
+
+
+@pytest.mark.parametrize("value,uln,status", [
+    (40, 40, "normal"), (40.5, 40, "borderline"), (80, 40, "borderline"), (80.5, 40, "abnormal"),
+    (100, 56, "borderline"), (113, 56, "abnormal"),
+])
+def test_alt_up_to_2x_uln_is_borderline(value, uln, status):
+    """Decision 21: > ULN and <= 2 × ULN -> borderline; > 2 × ULN -> abnormal."""
+    assert K.lab_tests["alt_sgpt"].range_status(value, None, uln) == status
+
+
+def test_tsh_has_no_borderline_band():
+    tsh = K.lab_tests["tsh"]
+    assert tsh.range_status(4.1, 0.4, 4.0) == "abnormal" and tsh.range_status(0.3, 0.4, 4.0) == "abnormal"
+    assert tsh.range_status(2.5, 0.4, 4.0) == "normal"
 
 
 def test_lab_range_tests_have_fallbacks():

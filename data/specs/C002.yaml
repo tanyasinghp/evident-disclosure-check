@@ -20,7 +20,7 @@ documents:
       patient: {name: "Vinod Kulkarni (invented)", age: 58, sex: M}
       lines:
         - "k/c/o HTN since 2022"
-        - "BP: 132/84 mmHg"
+        - "BP: 128/82 mmHg"
         - "Rx"
         - "Tab. Telvanta 40 (Telmisartan 40 mg) — 1 OD x 90 days"
         - "Continue same. Review after 3 months"
@@ -44,4 +44,4 @@ difficulty: easy
 notes: >-
   The declaration matches the evidence. HTN and regular medication were declared "yes", so the
   k/c/o HTN line and the Telmisartan Rx give findings that are dropped as declared_yes (§6.2).
-  BP 132/84 and HbA1c 5.4% are normal. Control in the style of M1b case M7.
+  BP 128/82 and HbA1c 5.4% are normal (BP changed from 132/84 at the M2 review, which would now be high-normal). Control in the style of M1b case M7.

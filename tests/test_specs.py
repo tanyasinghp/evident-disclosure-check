@@ -85,7 +85,7 @@ def test_rejects_numeric_only_labelled_likely():
 
 def test_rejects_high_ambiguity_drug_labelled_likely():
     raw = _raw("C008")
-    raw["expected"]["findings"].append({"question_id": "Q_DIABETES", "condition": "diabetes",
+    raw["expected"]["findings"].append({"question_id": "Q_DIABETES", "condition": "diabetes", "kind": "medication",
                                         "strength": "implied", "anchor_text": "Tab. Metformin 500 mg"})
     raw["expected"]["verdict"] = "likely_non_disclosure"
     with pytest.raises(SpecError, match="§6.3 gives 'refer'"):
@@ -94,7 +94,7 @@ def test_rejects_high_ambiguity_drug_labelled_likely():
 
 def test_rejects_findings_on_clear_case():
     raw = _raw("C002")
-    raw["expected"]["findings"] = [{"question_id": "Q_DIABETES", "condition": "diabetes",
+    raw["expected"]["findings"] = [{"question_id": "Q_DIABETES", "condition": "diabetes", "kind": "lab",
                                     "strength": "numeric", "anchor_text": "Glycated Haemoglobin (HbA1c) 5.4"}]
     with pytest.raises(SpecError, match="§6.3 gives 'refer'"):
         _validate(raw)
@@ -102,7 +102,7 @@ def test_rejects_findings_on_clear_case():
 
 def test_rejects_finding_for_question_declared_yes():
     raw = _raw("C002")
-    raw["expected"]["findings"] = [{"question_id": "Q_HTN", "condition": "hypertension",
+    raw["expected"]["findings"] = [{"question_id": "Q_HTN", "condition": "hypertension", "kind": "diagnosis",
                                     "strength": "explicit", "anchor_text": "k/c/o HTN since 2022"}]
     raw["expected"]["verdict"] = "likely_non_disclosure"
     with pytest.raises(SpecError, match="answered 'yes'"):
@@ -166,3 +166,51 @@ def test_rejects_document_after_proposal_date():
     raw["documents"][0]["date"] = "2026-12-01"
     with pytest.raises(ValidationError, match="after proposal_date"):
         CaseSpec.model_validate(raw)
+
+
+# --- advice rule and strength-by-kind (Decision 19, §6.1) ---------------------
+
+LIFESTYLE = "Advised low-salt diet and daily walk for raised BP"
+
+
+def test_rejects_lifestyle_advice_as_explicit():
+    raw = _raw("C010")
+    raw["expected"]["findings"] = [{"question_id": "Q_HTN", "condition": "hypertension", "kind": "advice",
+                                    "strength": "explicit", "anchor_text": LIFESTYLE}]
+    raw["expected"]["verdict"] = "likely_non_disclosure"
+    with pytest.raises(SpecError, match="lifestyle or monitoring advice alone is not a finding"):
+        _validate(raw)
+
+
+def test_accepts_advice_that_prescribes_medication():
+    raw = _raw("C010")
+    line = "Start Tab. Losartan 50 mg OD for BP"
+    raw["documents"][0]["content"]["lines"].append(line)
+    raw["expected"]["findings"] = [{"question_id": "Q_HTN", "condition": "hypertension", "kind": "advice",
+                                    "strength": "explicit", "anchor_text": line}]
+    raw["expected"]["verdict"] = "likely_non_disclosure"
+    _validate(raw)
+
+
+def test_accepts_lipid_advice_for_q_lipids_only():
+    raw = _raw("C005")
+    line = "Advised low-fat diet for high cholesterol"
+    raw["documents"][0]["content"]["notes"].append(line)
+    raw["expected"]["findings"][1] = {"question_id": "Q_LIPIDS", "condition": "dyslipidemia", "kind": "advice",
+                                      "strength": "explicit", "anchor_text": line}
+    raw["expected"]["verdict"] = "likely_non_disclosure"
+    _validate(raw)
+
+
+@pytest.mark.parametrize("kind,strength", [("lab", "explicit"), ("medication", "explicit"), ("diagnosis", "implied")])
+def test_rejects_strength_that_does_not_follow_kind(kind, strength):
+    raw = _raw("C009")
+    raw["expected"]["findings"][0].update(kind=kind, strength=strength)
+    with pytest.raises(SpecError, match="§6.1 gives"):
+        _validate(raw)
+
+
+def test_c010_is_numeric_refer_after_review():
+    s = load_spec(next(p for p in PATHS if p.stem == "C010"))
+    assert s.expected.verdict == "refer"
+    assert [(f.kind, f.strength) for f in s.expected.findings] == [("lab", "numeric")]

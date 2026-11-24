@@ -24,7 +24,7 @@ documents:
 expected:
   verdict: refer
   findings:
-    - {question_id: Q_HTN, condition: hypertension, strength: implied, anchor_text: "Telmisartan 40 mg"}
+    - {question_id: Q_HTN, condition: hypertension, kind: medication, strength: implied, anchor_text: "Telmisartan 40 mg"}
 tags: [drug_implied, stale_drug_evidence, old_document, decision_16, brand_and_generic]
 difficulty: hard
 notes: >-

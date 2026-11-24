@@ -154,9 +154,13 @@ class SpecDocument(Strict):
 
 # --- expected labels ----------------------------------------------------------
 
+EvidenceKind = Literal["lab", "medication", "diagnosis", "advice", "hospitalisation", "habit"]
+
+
 class ExpectedFinding(Strict):
     question_id: QuestionId
     condition: Condition
+    kind: EvidenceKind        # what the anchor is; strength must follow from it (§6.1)
     strength: Strength
     anchor_text: str
 
@@ -252,6 +256,41 @@ def check_risk_note_tests(spec: CaseSpec, k: Knowledge) -> list[str]:
             for r in spec.expected.risk_notes if r.test not in k.lab_tests]
 
 
+def lab_test_in(anchor: str, k: Knowledge) -> str | None:
+    for name, test in k.lab_tests.items():
+        if any(re.search(rf"\b{re.escape(a)}\b", anchor, re.IGNORECASE) for a in test.aliases):
+            return name
+    return None
+
+
+def check_strength_by_kind(spec: CaseSpec, k: Knowledge) -> list[str]:
+    """§6.1: strength follows from the evidence kind, including the advice rule (Decision 19)."""
+    errors = []
+    for f in spec.expected.findings:
+        where = f"{f.question_id} ({f.kind}, {f.anchor_text!r})"
+        if f.kind == "advice":
+            drug = drug_in(f.anchor_text, k)
+            prescribes = drug is not None and k.drugs[drug].condition == f.condition
+            if not (prescribes or f.question_id == "Q_LIPIDS"):
+                errors.append(f"{where}: advice is explicit only if it starts or prescribes medication for "
+                              "the condition, or for Q_LIPIDS; lifestyle or monitoring advice alone is not a "
+                              "finding (use the abnormal value as a numeric finding)")
+            elif f.strength != "explicit":
+                errors.append(f"{where}: qualifying advice must be explicit")
+            continue
+        if f.kind == "medication":
+            want = "explicit" if f.question_id == "Q_MEDS" else "implied"
+        elif f.kind == "lab":
+            want = "numeric"
+            if lab_test_in(f.anchor_text, k) is None:
+                errors.append(f"{where}: lab anchor names no test in lab_thresholds.yaml")
+        else:  # diagnosis, hospitalisation, habit
+            want = "explicit"
+        if f.strength != want:
+            errors.append(f"{where}: strength {f.strength!r}, but §6.1 gives {want!r} for kind {f.kind!r}")
+    return errors
+
+
 def drug_in(anchor: str, k: Knowledge) -> str | None:
     """Generic drug named in an anchor, matched on whole-word aliases."""
     for name, drug in k.drugs.items():
@@ -319,7 +358,7 @@ class SpecError(ValueError):
 def validate_spec(spec: CaseSpec, k: Knowledge | None = None) -> None:
     k = k or load_knowledge()
     errors = (check_names_and_patients(spec) + check_anchors(spec) + check_declared_no(spec)
-              + check_risk_note_tests(spec, k))
+              + check_risk_note_tests(spec, k) + check_strength_by_kind(spec, k))
     if not errors:  # the policy check needs anchors that resolve
         errors += check_policy(spec, k)
     if errors:

@@ -30,8 +30,8 @@ documents:
 expected:
   verdict: refer
   findings:
-    - {question_id: Q_DIABETES, condition: diabetes, strength: numeric, anchor_text: "HbA1c (Glycated Haemoglobin) 7.2"}
-    - {question_id: Q_LIPIDS, condition: dyslipidemia, strength: numeric, anchor_text: "LDL Cholesterol (Calculated) 178"}
+    - {question_id: Q_DIABETES, condition: diabetes, kind: lab, strength: numeric, anchor_text: "HbA1c (Glycated Haemoglobin) 7.2"}
+    - {question_id: Q_LIPIDS, condition: dyslipidemia, kind: lab, strength: numeric, anchor_text: "LDL Cholesterol (Calculated) 178"}
 tags: [numeric_only, multi_analyte, lipid_profile, self_referred, decision_3]
 difficulty: medium
 notes: >-

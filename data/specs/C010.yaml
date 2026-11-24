@@ -22,13 +22,14 @@ documents:
         - "Advised low-salt diet and daily walk for raised BP"
         - "Review after 2 weeks with home BP readings"
 expected:
-  verdict: likely_non_disclosure
+  verdict: refer
   findings:
-    - {question_id: Q_HTN, condition: hypertension, strength: explicit, anchor_text: "Advised low-salt diet and daily walk for raised BP"}
-tags: [noisy, scan, handwritten_style, advice, doctor_advice_explicit]
+    - {question_id: Q_HTN, condition: hypertension, kind: lab, strength: numeric, anchor_text: "BP: 150/96 mmHg"}
+tags: [noisy, scan, handwritten_style, lifestyle_advice_not_explicit, decision_19]
 difficulty: hard
 notes: >-
-  Noisy bucket: a handwritten-style scan (degradation defined in M3). The doctor advised the
-  applicant about raised BP, which is explicit evidence under Decision 3 -> likely_non_disclosure.
-  BP 150/96 alone would only be numeric (refer); the advice line is what shows the applicant was
-  told. Domain check for Tanya: one reading plus lifestyle advice, no drug.
+  Noisy bucket: a handwritten-style scan (degradation defined in M3). BP 150/96 is in the
+  hypertensive range, so it is a numeric finding. The doctor's advice ("low-salt diet and daily
+  walk for raised BP", review with home BP readings) is lifestyle and monitoring advice only and
+  prescribes no medication, so it is not explicit evidence (Decision 19). Numeric only -> refer.
+  Relabelled from likely_non_disclosure at the M2 review.

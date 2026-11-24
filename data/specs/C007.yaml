@@ -25,8 +25,8 @@ documents:
 expected:
   verdict: likely_non_disclosure
   findings:
-    - {question_id: Q_THYROID, condition: thyroid_disorder, strength: implied, anchor_text: "Levothyroxine 50 mcg"}
-    - {question_id: Q_MEDS, condition: regular_medication, strength: explicit, anchor_text: "1 OD empty stomach x 90 days"}
+    - {question_id: Q_THYROID, condition: thyroid_disorder, kind: medication, strength: implied, anchor_text: "Levothyroxine 50 mcg"}
+    - {question_id: Q_MEDS, condition: regular_medication, kind: medication, strength: explicit, anchor_text: "1 OD empty stomach x 90 days"}
 tags: [drug_implied, brand_and_generic, low_ambiguity, thyroid, q_meds]
 difficulty: medium
 notes: >-

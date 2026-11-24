@@ -47,6 +47,7 @@ class LabTest(Verified):
     source: Literal["fixed", "lab_range"]
     bands: list[Band] = []
     fallback_range: FallbackRange | None = None
+    borderline_up_to_x_uln: float | None = None
     rule: str | None = None
 
     @model_validator(mode="after")
@@ -58,8 +59,17 @@ class LabTest(Verified):
         return self
 
     def status_for(self, value: float) -> LabStatus:
-        """Status for a canonical value under fixed bands (lab_range tests are handled in normalise)."""
+        """Status for a canonical value under fixed bands."""
         return next(b.status for b in self.bands if b.contains(value))
+
+    def range_status(self, value: float, low: float | None, high: float | None) -> LabStatus:
+        """Status under a lab-range test, given the printed range (or fallback_range if none printed)."""
+        if low is not None and value < low:
+            return "abnormal"
+        if high is not None and value > high:
+            x = self.borderline_up_to_x_uln
+            return "borderline" if x is not None and value <= x * high else "abnormal"
+        return "normal"
 
 
 def _check_contiguous(bands: list[Band]) -> None:
