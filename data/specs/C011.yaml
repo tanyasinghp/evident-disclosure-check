@@ -1,0 +1,35 @@
+# Draft for Tanya's review (M3 batch 2). All data is synthetic. Not medical advice.
+case_id: C011
+split: test
+bucket: drug_implied
+proposal_date: 2026-11-03
+applicant: {age: 56, sex: M}
+declarations:
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+documents:
+  - doc_id: C011-D1
+    doc_type: prescription
+    template: rx_clinic_a
+    render: pdf
+    date: 2026-09-18
+    content:
+      clinic: "Hillcrest Family Clinic (invented)"
+      doctor: "Dr. P. Banerjee (invented), MBBS, MD (General Medicine)"
+      patient: {name: "Ramesh Nair (invented)", age: 56, sex: M}
+      lines:
+        - "Annual review"
+        - "Rx"
+        - "Tab. Lumqarest 10 (Atorvastatin 10 mg) — 1 HS x 90 days"
+        - "Review after 3 months"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_LIPIDS, condition: dyslipidemia, kind: medication, strength: implied, anchor_text: "Atorvastatin 10 mg"}
+    - {question_id: Q_MEDS, condition: regular_medication, kind: medication, strength: explicit, anchor_text: "1 HS x 90 days"}
+tags: [drug_implied, medium_ambiguity_drug, statin, brand_and_generic, q_meds]
+difficulty: medium
+notes: >-
+  Batch 2 must-include: a medium-ambiguity drug on its own. Atorvastatin implies dyslipidemia but
+  is sometimes preventive, and there is no lipid value or diagnosis -> refer (§6.3 rule 2). The
+  90-day HS course is current, so a Q_MEDS finding is recorded; it does not set the verdict.

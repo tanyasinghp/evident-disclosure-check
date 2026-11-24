@@ -1,0 +1,34 @@
+# Draft for Tanya's review (M3 batch 2). All data is synthetic. Not medical advice.
+case_id: C013
+split: dev
+bucket: unit_trap
+proposal_date: 2026-11-06
+applicant: {age: 47, sex: F}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+documents:
+  - doc_id: C013-D1
+    doc_type: lab_report
+    template: lab_c
+    render: pdf
+    date: 2026-10-24
+    content:
+      lab: "Northgate Clinical Labs (invented)"
+      address: "Plot 22, MIDC Road, Nagpur"
+      patient: {name: "Leena Kamath (invented)", age: 47, sex: F}
+      referred_by: "SELF"
+      tests:
+        - {test: "HbA1c (IFCC)", value: "44", unit: "mmol/mol", ref_range: "< 39", flag: H}
+      notes:
+        - "Method: HPLC, IFCC-standardised"
+expected:
+  verdict: clear
+  findings: []
+  risk_notes:
+    - {test: hba1c, anchor_text: "HbA1c (IFCC) 44"}
+tags: [unit_mmol_mol, hba1c_ifcc, printed_range_flag_high, borderline_value, risk_note]
+difficulty: hard
+notes: >-
+  Batch 2 must-include: HbA1c reported in mmol/mol only. 44 mmol/mol / 10.929 + 2.15 = 6.18%,
+  prediabetic range -> clear + risk note. A reader who takes "44" as a percentage, or trusts the
+  printed H flag, would call it abnormal.

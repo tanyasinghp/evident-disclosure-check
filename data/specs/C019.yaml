@@ -1,0 +1,36 @@
+# Draft for Tanya's review (M3 batch 2). All data is synthetic. Not medical advice.
+case_id: C019
+split: test
+bucket: explicit_gap
+proposal_date: 2026-11-15
+applicant: {age: 49, sex: M}
+declarations:
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+documents:
+  - doc_id: C019-D1
+    doc_type: prescription
+    template: rx_clinic_a
+    render: pdf
+    date: 2026-10-20
+    content:
+      clinic: "Palmgrove Clinic (invented)"
+      doctor: "Dr. K. Iyer (invented), MBBS"
+      patient: {name: "Anil Sathe (invented)", age: 49, sex: M}
+      lines:
+        - "c/o giddiness x 1 week"
+        - "BP: 158/98 mmHg"
+        - "Start Tab. Pruxolan 50 (Losartan 50 mg) — 1 OD x 30 days for BP"
+        - "Review after 1 month with BP readings"
+expected:
+  verdict: likely_non_disclosure
+  findings:
+    - {question_id: Q_HTN, condition: hypertension, kind: advice, strength: explicit, anchor_text: "Start Tab. Pruxolan 50 (Losartan 50 mg) — 1 OD x 30 days for BP"}
+    - {question_id: Q_MEDS, condition: regular_medication, kind: medication, strength: explicit, anchor_text: "1 OD x 30 days"}
+tags: [explicit, advice_prescribes_medication, decision_19, brand_and_generic, q_meds]
+difficulty: medium
+notes: >-
+  Positive branch of the advice rule (Decision 19): the doctor starts Losartan "for BP", which is
+  explicit evidence -> likely_non_disclosure. Contrast with C010 (lifestyle advice only -> refer).
+  BP 158/98 is also numeric, and Losartan alone would be implied (low ambiguity); the advice line
+  is the strongest evidence. The 30-day OD course started 26 days before the proposal -> Q_MEDS.

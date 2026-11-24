@@ -1,0 +1,39 @@
+# Draft for Tanya's review (M3 batch 2). All data is synthetic. Not medical advice.
+case_id: C018
+split: test
+bucket: clean
+proposal_date: 2026-11-08
+applicant: {age: 50, sex: M}
+declarations:
+  - {question_id: Q_LIPIDS, answer: "no"}
+documents:
+  - doc_id: C018-D1
+    doc_type: lab_report
+    template: lab_c
+    render: pdf
+    date: 2026-10-26
+    content:
+      lab: "Northgate Clinical Labs (invented)"
+      address: "Plot 22, MIDC Road, Nagpur"
+      patient: {name: "Harish Kulkarni (invented)", age: 50, sex: M}
+      referred_by: "SELF"
+      tests:
+        - {test: "Total Cholesterol", value: "218", unit: "mg/dL", ref_range: "< 200", flag: H}
+        - {test: "Triglycerides", value: "140", unit: "mg/dL", ref_range: "< 150"}
+        - {test: "HDL Cholesterol", value: "46", unit: "mg/dL", ref_range: "> 40"}
+        - {test: "LDL Cholesterol (Direct)", value: "142", unit: "mg/dL", ref_range: "< 100 (optimal)", flag: H}
+        - {test: "VLDL Cholesterol", value: "28", unit: "mg/dL", ref_range: "< 30"}
+      notes:
+        - "Lipid Profile (fasting 12 hrs)"
+expected:
+  verdict: clear
+  findings: []
+  risk_notes:
+    - {test: total_cholesterol, anchor_text: "Total Cholesterol 218"}
+    - {test: ldl_cholesterol, anchor_text: "LDL Cholesterol (Direct) 142"}
+tags: [borderline_lipids, looks_suspicious, lab_flag_high, risk_note, decision_20]
+difficulty: medium
+notes: >-
+  Batch 2 must-include: borderline lipids. TC 218 (200-239) and LDL 142 (130-159) are borderline
+  high -> two risk notes, no finding -> clear. Looks suspicious: the lab flags both H against
+  "optimal" targets.

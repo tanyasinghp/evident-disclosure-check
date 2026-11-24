@@ -1,0 +1,33 @@
+# Draft for Tanya's review (M3 batch 2). All data is synthetic. Not medical advice.
+case_id: C012
+split: test
+bucket: ambiguous
+proposal_date: 2026-10-22
+applicant: {age: 52, sex: M}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+documents:
+  - doc_id: C012-D1
+    doc_type: prescription
+    template: rx_clinic_b
+    render: pdf
+    date: 2026-09-09
+    content:
+      clinic: "Greenfield Medical Centre (invented)"
+      doctor: "Dr. A. Fernandes (invented), MBBS"
+      patient: {name: "Sudhir Patwardhan (invented)", age: 52, sex: M}
+      lines:
+        - "Rx"
+        - "Tab. Metformin 500 mg — 1 BD after meals x 30 days"
+        - "Review after 1 month with reports"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_DIABETES, condition: diabetes, kind: medication, strength: implied, anchor_text: "Metformin 500 mg"}
+tags: [drug_implied, high_ambiguity_drug, no_written_indication, metformin]
+difficulty: medium
+notes: >-
+  Batch 2 must-include: Metformin with no written indication. High ambiguity -> refer (§6.3 rule
+  2), whatever the applicant's age and sex: the policy does not use demographics. Domain check for
+  Tanya: in a 52-year-old man, Metformin almost always means diabetes or prediabetes. Q_MEDS is
+  not on this form, so no Q_MEDS finding.

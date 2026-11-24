@@ -230,3 +230,95 @@ def test_c002_has_high_normal_bp_and_no_risk_note():
     assert any("BP: 132/84 mmHg" in line for d in s.documents for line in d.text_lines())
     assert load_knowledge().lab_tests["bp_systolic"].status_for(132) == "borderline"
     assert s.expected.risk_notes == [] and s.expected.verdict == "clear"
+
+
+# --- label sanity: recompute each lab value's status from the knowledge files ---------
+# Lab-kind findings must be abnormal and risk notes borderline. This is a test-side check of
+# the spec labels, not normalise.py (M4).
+
+import re as _re
+
+from evident.knowledge import load_knowledge
+from evident.specs import LabRow, lab_test_in, normalise_ws
+
+K = load_knowledge()
+WORSE = {"normal": 0, "borderline": 1, "abnormal": 2}
+
+
+def _range(text):
+    nums = [float(x) for x in _re.findall(r"\d+(?:\.\d+)?", text or "")]
+    if "<" in (text or ""):
+        return None, nums[0]
+    if ">" in (text or ""):
+        return nums[0], None
+    return (nums[0], nums[1]) if len(nums) >= 2 else (None, None)
+
+
+def _row_status(row: LabRow) -> str:
+    name = lab_test_in(row.test, K)
+    test = K.lab_tests[name]
+    value = float(row.value)
+    if row.unit != test.canonical_unit:
+        conv = next(c for c in K.conversions if name in c.analytes and c.from_unit == row.unit)
+        value = conv.apply(value)
+    if test.source == "fixed":
+        return test.status_for(value)
+    low, high = _range(row.ref_range)
+    fb = test.fallback_range
+    return test.range_status(value, low if low is not None else fb.low, high if high is not None else fb.high)
+
+
+def _anchor_status(spec, anchor):
+    a = normalise_ws(anchor)
+    for d in spec.documents:
+        for row in getattr(d.content, "tests", []):
+            if a in normalise_ws(row.line()):
+                return _row_status(row)
+        for line in getattr(d.content, "lines", []):
+            m = _re.search(r"BP: (\d+)/(\d+)", line)
+            if m and a in normalise_ws(line):
+                s = K.lab_tests["bp_systolic"].status_for(int(m.group(1)))
+                dia = K.lab_tests["bp_diastolic"].status_for(int(m.group(2)))
+                return max(s, dia, key=WORSE.get)
+    raise AssertionError(f"{spec.case_id}: no lab row or BP line for {anchor!r}")
+
+
+@pytest.mark.parametrize("path", PATHS, ids=lambda p: p.stem)
+def test_lab_labels_match_thresholds(path):
+    spec = load_spec(path)
+    for f in spec.expected.findings:
+        if f.kind == "lab":
+            assert _anchor_status(spec, f.anchor_text) == "abnormal", f.anchor_text
+    for r in spec.expected.risk_notes:
+        assert _anchor_status(spec, r.anchor_text) == "borderline", r.anchor_text
+
+
+def test_batch2_must_include_list():
+    """SPEC §11 M3 batch 2 / Decision 25."""
+    specs = {s.case_id: s for s in (load_spec(p) for p in PATHS)}
+    b2 = [specs[f"C{i:03d}"] for i in range(11, 21)]
+
+    def lines(s):
+        return [line for d in s.documents for line in d.text_lines()]
+
+    def drugs(s):
+        from evident.specs import drug_in
+        return {drug_in(f.anchor_text, K) for f in s.expected.findings if f.kind == "medication"}
+
+    assert any(K.drugs.get(d) and K.drugs[d].ambiguity == "medium" and s.expected.verdict == "refer"
+               for s in b2 for d in drugs(s))                                         # medium drug alone
+    assert any("metformin" in drugs(s) and not any("for " in l for l in lines(s) if "Metformin" in l)
+               for s in b2)                                                            # Metformin, no indication
+    assert any(r.unit == "mmol/mol" for s in b2 for d in s.documents for r in getattr(d.content, "tests", []))
+    assert any(f.question_id == "Q_TOBACCO" for s in b2 for f in s.expected.findings)
+    assert any(f.question_id == "Q_LIVER" for s in b2 for f in s.expected.findings)
+    assert any(lab_test_in(f.anchor_text, K) in ("tsh", "alt_sgpt") for s in b2 for f in s.expected.findings)
+    assert any(d.doc_type == "lab_report" and d.render == "scan" for s in b2 for d in s.documents)
+    assert any(r.test.startswith("bp_") for s in b2 for r in s.expected.risk_notes)          # borderline BP
+    assert any(r.test in ("ldl_cholesterol", "total_cholesterol") for s in b2 for r in s.expected.risk_notes)
+
+
+def test_split_is_about_thirty_percent_dev():
+    specs = [load_spec(p) for p in PATHS]
+    dev = sum(s.split == "dev" for s in specs)
+    assert 0.25 <= dev / len(specs) <= 0.35

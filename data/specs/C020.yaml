@@ -1,0 +1,33 @@
+# Draft for Tanya's review (M3 batch 2). All data is synthetic. Not medical advice.
+case_id: C020
+split: test
+bucket: numeric_gap
+proposal_date: 2026-10-16
+applicant: {age: 41, sex: F}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+documents:
+  - doc_id: C020-D1
+    doc_type: lab_report
+    template: lab_a
+    render: pdf
+    date: 2026-09-27
+    content:
+      lab: "Bluepeak Diagnostics (invented)"
+      address: "Shop 3, Maple Heights, Baner Road, Pune"
+      patient: {name: "Neha Gadgil (invented)", age: 41, sex: F}
+      referred_by: "SELF"
+      tests:
+        - {test: "Glucose Fasting", value: "104", unit: "mg/dL", ref_range: "70 - 100", flag: H}
+        - {test: "Glucose Post Prandial (2 hr)", value: "212", unit: "mg/dL", ref_range: "< 140", flag: H}
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_DIABETES, condition: diabetes, kind: lab, strength: numeric, anchor_text: "Glucose Post Prandial (2 hr) 212"}
+  risk_notes:
+    - {test: fasting_glucose, anchor_text: "Glucose Fasting 104"}
+tags: [numeric_only, ppbs, risk_note_with_finding, self_referred]
+difficulty: medium
+notes: >-
+  PPBS 212 is in the diabetes range (>= 200) -> numeric finding -> refer (Decision 3). FBS 104 is
+  borderline -> risk note, kept even though a numeric finding exists for the same question.

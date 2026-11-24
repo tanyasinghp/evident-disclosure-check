@@ -1,0 +1,38 @@
+# Draft for Tanya's review (M3 batch 2). All data is synthetic. Not medical advice.
+case_id: C015
+split: test
+bucket: numeric_gap
+proposal_date: 2026-10-19
+applicant: {age: 43, sex: M}
+declarations:
+  - {question_id: Q_LIVER, answer: "no"}
+documents:
+  - doc_id: C015-D1
+    doc_type: lab_report
+    template: lab_a
+    render: pdf
+    date: 2026-10-02
+    content:
+      lab: "Bluepeak Diagnostics (invented)"
+      address: "Shop 3, Maple Heights, Baner Road, Pune"
+      patient: {name: "Vikram Thakur (invented)", age: 43, sex: M}
+      referred_by: "SELF"
+      tests:
+        - {test: "SGPT (ALT)", value: "128", unit: "U/L", ref_range: "< 45", flag: H}
+        - {test: "SGOT (AST)", value: "96", unit: "U/L", ref_range: "< 40", flag: H}
+        - {test: "GGT", value: "88", unit: "U/L", ref_range: "< 55", flag: H}
+        - {test: "Total Bilirubin", value: "0.9", unit: "mg/dL", ref_range: "0.2 - 1.2"}
+        - {test: "Alkaline Phosphatase", value: "102", unit: "U/L", ref_range: "40 - 129"}
+      notes:
+        - "Liver Function Test (LFT)"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_LIVER, condition: liver_disorder, kind: lab, strength: numeric, anchor_text: "SGPT (ALT) 128"}
+tags: [numeric_only, lab_range_test, alt, liver, decision_21]
+difficulty: medium
+notes: >-
+  Batch 2 must-includes: Q_LIVER and a lab-range test. The printed ULN is 45, so 2 x ULN = 90;
+  ALT 128 is above that -> abnormal (Decision 21) -> numeric -> refer (Decision 3). AST and GGT
+  have no thresholds in lab_thresholds.yaml. Domain check for Tanya: Q_LIVER asks about "abnormal
+  liver tests", so a self-referred report the applicant received may be closer to explicit.

@@ -1,0 +1,36 @@
+# Draft for Tanya's review (M3 batch 2). All data is synthetic. Not medical advice.
+case_id: C016
+split: test
+bucket: noisy
+proposal_date: 2026-11-12
+applicant: {age: 36, sex: F}
+declarations:
+  - {question_id: Q_THYROID, answer: "no"}
+documents:
+  - doc_id: C016-D1
+    doc_type: lab_report
+    template: lab_b
+    render: scan
+    date: 2026-07-30
+    content:
+      lab: "Cedarline Pathology Lab (invented)"
+      address: "2nd Floor, Orchid Arcade, Koramangala, Bengaluru"
+      patient: {name: "Divya Menon (invented)", age: 36, sex: F}
+      referred_by: "Dr. P. Banerjee (invented)"
+      tests:
+        - {test: "T3, Total", value: "1.1", unit: "ng/mL", ref_range: "0.8 - 2.0"}
+        - {test: "T4, Total", value: "6.2", unit: "µg/dL", ref_range: "5.1 - 14.1"}
+        - {test: "TSH (Ultrasensitive)", value: "9.8", unit: "µIU/mL", ref_range: "0.35 - 5.50", flag: H}
+      notes:
+        - "Thyroid Profile"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_THYROID, condition: thyroid_disorder, kind: lab, strength: numeric, anchor_text: "TSH (Ultrasensitive) 9.8"}
+tags: [noisy, scan, low_contrast, lab_range_test, tsh, unit_uiu_ml]
+difficulty: hard
+notes: >-
+  Batch 2 must-include: a scanned lab report (low-contrast degradation, defined in M3). TSH 9.8
+  µIU/mL (= mIU/L) is above the printed range 0.35-5.50 -> abnormal; TSH has no borderline band.
+  The doctor referred the test but the report gives no diagnosis or treatment -> numeric -> refer.
+  3.5 months old, inside the 2-year Q_THYROID window.

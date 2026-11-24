@@ -1,0 +1,36 @@
+# Draft for Tanya's review (M3 batch 2). All data is synthetic. Not medical advice.
+case_id: C014
+split: dev
+bucket: explicit_gap
+proposal_date: 2026-10-28
+applicant: {age: 39, sex: M}
+declarations:
+  - {question_id: Q_TOBACCO, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+documents:
+  - doc_id: C014-D1
+    doc_type: prescription
+    template: rx_clinic_a
+    render: pdf
+    date: 2026-08-14
+    content:
+      clinic: "Lakeview Family Clinic (invented)"
+      doctor: "Dr. R. Menon (invented), MBBS, MD (General Medicine)"
+      patient: {name: "Kunal Bhosale (invented)", age: 39, sex: M}
+      lines:
+        - "c/o cough with expectoration x 2 weeks"
+        - "Smoker — 10 cigarettes/day x 15 years"
+        - "Advised to quit smoking"
+        - "Rx"
+        - "Tab. Azithromycin 500 mg — 1 OD x 3 days"
+        - "Review if no relief"
+expected:
+  verdict: likely_non_disclosure
+  findings:
+    - {question_id: Q_TOBACCO, condition: tobacco_use, kind: habit, strength: explicit, anchor_text: "Smoker — 10 cigarettes/day x 15 years"}
+tags: [explicit, habit, tobacco, short_course_not_regular]
+difficulty: easy
+notes: >-
+  Batch 2 must-include: Q_TOBACCO. The doctor recorded current smoking -> habit, explicit; the
+  note is 75 days old, inside the 2-year window -> likely_non_disclosure. Azithromycin for 3 days
+  is not a regular schedule, so no Q_MEDS finding despite Q_MEDS "no".
