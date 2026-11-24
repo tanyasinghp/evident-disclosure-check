@@ -214,3 +214,19 @@ def test_c010_is_numeric_refer_after_review():
     s = load_spec(next(p for p in PATHS if p.stem == "C010"))
     assert s.expected.verdict == "refer"
     assert [(f.kind, f.strength) for f in s.expected.findings] == [("lab", "numeric")]
+
+
+def test_rejects_risk_note_for_question_declared_yes():
+    """Decision 27: C002's BP 132/84 is high-normal, but Q_HTN was answered yes -> no risk note."""
+    raw = _raw("C002")
+    raw["expected"]["risk_notes"] = [{"test": "bp_systolic", "anchor_text": "BP: 132/84 mmHg"}]
+    with pytest.raises(SpecError, match="risk notes follow the §6.2 filter"):
+        _validate(raw)
+
+
+def test_c002_has_high_normal_bp_and_no_risk_note():
+    from evident.knowledge import load_knowledge
+    s = load_spec(next(p for p in PATHS if p.stem == "C002"))
+    assert any("BP: 132/84 mmHg" in line for d in s.documents for line in d.text_lines())
+    assert load_knowledge().lab_tests["bp_systolic"].status_for(132) == "borderline"
+    assert s.expected.risk_notes == [] and s.expected.verdict == "clear"

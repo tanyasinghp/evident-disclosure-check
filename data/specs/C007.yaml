@@ -20,7 +20,7 @@ documents:
       lines:
         - "c/o fatigue, weight gain x 3 months"
         - "Rx"
-        - "Tab. Thyrazen 50 (Levothyroxine 50 mcg) — 1 OD empty stomach x 90 days"
+        - "Tab. Quembrolin 50 (Levothyroxine 50 mcg) — 1 OD empty stomach x 90 days"
         - "Repeat TSH after 6 weeks"
 expected:
   verdict: likely_non_disclosure

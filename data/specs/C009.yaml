@@ -19,7 +19,7 @@ documents:
       patient: {name: "Mahesh Gokhale (invented)", age: 52, sex: M}
       lines:
         - "Rx"
-        - "Tab. Telvanta 40 (Telmisartan 40 mg) — 1 OD x 30 days"
+        - "Tab. Zyquorel 40 (Telmisartan 40 mg) — 1 OD x 30 days"
         - "Review after 1 month"
 expected:
   verdict: refer

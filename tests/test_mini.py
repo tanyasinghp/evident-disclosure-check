@@ -8,10 +8,13 @@ from evident.config import REPO_ROOT
 
 sys.path.insert(0, str(REPO_ROOT / "experiments" / "mini"))
 # Content pins: documents + declarations. Changing either is deliberate and must update the pin.
-# M1 cases: unchanged since runs/mini_20261122-224558 (pin set 2026-11-22).
-# M1b controls M6, M7: added 2026-11-23 (M1b); the M1 pin was split out rather than changed.
-CONTENT_SHA_M1 = "bc524be5896b"
-CONTENT_SHA_M1B = "1d884bc9c98a"
+# History:
+#   2026-11-22 M1 cases pinned at bc524be5896b (runs/mini_20261122-224558).
+#   2026-11-23 M6, M7 added and pinned separately at 1d884bc9c98a (runs/mini_m1b_20261123-001611).
+#   2026-11-24 Decision 28: invented brands renamed (M3 Telvanta -> Zyquorel, M7 Glucoryl -> Vaxtrimel)
+#              because the old names were real or too close to real brands. Both runs re-done.
+CONTENT_SHA_M1 = "88f70aae59e4"
+CONTENT_SHA_M1B = "4a7bcfaafe15"
 import report_mini  # noqa: E402
 from m1_schema import CaseResult, Finding, LLMCaseOutput  # noqa: E402
 import run_mini  # noqa: E402
@@ -191,3 +194,20 @@ def test_frozen_m1_schema_unchanged():
     def h(m):
         return hashlib.sha256(json.dumps(m.model_json_schema(), sort_keys=True).encode()).hexdigest()[:12]
     assert (h(LLMCaseOutput), h(CaseResult), h(Finding)) == ("dc06f8e0ab62", "7103d9bed335", "9de5c4329bb9")
+
+
+def test_supersede_keeps_old_run_with_reason():
+    reg = {"main": "runs/mini_old", "m1b": "runs/mini_m1b_x"}
+    out = run_mini.supersede(reg, "main", "runs/mini_new", "remove a real brand name")
+    assert out["main"] == "runs/mini_new" and out["m1b"] == "runs/mini_m1b_x"
+    assert out["superseded"] == [{"experiment": "main", "run": "runs/mini_old",
+                                  "superseded_by": "runs/mini_new", "reason": "remove a real brand name"}]
+
+
+def test_compare_runs_reports_verdict_changes():
+    old = [_fake_row(0.2, "M3", i, "likely_non_disclosure", "x") for i in range(5)]
+    new = [_fake_row(0.2, "M3", i, "likely_non_disclosure" if i else "refer", "x") for i in range(5)]
+    new[1]["raw"] = "changed"
+    n, same_v, same_raw, diffs = report_mini.compare_runs(old, new)
+    assert (n, same_v, same_raw) == (5, 4, 4)
+    assert diffs == [["A", "0.2", "M3", "L×5", "L×4, R×1"]]

@@ -251,9 +251,18 @@ def check_declared_no(spec: CaseSpec) -> list[str]:
             for f in spec.expected.findings if spec.answer(f.question_id) != "no"]
 
 
-def check_risk_note_tests(spec: CaseSpec, k: Knowledge) -> list[str]:
-    return [f"risk note test {r.test!r} not in lab_thresholds.yaml"
-            for r in spec.expected.risk_notes if r.test not in k.lab_tests]
+def check_risk_notes(spec: CaseSpec, k: Knowledge) -> list[str]:
+    """Risk notes name a known test, and follow the §6.2 filter: only for questions answered "no"."""
+    errors = []
+    for r in spec.expected.risk_notes:
+        if r.test not in k.lab_tests:
+            errors.append(f"risk note test {r.test!r} not in lab_thresholds.yaml")
+            continue
+        qid = k.lab_tests[r.test].question
+        if spec.answer(qid) != "no":
+            errors.append(f"risk note for {r.test} ({qid}), which was answered {spec.answer(qid)!r}; "
+                          "risk notes follow the §6.2 filter")
+    return errors
 
 
 def lab_test_in(anchor: str, k: Knowledge) -> str | None:
@@ -358,7 +367,7 @@ class SpecError(ValueError):
 def validate_spec(spec: CaseSpec, k: Knowledge | None = None) -> None:
     k = k or load_knowledge()
     errors = (check_names_and_patients(spec) + check_anchors(spec) + check_declared_no(spec)
-              + check_risk_note_tests(spec, k) + check_strength_by_kind(spec, k))
+              + check_risk_notes(spec, k) + check_strength_by_kind(spec, k))
     if not errors:  # the policy check needs anchors that resolve
         errors += check_policy(spec, k)
     if errors:

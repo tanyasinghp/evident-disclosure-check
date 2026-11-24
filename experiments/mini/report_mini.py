@@ -372,8 +372,42 @@ Lines removed from A: {len(removed)}.{drift_note}
 """
 
 
+def compare_runs(old_rows: list[Row], new_rows: list[Row]) -> tuple[int, int, int, list[list[str]]]:
+    """Pair runs on (prompt, temperature, case, run_idx). Returns (pairs, same verdict, same raw, diff rows)."""
+    key = lambda r: (prompt_of(r), r["temperature"], r["case_id"], r["run_idx"])  # noqa: E731
+    old = {key(r): r for r in old_rows}
+    pairs = [(old[key(r)], r) for r in new_rows if key(r) in old]
+    same_v = sum(verdicts([a])[0] == verdicts([b])[0] for a, b in pairs)
+    same_raw = sum(a["raw"] == b["raw"] for a, b in pairs)
+    groups = sorted({(prompt_of(r), r["temperature"], r["case_id"]) for _, r in pairs})
+    diffs = []
+    for p, t, c in groups:
+        o = [a for a, b in pairs if (prompt_of(b), b["temperature"], b["case_id"]) == (p, t, c)]
+        n = [b for a, b in pairs if (prompt_of(b), b["temperature"], b["case_id"]) == (p, t, c)]
+        if verdicts(o) != verdicts(n):
+            diffs.append([p, f"{t}", c, verdict_counts(o), verdict_counts(n)])
+    return len(pairs), same_v, same_raw, diffs
+
+
+def reruns_section(superseded: list[dict]) -> str:
+    if not superseded:
+        return ""
+    parts = ["## Re-runs\n\nThe runs above replace earlier runs, which are kept unchanged on disk and in git. "
+             "Pairs are matched on (prompt, temperature, case, run_idx, seed).\n"]
+    for e in superseded:
+        n, sv, sr, diffs = compare_runs(load_rows(e["run"]), load_rows(e["superseded_by"]))
+        parts.append(f"**{e['experiment']}**: `{e['run'].name}` → `{e['superseded_by'].name}`. "
+                     f"Reason: {e['reason']}\n\n"
+                     f"Identical verdict in {pct(sv, n)} pairs; byte-identical raw output in {pct(sr, n)} pairs.\n")
+        parts.append(md_table(["Prompt", "T", "Case", "Old verdicts", "New verdicts"], diffs) if diffs
+                     else "No case changed its verdicts.")
+        parts.append("")
+    return "\n".join(parts) + "\n"
+
+
 def write_report(run_dir: Path, cases: list[Any], out_path: Path, observations_path: Path,
-                 m1b_run_dir: Path | None = None, prompt_texts: dict[str, str] | None = None) -> None:
+                 m1b_run_dir: Path | None = None, prompt_texts: dict[str, str] | None = None,
+                 superseded: list[dict] | None = None) -> None:
     meta = json.loads((run_dir / "meta.json").read_text())
     rows = load_rows(run_dir)
     all_cases = cases
@@ -481,7 +515,7 @@ SPEC §8.2 matches findings on exact `condition` equality, so the vocabulary mat
 
 {failed_runs_section(rows)}
 
-{m1b}## Observations
+{m1b}{reruns_section(superseded or [])}## Observations
 
 {observations}
 

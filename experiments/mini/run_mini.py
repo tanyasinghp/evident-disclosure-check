@@ -1,6 +1,7 @@
 """M1 / M1b mini experiments: llm_only-style probe on hand-written cases.
 
 Usage:
+    python experiments/mini/run_mini.py run main --reason "..."   # re-run: reason required if a run exists
     python experiments/mini/run_mini.py run main   # M1: prompt A, 6 cases, all config temperatures
     python experiments/mini/run_mini.py run m1b    # M1b: prompts A and B, all 8 cases, main temperature
     python experiments/mini/run_mini.py report     # rebuild report from the runs listed in runs.yaml
@@ -184,18 +185,30 @@ def sha256_short(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
-def load_registry() -> dict[str, str | None]:
+def load_registry() -> dict:
     if not RUNS_REGISTRY.exists():
         return {}
     return yaml.safe_load(RUNS_REGISTRY.read_text()) or {}
 
 
-def save_registry(reg: dict[str, str | None]) -> None:
+def save_registry(reg: dict) -> None:
     RUNS_REGISTRY.write_text("# Which run directory feeds each report section. Written by run_mini.py.\n"
                              + yaml.safe_dump(reg, sort_keys=False))
 
 
-def run_experiment(name: str, cfg: Config) -> Path:
+def supersede(reg: dict, name: str, new_dir: str, reason: str) -> dict:
+    """Record a replaced run; the old directory is kept on disk and in git."""
+    old = reg.get(name)
+    if old:
+        reg.setdefault("superseded", []).append(
+            {"experiment": name, "run": old, "superseded_by": new_dir, "reason": reason})
+    reg[name] = new_dir
+    return reg
+
+
+def run_experiment(name: str, cfg: Config, reason: str | None = None) -> Path:
+    if load_registry().get(name) and not reason:
+        sys.exit(f"A '{name}' run already exists; pass --reason to record why it is being superseded.")
     if not is_server_up(cfg.llm.host):
         sys.exit(f"Ollama server not reachable at {cfg.llm.host}. Start it with `ollama serve`.")
     if not model_available(cfg.llm.host, cfg.llm.model):
@@ -242,9 +255,7 @@ def run_experiment(name: str, cfg: Config) -> Path:
     meta["finished_at"] = datetime.now().isoformat(timespec="seconds")
     (run_dir / "meta.json").write_text(json.dumps(meta, indent=2))
 
-    reg = load_registry()
-    reg[name] = str(run_dir.relative_to(REPO_ROOT))
-    save_registry(reg)
+    save_registry(supersede(load_registry(), name, str(run_dir.relative_to(REPO_ROOT)), reason or ""))
     return run_dir
 
 
@@ -257,6 +268,8 @@ def build_report(cfg: Config) -> Path:
         REPO_ROOT / reg["main"], load_cases(), report_path, HERE / "observations.md",
         m1b_run_dir=REPO_ROOT / reg["m1b"] if reg.get("m1b") else None,
         prompt_texts={label: load_system_prompt(label) for label in PROMPTS},
+        superseded=[{**e, "run": REPO_ROOT / e["run"], "superseded_by": REPO_ROOT / e["superseded_by"]}
+                    for e in reg.get("superseded", [])],
     )
     return report_path
 
@@ -264,12 +277,14 @@ def build_report(cfg: Config) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("run").add_argument("experiment", choices=list(EXPERIMENTS))
+    run_p = sub.add_parser("run")
+    run_p.add_argument("experiment", choices=list(EXPERIMENTS))
+    run_p.add_argument("--reason", help="why an existing run of this experiment is being superseded")
     sub.add_parser("report")
     args = parser.parse_args()
     cfg = load_config()
     if args.cmd == "run":
-        run_experiment(args.experiment, cfg)
+        run_experiment(args.experiment, cfg, args.reason)
     print(f"Report written: {build_report(cfg)}")
 
 

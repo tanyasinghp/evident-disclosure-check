@@ -1,7 +1,7 @@
 # Drug → condition map (SPEC Appendix B, §6.1, §6.3). Code reads this file; prompts never do.
 # For synthetic test-case design only. Not medical advice.
 # Generic names only. Case documents use invented brand names next to the generic
-# ("Tab. Telvanta 40 (Telmisartan 40 mg)"); matching is on the generic.
+# ("Tab. Zyquorel 40 (Telmisartan 40 mg)"); matching is on the generic.
 #
 # condition: null -> the drug matches no proposal-form question (Decision 15, call 6);
 #   it can only produce a Q_MEDS finding.
