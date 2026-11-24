@@ -36,9 +36,23 @@ def test_every_anchor_appears_in_document_content(path):
     assert all(docs_containing(spec, a) for a in anchors)
 
 
+BUCKET_QUOTA = {"clean": 11, "explicit_gap": 12, "numeric_gap": 7, "unit_trap": 6,
+                "drug_implied": 6, "ambiguous": 5, "noisy": 3}   # SPEC §7.2, Decision 36
+
+
 def test_batch_covers_every_bucket():
     buckets = {load_spec(p).bucket for p in PATHS}
     assert buckets == set(get_args(Bucket))
+
+
+def test_bucket_quotas():
+    from collections import Counter
+    assert set(BUCKET_QUOTA) == set(get_args(Bucket)) and sum(BUCKET_QUOTA.values()) == 50
+    counts = Counter(load_spec(p).bucket for p in PATHS)
+    over = {b: n for b, n in counts.items() if n > BUCKET_QUOTA[b]}
+    assert over == {}, f"buckets over quota: {over}"
+    if len(PATHS) == 50:
+        assert dict(counts) == BUCKET_QUOTA
 
 
 def test_m2_must_include_list():
@@ -340,7 +354,10 @@ def test_metformin_rule_for_young_woman_gives_refer():
 @pytest.mark.parametrize("path", PATHS, ids=lambda p: p.stem)
 def test_every_lab_value_is_labelled(path):
     """Completeness: for questions answered "no", every borderline value has a risk note and every
-    abnormal value's question has an expected finding (one per question, strongest evidence)."""
+    abnormal value's question has an expected finding (one per question, strongest evidence).
+
+    Limitation (Decision 38): only structured lab rows and "BP: S/D" lines are checked. Values
+    inside free-text lines (e.g. "LDL 168 mg/dL" in a prescription note) are not."""
     spec = load_spec(path)
     noted = [normalise_ws(r.anchor_text) for r in spec.expected.risk_notes]
     found_q = {f.question_id for f in spec.expected.findings}
