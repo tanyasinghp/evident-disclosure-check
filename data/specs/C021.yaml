@@ -1,0 +1,32 @@
+# Draft for Tanya's review (M3 batch 3). All data is synthetic. Not medical advice.
+case_id: C021
+split: dev
+bucket: ambiguous
+proposal_date: 2026-11-04
+applicant: {age: 30, sex: F}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+documents:
+  - doc_id: C021-D1
+    doc_type: prescription
+    template: rx_clinic_b
+    render: pdf
+    date: 2026-10-06
+    content:
+      clinic: "Greenfield Medical Centre (invented)"
+      doctor: "Dr. A. Fernandes (invented), MBBS"
+      patient: {name: "Sneha Pawar (invented)", age: 30, sex: F}
+      lines:
+        - "Rx"
+        - "Tab. Metformin 500 mg — 1 BD after meals x 3 months"
+        - "Review after 3 months"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_DIABETES, condition: diabetes, kind: medication, strength: implied, anchor_text: "Metformin 500 mg"}
+tags: [drug_implied, metformin, no_written_indication, high_ambiguity_for_applicant, decision_30]
+difficulty: medium
+notes: >-
+  The other side of the Metformin rule (Decision 30): a 30-year-old woman with Metformin and no
+  written indication. PCOS is possible, so Metformin is high ambiguity for her -> refer. Same Rx
+  lines as C012 (52 M, likely_non_disclosure).

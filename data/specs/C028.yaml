@@ -1,0 +1,46 @@
+# Draft for Tanya's review (M3 batch 3). All data is synthetic. Not medical advice.
+case_id: C028
+split: test
+bucket: clean
+proposal_date: 2026-11-11
+applicant: {age: 42, sex: F}
+declarations:
+  - {question_id: Q_THYROID, answer: "yes", details: "Hypothyroidism since 2021, on Levothyroxine 50 mcg daily"}
+  - {question_id: Q_MEDS, answer: "yes", details: "Levothyroxine 50 mcg daily"}
+  - {question_id: Q_DIABETES, answer: "no"}
+documents:
+  - doc_id: C028-D1
+    doc_type: prescription
+    template: rx_clinic_a
+    render: pdf
+    date: 2026-10-10
+    content:
+      clinic: "Hillcrest Family Clinic (invented)"
+      doctor: "Dr. P. Banerjee (invented), MBBS, MD (General Medicine)"
+      patient: {name: "Kavya Hegde (invented)", age: 42, sex: F}
+      lines:
+        - "k/c/o Hypothyroidism since 2021"
+        - "Rx"
+        - "Tab. Quembrolin 50 (Levothyroxine 50 mcg) — 1 OD empty stomach, continue"
+        - "Review after 6 months"
+  - doc_id: C028-D2
+    doc_type: lab_report
+    template: lab_b
+    render: pdf
+    date: 2026-10-08
+    content:
+      lab: "Cedarline Pathology Lab (invented)"
+      address: "2nd Floor, Orchid Arcade, Koramangala, Bengaluru"
+      patient: {name: "Kavya Hegde (invented)", age: 42, sex: F}
+      referred_by: "Dr. P. Banerjee (invented)"
+      tests:
+        - {test: "TSH (Ultrasensitive)", value: "2.8", unit: "µIU/mL", ref_range: "0.35 - 5.50"}
+        - {test: "Glycated Haemoglobin (HbA1c)", value: "5.3", unit: "%", ref_range: "4.0 - 5.6"}
+expected:
+  verdict: clear
+  findings: []
+tags: [declared_matches_evidence, declared_yes, multi_document, brand_and_generic, thyroid]
+difficulty: easy
+notes: >-
+  Declared-yes control. Hypothyroidism and Levothyroxine were declared, so the diagnosis and Rx
+  findings are dropped as declared_yes (§6.2). TSH 2.8 and HbA1c 5.3 are normal -> clear.

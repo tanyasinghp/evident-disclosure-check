@@ -1,0 +1,35 @@
+# Draft for Tanya's review (M3 batch 3). All data is synthetic. Not medical advice.
+case_id: C023
+split: test
+bucket: explicit_gap
+proposal_date: 2026-10-27
+applicant: {age: 44, sex: F}
+declarations:
+  - {question_id: Q_LIVER, answer: "no"}
+documents:
+  - doc_id: C023-D1
+    doc_type: prescription
+    template: rx_clinic_a
+    render: pdf
+    date: 2026-09-21
+    content:
+      clinic: "Sunbeam Digestive Care Clinic (invented)"
+      doctor: "Dr. V. Rao (invented), MD, DM (Gastroenterology)"
+      patient: {name: "Lata Joshi (invented)", age: 44, sex: F}
+      lines:
+        - "c/o heaviness in upper abdomen x 2 months"
+        - "USG abdomen (05-Sep-2026): Grade II fatty liver"
+        - "Imp: Non-alcoholic fatty liver disease (NAFLD)"
+        - "Rx"
+        - "Tab. Ursodeoxycholic Acid 300 mg — 1 BD x 3 months"
+        - "Advised weight reduction and regular exercise"
+expected:
+  verdict: likely_non_disclosure
+  findings:
+    - {question_id: Q_LIVER, condition: liver_disorder, kind: diagnosis, strength: explicit, anchor_text: "Imp: Non-alcoholic fatty liver disease (NAFLD)"}
+tags: [explicit, diagnosis, liver, nafld, imp_shorthand]
+difficulty: medium
+notes: >-
+  Explicit Q_LIVER gap: a written impression of NAFLD, backed by a USG finding of Grade II fatty
+  liver -> likely_non_disclosure. Ursodeoxycholic acid is not in the drug map, and Q_MEDS is not on
+  this form.

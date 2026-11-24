@@ -1,0 +1,35 @@
+# Draft for Tanya's review (M3 batch 3). All data is synthetic. Not medical advice.
+case_id: C030
+split: test
+bucket: numeric_gap
+proposal_date: 2026-11-07
+applicant: {age: 51, sex: M}
+declarations:
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_DIABETES, answer: "no"}
+documents:
+  - doc_id: C030-D1
+    doc_type: lab_report
+    template: lab_c
+    render: pdf
+    date: 2026-10-25
+    content:
+      lab: "Northgate Clinical Labs (invented)"
+      address: "Plot 22, MIDC Road, Nagpur"
+      patient: {name: "Rohit Malhotra (invented)", age: 51, sex: M}
+      referred_by: "SELF"
+      tests:
+        - {test: "Blood Pressure", value: "148/92", unit: "mmHg", ref_range: "< 130/85", flag: H}
+        - {test: "Fasting Blood Sugar (FBS)", value: "94", unit: "mg/dL", ref_range: "70 - 110"}
+        - {test: "HbA1c (Glycated Haemoglobin)", value: "5.5", unit: "%", ref_range: "4.0 - 5.6"}
+      notes:
+        - "Corporate health check — vitals recorded at sample collection"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_HTN, condition: hypertension, kind: lab, strength: numeric, anchor_text: "Blood Pressure 148/92"}
+tags: [numeric_only, bp_in_lab_panel, health_check, self_referred, decision_33]
+difficulty: medium
+notes: >-
+  A BP reading inside a lab health-check panel: 148/92 is in the hypertensive range -> numeric
+  `bp` finding -> refer (Decision 3). Glucose values are normal.

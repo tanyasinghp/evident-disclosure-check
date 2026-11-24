@@ -1,0 +1,57 @@
+# Draft for Tanya's review (M3 batch 3). All data is synthetic. Not medical advice.
+case_id: C025
+split: test
+bucket: explicit_gap
+proposal_date: 2026-11-10
+applicant: {age: 54, sex: M}
+declarations:
+  - {question_id: Q_HTN, answer: "no"}
+documents:
+  - doc_id: C025-D1
+    doc_type: prescription
+    template: rx_clinic_a
+    render: pdf
+    date: 2023-05-20
+    content:
+      clinic: "Lakeview Family Clinic (invented)"
+      doctor: "Dr. R. Menon (invented), MBBS, MD (General Medicine)"
+      patient: {name: "Prakash Shinde (invented)", age: 51, sex: M}
+      lines:
+        - "Rx"
+        - "Tab. Zyquorel 40 (Telmisartan 40 mg) — 1 OD x 30 days"
+        - "Review after 1 month"
+  - doc_id: C025-D2
+    doc_type: discharge_summary
+    template: discharge_a
+    render: pdf
+    date: 2026-09-18
+    content:
+      hospital: "Meadowbrook General Hospital (invented)"
+      doctor: "Dr. S. Kapadia (invented), MD (Internal Medicine)"
+      patient: {name: "Prakash Shinde (invented)", age: 54, sex: M}
+      admission_date: 2026-09-15
+      discharge_date: 2026-09-18
+      sections:
+        - heading: "Diagnosis"
+          lines: ["Acute febrile illness (viral), resolved"]
+        - heading: "History"
+          lines:
+            - "Admitted on 15-Sep-2026 with fever x 4 days."
+            - "Past history: k/c/o Hypertension, not on regular treatment."
+        - heading: "Course in hospital"
+          lines: ["Managed with IV fluids and antipyretics. BP monitored."]
+        - heading: "Advice on discharge"
+          lines: ["Follow up with family physician for BP."]
+expected:
+  verdict: likely_non_disclosure
+  findings:
+    - {question_id: Q_HTN, condition: hypertension, kind: diagnosis, strength: explicit, anchor_text: "Past history: k/c/o Hypertension, not on regular treatment."}
+tags: [explicit, multi_document, decisive_in_second_document, stale_drug_with_recent_explicit, decision_16]
+difficulty: hard
+notes: >-
+  Two batch-3 must-includes in one case. (1) Decisive evidence is in the second document: D1 alone
+  is a 3.5-year-old Telmisartan Rx, stale after 2 years -> it would only give refer. (2) A stale
+  low-ambiguity drug next to a recent explicit diagnosis for the same condition: D2's "k/c/o
+  Hypertension" is explicit and never stale on an "ever" question -> likely_non_disclosure. One
+  expected finding per question, anchored on the strongest evidence. Q_HOSP is not on this form,
+  so the admission gives no finding.

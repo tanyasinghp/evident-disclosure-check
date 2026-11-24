@@ -45,7 +45,8 @@ def test_m2_must_include_list():
     specs = [load_spec(p) for p in PATHS]
     # unit trap with glucose in mmol/L between 5.6 and 6.9 (Decision 12)
     traps = [r for s in specs if s.bucket == "unit_trap" for d in s.documents
-             for r in getattr(d.content, "tests", []) if r.unit == "mmol/L"]
+             for r in getattr(d.content, "tests", [])
+             if r.unit == "mmol/L" and lab_test_in(r.test, K) in ("fasting_glucose", "postprandial_glucose")]
     assert traps and all(5.6 <= float(r.value) <= 6.9 for r in traps)
     # a clean case that looks suspicious
     assert any(s.bucket == "clean" and "looks_suspicious" in s.tags for s in specs)

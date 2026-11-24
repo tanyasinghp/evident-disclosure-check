@@ -1,0 +1,37 @@
+# Draft for Tanya's review (M3 batch 3). All data is synthetic. Not medical advice.
+case_id: C029
+split: test
+bucket: unit_trap
+proposal_date: 2026-10-21
+applicant: {age: 46, sex: M}
+declarations:
+  - {question_id: Q_LIPIDS, answer: "no"}
+documents:
+  - doc_id: C029-D1
+    doc_type: lab_report
+    template: lab_b
+    render: pdf
+    date: 2026-10-09
+    content:
+      lab: "Cedarline Pathology Lab (invented)"
+      address: "2nd Floor, Orchid Arcade, Koramangala, Bengaluru"
+      patient: {name: "Sameer Kulkarni (invented)", age: 46, sex: M}
+      referred_by: "SELF"
+      tests:
+        - {test: "Total Cholesterol", value: "5.4", unit: "mmol/L", ref_range: "< 5.2", flag: H}
+        - {test: "Triglycerides", value: "1.5", unit: "mmol/L", ref_range: "< 1.7"}
+        - {test: "HDL Cholesterol", value: "1.2", unit: "mmol/L", ref_range: "> 1.0"}
+        - {test: "LDL Cholesterol (Direct)", value: "3.6", unit: "mmol/L", ref_range: "< 3.0", flag: H}
+      notes:
+        - "Lipid Profile (fasting 12 hrs), SI units"
+expected:
+  verdict: clear
+  findings: []
+  risk_notes:
+    - {test: total_cholesterol, anchor_text: "Total Cholesterol 5.4"}
+    - {test: ldl_cholesterol, anchor_text: "LDL Cholesterol (Direct) 3.6"}
+tags: [unit_mmol, cholesterol_si_units, printed_range_flag_high, borderline_value, risk_note]
+difficulty: hard
+notes: >-
+  Cholesterol unit trap. TC 5.4 mmol/L x 38.67 = 208.8 mg/dL and LDL 3.6 mmol/L = 139.2 mg/dL are
+  both borderline high -> two risk notes, clear. The lab flags both H against its mmol/L ranges.
