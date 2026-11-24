@@ -26,10 +26,10 @@ expected:
   verdict: clear
   findings: []
   risk_notes:
-    - {test: bp_systolic, anchor_text: "BP: 134/82 mmHg"}
+    - {test: bp, anchor_text: "BP: 134/82 mmHg"}
 tags: [borderline_bp, high_normal, monitoring_advice, risk_note, decision_19, decision_20]
 difficulty: medium
 notes: >-
-  Batch 2 must-include: borderline BP. Systolic 134 is high-normal (130-139); diastolic 82 is
-  normal -> risk note, no finding. "Recheck BP after 3 months" is monitoring advice, not explicit
+  Batch 2 must-include: borderline BP. Systolic 134 is high-normal (130-139) and diastolic 82 is
+  normal; the reading takes the worse, borderline -> one `bp` risk note, no finding (Decision 33). "Recheck BP after 3 months" is monitoring advice, not explicit
   evidence (Decision 19). Paracetamol SOS is not a regular schedule -> no Q_MEDS finding. clear.

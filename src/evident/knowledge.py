@@ -44,8 +44,9 @@ class LabTest(Verified):
     question: QuestionId
     aliases: list[str]
     canonical_unit: str
-    source: Literal["fixed", "lab_range"]
+    source: Literal["fixed", "lab_range", "components"]
     bands: list[Band] = []
+    components: list[str] = []
     fallback_range: FallbackRange | None = None
     borderline_up_to_x_uln: float | None = None
     rule: str | None = None
@@ -54,8 +55,10 @@ class LabTest(Verified):
     def _bands_or_range(self) -> "LabTest":
         if self.source == "fixed":
             _check_contiguous(self.bands)
-        elif self.fallback_range is None:
+        elif self.source == "lab_range" and self.fallback_range is None:
             raise ValueError("source: lab_range needs a fallback_range")
+        elif self.source == "components" and len(self.components) < 2:
+            raise ValueError("source: components needs at least two component tests")
         return self
 
     def status_for(self, value: float) -> LabStatus:
@@ -93,11 +96,28 @@ class Conversion(Verified):
         return value * self.multiply / self.divide + self.add
 
 
+class AmbiguityRule(BaseModel):
+    sex: Literal["F", "M"] | None = None
+    age_min: int | None = None
+    age_max: int | None = None
+    ambiguity: Ambiguity
+
+    def matches(self, sex: str, age: int) -> bool:
+        return ((self.sex is None or sex == self.sex)
+                and (self.age_min is None or age >= self.age_min)
+                and (self.age_max is None or age <= self.age_max))
+
+
 class Drug(Verified):
     aliases: list[str]
     condition: Condition | None
     ambiguity: Ambiguity
+    ambiguity_by_applicant: list[AmbiguityRule] = []
     max_dose_mg: float | None = None
+
+    def ambiguity_for(self, sex: str, age: int) -> Ambiguity:
+        """Ambiguity for this applicant: the first matching rule, else the default (Decision 30)."""
+        return next((r.ambiguity for r in self.ambiguity_by_applicant if r.matches(sex, age)), self.ambiguity)
 
 
 class Window(BaseModel):
@@ -153,7 +173,19 @@ class Knowledge(BaseModel):
         unknown = {a for c in self.conversions for a in c.analytes} - set(self.lab_tests)
         if unknown:
             raise ValueError(f"conversions reference unknown lab tests: {sorted(unknown)}")
+        for name, t in self.lab_tests.items():
+            bad = [c for c in t.components if c not in self.lab_tests or self.lab_tests[c].source != "fixed"]
+            if bad:
+                raise ValueError(f"{name}: components must be fixed-band tests: {bad}")
         return self
+
+    def reading_status(self, test: str, values: list[float]) -> LabStatus:
+        """Status of a combined reading (e.g. bp 'S/D'): the worse of its components' statuses."""
+        rank = {"normal": 0, "borderline": 1, "abnormal": 2}
+        parts = self.lab_tests[test].components
+        if len(values) != len(parts):
+            raise ValueError(f"{test} needs {len(parts)} values, got {len(values)}")
+        return max((self.lab_tests[c].status_for(v) for c, v in zip(parts, values)), key=rank.__getitem__)
 
     def all_entries(self) -> list[tuple[str, Verified]]:
         return ([(f"lab:{k}", v) for k, v in self.lab_tests.items()]

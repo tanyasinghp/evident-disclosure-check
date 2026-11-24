@@ -327,6 +327,12 @@ def evidence_date(doc: SpecDocument, question_id: str) -> date:
     return doc.date
 
 
+def implied_ambiguity(spec: CaseSpec, f: ExpectedFinding, drug: str, k: Knowledge) -> str:
+    """Drug ambiguity for this applicant (Decision 30), using the patient's age on the document."""
+    doc = min(docs_containing(spec, f.anchor_text), key=lambda d: d.date)
+    return k.drugs[drug].ambiguity_for(spec.applicant.sex, doc.content.patient.age)
+
+
 def check_policy(spec: CaseSpec, k: Knowledge) -> list[str]:
     """Recompute the expected verdict from the expected findings under SPEC §6.3."""
     errors: list[str] = []
@@ -346,7 +352,7 @@ def check_policy(spec: CaseSpec, k: Knowledge) -> list[str]:
             drug = drug_in(f.anchor_text, k)
             if drug is None:
                 errors.append(f"implied finding anchor names no drug in the map: {f.anchor_text!r}")
-            elif k.drugs[drug].ambiguity == "low":
+            elif implied_ambiguity(spec, f, drug, k) == "low":
                 supports_ldn.append(f)
     if supports_ldn:
         policy: Verdict = "likely_non_disclosure"

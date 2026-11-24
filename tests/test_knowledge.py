@@ -76,13 +76,40 @@ def test_decision_12_unit_trap_range_is_borderline(mmol):
 
 def test_drug_map_matches_appendix_b():
     d = {k: (v.condition, v.ambiguity) for k, v in K.drugs.items()}
-    assert d["metformin"] == ("diabetes", "high")
+    assert d["metformin"] == ("diabetes", "low")   # default; high for women 15-45 (Decision 30)
     assert d["telmisartan"] == ("hypertension", "low")
     assert d["amlodipine"] == ("hypertension", "medium")
     assert d["atorvastatin"] == ("dyslipidemia", "medium")
     assert d["levothyroxine"] == ("thyroid_disorder", "low")
     assert d["clopidogrel"] == (None, "high")          # Q_MEDS only
     assert d["salbutamol"] == (None, "medium")         # Q_MEDS only
+
+
+@pytest.mark.parametrize("sex,age,amb", [
+    ("F", 14, "low"), ("F", 15, "high"), ("F", 27, "high"), ("F", 45, "high"), ("F", 46, "low"),
+    ("M", 24, "low"), ("M", 52, "low"),
+])
+def test_metformin_ambiguity_depends_on_applicant(sex, age, amb):
+    assert K.drugs["metformin"].ambiguity_for(sex, age) == amb
+
+
+def test_other_drugs_have_fixed_ambiguity():
+    assert all(not d.ambiguity_by_applicant for n, d in K.drugs.items() if n != "metformin")
+
+
+@pytest.mark.parametrize("s,d,status", [
+    (128, 82, "normal"), (132, 84, "borderline"), (124, 86, "borderline"), (139, 89, "borderline"),
+    (140, 80, "abnormal"), (120, 90, "abnormal"), (150, 96, "abnormal"),
+])
+def test_bp_reading_is_worse_of_components(s, d, status):
+    """Decision 33: one `bp` key per reading; band values unchanged in bp_systolic / bp_diastolic."""
+    assert K.reading_status("bp", [s, d]) == status
+
+
+def test_bp_alias_resolves_to_combined_key():
+    from evident.specs import lab_test_in
+    assert lab_test_in("BP: 134/82 mmHg", K) == "bp"
+    assert lab_test_in("Blood Pressure 148/92", K) == "bp"
 
 
 def test_aliases_unique_across_drugs():

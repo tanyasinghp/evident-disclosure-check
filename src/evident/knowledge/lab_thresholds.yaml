@@ -8,7 +8,8 @@
 # source: lab_range  -> use the lab's printed reference range; `fallback_range` only if none is printed.
 #   borderline_up_to_x_uln: values above the upper limit (ULN) up to and including this multiple are
 #   borderline; above it, abnormal.
-# BP: systolic and diastolic are banded separately; the reading's status is the worse of the two.
+# source: components -> a combined reading (BP "S/D"): each part is banded by its component test;
+#   the reading's status is the worse of the two. Findings and risk notes use this key (Decision 33).
 # status mapping: normal | borderline (risk note, §6.4) | abnormal (numeric finding, §6.1).
 
 tests:
@@ -48,9 +49,19 @@ tests:
     verify: true
     verify_note: "Appendix A gives 140–199 borderline and ≥ 200; normal < 140 is implied."
 
+  bp:
+    question: Q_HTN
+    aliases: ["BP", "Blood Pressure"]
+    canonical_unit: "mmHg"
+    source: components
+    components: [bp_systolic, bp_diastolic]
+    rule: "reading 'S/D': status = worse of bp_systolic(S) and bp_diastolic(D)"
+    verify: true
+    verify_note: "Decision 33: one key per BP reading. Band values live in bp_systolic / bp_diastolic and are unchanged."
+
   bp_systolic:
     question: Q_HTN
-    aliases: ["BP", "Blood Pressure", "SBP"]
+    aliases: ["SBP", "Systolic BP"]
     canonical_unit: "mmHg"
     source: fixed
     bands:
@@ -62,7 +73,7 @@ tests:
 
   bp_diastolic:
     question: Q_HTN
-    aliases: ["BP", "Blood Pressure", "DBP"]
+    aliases: ["DBP", "Diastolic BP"]
     canonical_unit: "mmHg"
     source: fixed
     bands:

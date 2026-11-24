@@ -6,14 +6,18 @@
 # condition: null -> the drug matches no proposal-form question (Decision 15, call 6);
 #   it can only produce a Q_MEDS finding.
 # A written indication for a different condition overrides this map (§6.1).
+# ambiguity_by_applicant: optional rules that override `ambiguity` for some applicants. The first
+#   matching rule wins. Age is the patient's age on the document that names the drug.
 
 drugs:
   metformin:
     aliases: ["Metformin", "Metformin Hydrochloride"]
     condition: diabetes
-    ambiguity: high
+    ambiguity: low
+    ambiguity_by_applicant:
+      - {sex: F, age_min: 15, age_max: 45, ambiguity: high}
     verify: true
-    verify_note: "Appendix B: also used for PCOS and prediabetes."
+    verify_note: "Decision 30 (design choice): high for women aged 15–45 (PCOS possible), low otherwise. Prediabetes treatment is not an alternative explanation because Q_DIABETES covers 'high blood sugar'."
 
   glimepiride:
     aliases: ["Glimepiride"]

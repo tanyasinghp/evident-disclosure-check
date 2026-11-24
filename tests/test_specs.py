@@ -219,7 +219,7 @@ def test_c010_is_numeric_refer_after_review():
 def test_rejects_risk_note_for_question_declared_yes():
     """Decision 27: C002's BP 132/84 is high-normal, but Q_HTN was answered yes -> no risk note."""
     raw = _raw("C002")
-    raw["expected"]["risk_notes"] = [{"test": "bp_systolic", "anchor_text": "BP: 132/84 mmHg"}]
+    raw["expected"]["risk_notes"] = [{"test": "bp", "anchor_text": "BP: 132/84 mmHg"}]
     with pytest.raises(SpecError, match="risk notes follow the §6.2 filter"):
         _validate(raw)
 
@@ -228,7 +228,7 @@ def test_c002_has_high_normal_bp_and_no_risk_note():
     from evident.knowledge import load_knowledge
     s = load_spec(next(p for p in PATHS if p.stem == "C002"))
     assert any("BP: 132/84 mmHg" in line for d in s.documents for line in d.text_lines())
-    assert load_knowledge().lab_tests["bp_systolic"].status_for(132) == "borderline"
+    assert load_knowledge().reading_status("bp", [132, 84]) == "borderline"
     assert s.expected.risk_notes == [] and s.expected.verdict == "clear"
 
 
@@ -257,6 +257,8 @@ def _range(text):
 def _row_status(row: LabRow) -> str:
     name = lab_test_in(row.test, K)
     test = K.lab_tests[name]
+    if test.source == "components":
+        return K.reading_status(name, [float(x) for x in row.value.split("/")])
     value = float(row.value)
     if row.unit != test.canonical_unit:
         conv = next(c for c in K.conversions if name in c.analytes and c.from_unit == row.unit)
@@ -277,9 +279,7 @@ def _anchor_status(spec, anchor):
         for line in getattr(d.content, "lines", []):
             m = _re.search(r"BP: (\d+)/(\d+)", line)
             if m and a in normalise_ws(line):
-                s = K.lab_tests["bp_systolic"].status_for(int(m.group(1)))
-                dia = K.lab_tests["bp_diastolic"].status_for(int(m.group(2)))
-                return max(s, dia, key=WORSE.get)
+                return K.reading_status("bp", [int(m.group(1)), int(m.group(2))])
     raise AssertionError(f"{spec.case_id}: no lab row or BP line for {anchor!r}")
 
 
@@ -314,7 +314,7 @@ def test_batch2_must_include_list():
     assert any(f.question_id == "Q_LIVER" for s in b2 for f in s.expected.findings)
     assert any(lab_test_in(f.anchor_text, K) in ("tsh", "alt_sgpt") for s in b2 for f in s.expected.findings)
     assert any(d.doc_type == "lab_report" and d.render == "scan" for s in b2 for d in s.documents)
-    assert any(r.test.startswith("bp_") for s in b2 for r in s.expected.risk_notes)          # borderline BP
+    assert any(r.test == "bp" for s in b2 for r in s.expected.risk_notes)                   # borderline BP
     assert any(r.test in ("ldl_cholesterol", "total_cholesterol") for s in b2 for r in s.expected.risk_notes)
 
 
@@ -322,3 +322,67 @@ def test_split_is_about_thirty_percent_dev():
     specs = [load_spec(p) for p in PATHS]
     dev = sum(s.split == "dev" for s in specs)
     assert 0.25 <= dev / len(specs) <= 0.35
+
+
+
+def test_metformin_rule_for_young_woman_gives_refer():
+    """M4-style: C012 with the applicant changed to a 30-year-old woman -> high ambiguity -> refer."""
+    raw = _raw("C012")
+    raw["applicant"] = {"age": 30, "sex": "F"}
+    raw["documents"][0]["content"]["patient"].update(age=30, sex="F", name="Priya Sawant (invented)")
+    with pytest.raises(SpecError, match="§6.3 gives 'refer'"):
+        _validate(raw)              # still labelled likely_non_disclosure -> rejected
+    raw["expected"]["verdict"] = "refer"
+    _validate(raw)
+
+
+@pytest.mark.parametrize("path", PATHS, ids=lambda p: p.stem)
+def test_every_lab_value_is_labelled(path):
+    """Completeness: for questions answered "no", every borderline value has a risk note and every
+    abnormal value's question has an expected finding (one per question, strongest evidence)."""
+    spec = load_spec(path)
+    noted = [normalise_ws(r.anchor_text) for r in spec.expected.risk_notes]
+    found_q = {f.question_id for f in spec.expected.findings}
+    readings = []
+    for d in spec.documents:
+        readings += [(r.line(), r) for r in getattr(d.content, "tests", []) if lab_test_in(r.test, K)]
+        readings += [(line, None) for line in getattr(d.content, "lines", []) if _re.search(r"BP: \d+/\d+", line)]
+    for text, row in readings:
+        name = lab_test_in(row.test if row else text, K)
+        if spec.answer(K.lab_tests[name].question) != "no":
+            continue
+        status = _row_status(row) if row else _anchor_status(spec, text)
+        if status == "borderline":
+            assert any(n in normalise_ws(text) for n in noted), f"{spec.case_id}: no risk note for {text!r}"
+        elif status == "abnormal":
+            assert K.lab_tests[name].question in found_q, f"{spec.case_id}: no finding for {text!r}"
+
+
+MIX_TARGET = {"clear": 0.30, "refer": 0.35, "likely_non_disclosure": 0.35}
+
+
+def _mix_off(counts: dict[str, int]) -> dict[str, float]:
+    """Verdicts whose share is more than 5 points from target (Decision 34)."""
+    n = sum(counts.values())
+    return {v: round(counts.get(v, 0) / n - t, 3) for v, t in MIX_TARGET.items()
+            if abs(counts.get(v, 0) / n - t) > 0.05}
+
+
+def test_mix_off_arithmetic():
+    assert _mix_off({"clear": 15, "refer": 17, "likely_non_disclosure": 18}) == {}
+    assert _mix_off({"clear": 22, "refer": 14, "likely_non_disclosure": 14}) == {
+        "clear": 0.14, "refer": -0.07, "likely_non_disclosure": -0.07}
+    assert _mix_off({"clear": 18, "refer": 16, "likely_non_disclosure": 16}) == {"clear": 0.06}
+
+
+def test_verdict_mix_near_target():
+    """~30% clear / 35% refer / 35% likely across all 50 specs. Warns, never fails."""
+    import warnings
+    from collections import Counter
+    specs = [load_spec(p) for p in PATHS]
+    if len(specs) < 50:
+        return  # incomplete dataset; the mix is checked once all 50 specs exist
+    mix = Counter(s.expected.verdict for s in specs)
+    off = _mix_off(mix)
+    if off:
+        warnings.warn(f"verdict mix outside ±5 points of target: {dict(mix)} (off by {off})", UserWarning)

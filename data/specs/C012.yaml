@@ -1,7 +1,7 @@
 # Draft for Tanya's review (M3 batch 2). All data is synthetic. Not medical advice.
 case_id: C012
 split: test
-bucket: ambiguous
+bucket: drug_implied
 proposal_date: 2026-10-22
 applicant: {age: 52, sex: M}
 declarations:
@@ -21,13 +21,14 @@ documents:
         - "Tab. Metformin 500 mg — 1 BD after meals x 30 days"
         - "Review after 1 month with reports"
 expected:
-  verdict: refer
+  verdict: likely_non_disclosure
   findings:
     - {question_id: Q_DIABETES, condition: diabetes, kind: medication, strength: implied, anchor_text: "Metformin 500 mg"}
-tags: [drug_implied, high_ambiguity_drug, no_written_indication, metformin]
+tags: [drug_implied, metformin, no_written_indication, low_ambiguity_for_applicant, decision_30]
 difficulty: medium
 notes: >-
-  Batch 2 must-include: Metformin with no written indication. High ambiguity -> refer (§6.3 rule
-  2), whatever the applicant's age and sex: the policy does not use demographics. Domain check for
-  Tanya: in a 52-year-old man, Metformin almost always means diabetes or prediabetes. Q_MEDS is
-  not on this form, so no Q_MEDS finding.
+  Batch 2 must-include: Metformin with no written indication. For a 52-year-old man Metformin is
+  low ambiguity (Decision 30): the only alternative explanation, PCOS, does not apply, and
+  prediabetes treatment is covered by Q_DIABETES ("high blood sugar"). -> likely_non_disclosure.
+  Relabelled from refer and moved from the ambiguous bucket at the batch 2 review. Q_MEDS is not
+  on this form, so no Q_MEDS finding.
