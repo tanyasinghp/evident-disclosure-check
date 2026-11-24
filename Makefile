@@ -27,16 +27,16 @@ mini-report:
 
 # Render documents, degrade scans, build labels. Deterministic: run twice -> identical manifest.
 data:
-	$(PY) -W ignore::FutureWarning scripts/generate_docs.py
-	$(PY) -W ignore::FutureWarning scripts/degrade_scans.py
+	$(PY) scripts/generate_docs.py
+	$(PY) scripts/degrade_scans.py
 	$(PY) scripts/build_labels.py
 
 # Rendered-anchor check on clean PDFs + OCR anchor recovery on scans -> reports/render_check.md
 render-check:
-	$(PY) -W ignore::FutureWarning scripts/render_check.py
+	$(PY) scripts/render_check.py
 
 render-review:
-	$(PY) -W ignore::FutureWarning scripts/make_review_pdf.py
+	$(PY) scripts/make_review_pdf.py
 
 eval:
 	@echo "make eval: not implemented yet (M6)"; exit 1

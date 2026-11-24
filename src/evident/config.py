@@ -23,6 +23,11 @@ class EvalConfig(BaseModel):
     split: str
 
 
+class IngestConfig(BaseModel):
+    min_alnum_per_page: int
+    min_ocr_mean_conf: float
+
+
 class MiniConfig(BaseModel):
     k_runs: int
     temperatures: list[float]
@@ -43,6 +48,7 @@ class Config(BaseModel):
     seed: int
     llm: LLMConfig
     eval: EvalConfig
+    ingest: IngestConfig
     mini: MiniConfig
     knowledge: KnowledgeConfig
     paths: PathsConfig

@@ -1,6 +1,6 @@
 # M3 render check
 
-> All data is synthetic. Not medical advice. Every number below is computed from `runs/render_check_20261124-160209/results.json` by `scripts/render_check.py`.
+> All data is synthetic. Not medical advice. Every number below is computed from `runs/render_check_20261124-160923/results.json` by `scripts/render_check.py`.
 
 ## Rendered-anchor check (clean PDFs)
 
@@ -15,17 +15,19 @@ Missing anchors: none.
 
 Reported only, never a test failure. Exact = whitespace-collapsed substring; fuzzy = the quote check used for evidence (normalised substring, else rapidfuzz partial_ratio ≥ 90).
 
-| Scan | Profile | Anchors exact | Anchors fuzzy | Content strings exact | Content strings fuzzy |
-|---|---|---|---|---|---|
-| C010-D1 | handwritten_style | 1 / 1 | 1 / 1 | 7 / 8 | 8 / 8 |
-| C016-D1 | low_contrast | 0 / 1 | 0 / 1 | 0 / 15 | 0 / 15 |
-| C050-D1 | skewed_scan | 2 / 2 | 2 / 2 | 14 / 15 | 14 / 15 |
+| Scan | Profile | Anchors exact | Anchors fuzzy | Content strings exact | Content strings fuzzy | OCR chars (min page) | Mean word conf | Readable (§6.0) |
+|---|---|---|---|---|---|---|---|---|
+| C010-D1 | handwritten_style | 1 / 1 | 1 / 1 | 7 / 8 | 8 / 8 | 295 | 93.0 | yes |
+| C016-D1 | low_contrast | 1 / 1 | 1 / 1 | 10 / 15 | 10 / 15 | 454 | 88.5 | yes |
+| C050-D1 | skewed_scan | 2 / 2 | 2 / 2 | 14 / 15 | 14 / 15 | 586 | 94.6 | yes |
+
+Readability thresholds (§6.0): 100 alphanumeric characters per page, 60.0 mean OCR word confidence. Clean PDF pages: 60; lowest 253 (C033-D1 p1); below threshold: none.
 
 ### Per anchor
 
 | Scan | Kind | Anchor | Exact | Best score |
 |---|---|---|---|---|
 | C010-D1 | finding | `BP: 150/96 mmHg` | yes | 100.0 |
-| C016-D1 | finding | `TSH (Ultrasensitive) 9.8` | no | 0.0 |
+| C016-D1 | finding | `TSH (Ultrasensitive) 9.8` | yes | 100.0 |
 | C050-D1 | finding | `k/c/o HTN x 5 years on Tab. Zyquorel 40 (Telmisartan 40 mg) OD.` | yes | 100.0 |
 | C050-D1 | finding | `Admitted on 16-Jun-2026` | yes | 100.0 |

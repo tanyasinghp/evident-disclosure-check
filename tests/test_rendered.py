@@ -6,14 +6,11 @@ scans is reported by scripts/render_check.py and never fails a test.
 """
 
 import re
-import warnings
 
 import pytest
 
-warnings.filterwarnings("ignore", category=FutureWarning)
-
-from evident.knowledge import load_knowledge  # noqa: E402
-from evident.render import (  # noqa: E402
+from evident.knowledge import load_knowledge
+from evident.render import (
     boilerplate,
     collapse,
     expected_strings,
@@ -22,7 +19,7 @@ from evident.render import (  # noqa: E402
     write_pdf,
     write_scans,
 )
-from evident.specs import docs_containing, drug_in, lab_test_in, load_all_specs  # noqa: E402
+from evident.specs import docs_containing, drug_in, lab_test_in, load_all_specs
 
 pytestmark = pytest.mark.render
 SPECS = load_all_specs()
@@ -103,3 +100,13 @@ def test_every_scan_has_exactly_one_profile():
     scans = [(s, d) for s, d in DOCS if d.render == "scan"]
     assert len(scans) == 3
     assert sorted(scan_profile(s, d) for s, d in scans) == ["handwritten_style", "low_contrast", "skewed_scan"]
+
+
+
+def test_every_clean_document_is_readable(rendered):
+    """§6.0 must not fire on the dataset: every clean page has at least min_alnum_per_page characters."""
+    from evident.config import load_config
+    floor = load_config().ingest.min_alnum_per_page
+    low = [(doc_id, i + 1, n) for doc_id, pages in rendered[1].items() for i, p in enumerate(pages)
+           if (n := len(re.findall(r"[A-Za-z0-9]", p))) < floor]
+    assert low == [], low

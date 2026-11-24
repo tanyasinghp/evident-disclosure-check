@@ -7,8 +7,9 @@ __pycache__/
 # raw outputs and rendered documents are regenerated, not committed
 runs/*
 !runs/.gitkeep
-# M1/M1b runs are kept in git (Decision 10)
+# M1/M1b runs and render-check runs are kept in git (Decisions 10, 56)
 !runs/mini_*/
+!runs/render_check_*/
 data/generated/*
 !data/generated/.gitkeep
 

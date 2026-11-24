@@ -119,6 +119,8 @@ class CaseResult(BaseModel):
     verdict: Verdict
     findings: list[Finding]   # includes dropped findings (dropped_reason set); decide ignores them
     risk_notes: list[str] = []  # e.g. borderline values (§6.4); never change the verdict
+    unreadable_documents: list[str] = []   # doc_ids that failed the §6.0 readability check
+    verdict_reason: str | None = None      # e.g. "unreadable document" (§6.0)
     latency_ms: int
     prompt_tokens: int | None = None
     completion_tokens: int | None = None

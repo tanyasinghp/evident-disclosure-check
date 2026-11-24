@@ -25,7 +25,7 @@ PICKS = [
     ("C008-D1", "rx_clinic_b: \"Tab. Metformin 500 mg — for PCOS\" with the dosing on the next line."),
     ("C040-D1", "rx_clinic_a: \"k/c/o T2DM\" next to the negated \"No k/c/o HTN\" (extraction trap)."),
     ("C010-D1", "Scan, handwritten_style profile (Kalam body on a ruled pad): BP 150/96 plus lifestyle advice only."),
-    ("C016-D1", "Scan, low_contrast profile: thyroid profile with TSH 9.8 µIU/mL. Tesseract recovers no text from it as saved."),
+    ("C016-D1", "Scan, low_contrast profile (softened once, Decision 54): thyroid profile with TSH 9.8 µIU/mL."),
     ("C050-D1", "Scan, skewed_scan profile: discharge summary with \"k/c/o HTN x 5 years on Tab. Zyquorel 40\"."),
 ]
 

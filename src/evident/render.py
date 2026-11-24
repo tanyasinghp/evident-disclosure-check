@@ -144,7 +144,10 @@ class Degrade:
 
 PROFILES = {
     "skewed_scan": Degrade(angle=(1.0, 3.0), blur=0.6, noise=0.06, contrast=0.9, brightness=1.0),
-    "low_contrast": Degrade(angle=(0.2, 0.8), blur=0.8, noise=0.08, contrast=0.45, brightness=1.15),
+    # Softened 2026-11-24 (Decision 54) on realism grounds: contrast 0.45 / brightness 1.15 left the
+    # darkest text at 154/255, fainter than a real faded copy. Chosen once from pixel arithmetic
+    # (black text -> mean_grey * (1 - contrast) * brightness ~ 245 * 0.35 * 1.05 ~ 90), not from OCR.
+    "low_contrast": Degrade(angle=(0.2, 0.8), blur=0.8, noise=0.08, contrast=0.65, brightness=1.05),
     "handwritten_style": Degrade(angle=(0.5, 1.5), blur=0.7, noise=0.07, contrast=0.85, brightness=0.98),
 }
 
