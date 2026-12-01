@@ -30,6 +30,7 @@ from evident.models import (
     check_condition_matches_question,
 )
 from evident.config import REPO_ROOT
+from evident.normalise import counts_for_q_meds, join_dosing_lines
 
 SPECS_DIR = REPO_ROOT / "data" / "specs"
 INVENTED = "(invented)"
@@ -305,51 +306,21 @@ def check_strength_by_kind(spec: CaseSpec, k: Knowledge) -> list[str]:
     return errors
 
 
-MED_LINE = re.compile(r"\b(Tab|Cap|Inj|Syp)\.\s", re.IGNORECASE)
-DURATION = re.compile(r"\bx\s*(\d+)\s*(day|week|month)s?\b", re.IGNORECASE)
-DAYS_PER = {"day": 1, "week": 7, "month": 30}
-
-
-DOSING_ONLY = re.compile(r"^\s*\d+\s*(OD|BD|TDS|QID|HS)\b", re.IGNORECASE)
-
-
 def medication_lines(doc: SpecDocument) -> list[str]:
-    """Drug lines, with a following dosing-only line ("1 BD after meals x 3 months") joined on."""
+    """Drug lines, with a following dosing-only line joined on (rule lives in normalise.py, Decision 65)."""
     c = doc.content
     lines = c.lines if isinstance(c, PrescriptionContent) else (
         [x for sec in c.sections for x in sec.lines] if isinstance(c, DischargeContent) else [])
-    out: list[str] = []
-    for i, line in enumerate(lines):
-        if MED_LINE.search(line):
-            nxt = lines[i + 1] if i + 1 < len(lines) else ""
-            out.append(f"{line} {nxt}" if DOSING_ONLY.search(nxt) else line)
-    return out
-
-
-def _has_word(line: str, words: list[str]) -> bool:
-    return any(re.search(rf"(?<![A-Za-z]){re.escape(w)}(?![A-Za-z])", line, re.IGNORECASE) for w in words)
+    return join_dosing_lines(lines)
 
 
 def regular_current_medication(spec: CaseSpec, k: Knowledge) -> list[str]:
     """Medication lines that count for Q_MEDS (§6.1, §6.5): a regular schedule (frequency plus a
     course >= min_course_days or an open-ended word), current at proposal_date (course covers it,
-    or the document is <= rx_max_age_days old), and not a routine supplement (Decision 44)."""
-    q = k.questions["Q_MEDS"]
-    sched, cur = q.regular_schedule, q.current
-    out = []
-    for doc in spec.documents:
-        age_days = (spec.proposal_date - doc.date).days
-        for line in medication_lines(doc):
-            if _has_word(line, q.excluded_supplements) or _has_word(line, ["SOS"]):
-                continue
-            m = DURATION.search(line)
-            course = int(m.group(1)) * DAYS_PER[m.group(2).lower()] if m else None
-            regular = _has_word(line, sched.frequencies) and (
-                (course is not None and course >= sched.min_course_days) or _has_word(line, sched.open_ended_words))
-            current = (course is not None and age_days <= course) or age_days <= cur.rx_max_age_days
-            if regular and current:
-                out.append(line)
-    return out
+    or the document is <= rx_max_age_days old), and not a routine supplement (Decision 44).
+    The rule is normalise.counts_for_q_meds, shared with the pipeline (Decision 65)."""
+    return [line for doc in spec.documents for line in medication_lines(doc)
+            if counts_for_q_meds(line, (spec.proposal_date - doc.date).days, k)]
 
 
 def check_q_meds(spec: CaseSpec, k: Knowledge) -> list[str]:
@@ -446,6 +417,17 @@ def check_policy(spec: CaseSpec, k: Knowledge) -> list[str]:
         errors.append(f"expected verdict {spec.expected.verdict!r} but §6.3 gives {policy!r} "
                       "for the expected findings")
     return errors
+
+
+# Extraction traps (Decision 40): text that must never become an expected finding. Shared by the spec
+# tests and the M4 extraction metrics (Decision 68).
+TRAP_MARKERS = {
+    "negation_trap": re.compile(r"\b(no k/c/o|denies|no known)\b", re.IGNORECASE),
+    "family_history_trap": re.compile(r"\b(father|mother|family history)\b", re.IGNORECASE),
+    "suspected_trap": re.compile(r"(\?\s?[A-Z]{2,}|\br/o\b)", re.IGNORECASE),
+}
+TRAP_ASSERTION = {"negation_trap": "negated", "family_history_trap": "family_history",
+                  "suspected_trap": "suspected"}
 
 
 class SpecError(ValueError):

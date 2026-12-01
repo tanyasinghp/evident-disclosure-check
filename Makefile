@@ -2,7 +2,7 @@ PYTHON ?= python3.12
 VENV   := .venv
 PY     := $(VENV)/bin/python
 
-.PHONY: setup test test-unit mini mini-b mini-report data render-check render-review eval
+.PHONY: setup test test-unit mini mini-b mini-report data render-check render-review ingest-check extract-dev extraction-report eval
 
 setup:
 	$(PYTHON) -m venv $(VENV)
@@ -37,6 +37,19 @@ render-check:
 
 render-review:
 	$(PY) scripts/make_review_pdf.py
+
+# M4: readability fixtures + dev scan, raw vs binarised OCR -> reports/ingest_check.md
+ingest-check:
+	$(PY) scripts/ingest_check.py
+
+# M4: ingest -> extract -> normalise on the dev split; K=1 while iterating, K=5 for the final run
+K ?= 1
+extract-dev:
+	$(PY) scripts/run_extract.py --k $(K)
+
+# Rebuild reports/extraction_dev.md from the latest runs/extract_dev_* (or RUN=runs/extract_dev_<ts>)
+extraction-report:
+	$(PY) eval/extraction_report.py $(RUN)
 
 eval:
 	@echo "make eval: not implemented yet (M6)"; exit 1

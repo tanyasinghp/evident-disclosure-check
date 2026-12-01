@@ -63,11 +63,23 @@ class ProposalForm(BaseModel):
     declarations: list[Declaration]
 
 
+DocType = Literal["lab_report", "prescription", "discharge_summary"]
+Assertion = Literal["present", "suspected", "negated", "family_history"]
+FactKind = Literal["lab", "medication", "diagnosis", "advice", "hospitalisation", "habit"]
+
+
 class DocumentText(BaseModel):
     doc_id: str
-    doc_type: Literal["lab_report", "prescription", "discharge_summary"]
-    text: str
+    doc_type: DocType
+    text: str                 # pages joined with "\f"
     ocr: bool = False
+    # Readability (§6.0, Decisions 59-61). The worst page decides. For OCR'd pages the counts and
+    # confidence come from the binarised image; raw-image confidence is reported only.
+    pages: int = 1
+    alnum_min_page: int = 0
+    ocr_mean_conf: float | None = None       # min over OCR'd pages of the per-page mean word confidence
+    ocr_mean_conf_raw: float | None = None   # same, OCR of the non-binarised image; report only
+    readable: bool = True
 
 
 class SourceSpan(BaseModel):
@@ -76,13 +88,35 @@ class SourceSpan(BaseModel):
 
 
 class ExtractedFact(BaseModel):
-    kind: Literal["lab", "medication", "diagnosis", "advice", "hospitalisation", "habit"]
+    kind: FactKind
     name: str                 # "HbA1c", "Telmisartan", "Type 2 DM"
-    value: float | None = None
+    value: float | None = None          # parsed in code from value_text (never by the LLM)
+    value_text: str | None = None       # as printed: "7.20", "64 H", "150/96"
     unit: str | None = None
     ref_range: str | None = None
-    date: str | None = None   # ISO date if present
+    date: str | None = None   # ISO date if present (parsed in code from the printed date)
+    assertion: Assertion = "present"    # LLM (Decision 63)
+    condition: Condition | None = None  # LLM, diagnosis and advice facts only (Decision 63)
+    indication: str | None = None       # medication: written indication as printed ("for PCOS")
     span: SourceSpan
+
+
+class DocumentExtraction(BaseModel):
+    """Stage-2 output for one document. Header fields are copied as printed and parsed in code (Decision 62)."""
+    doc_id: str
+    document_date_text: str | None = None
+    document_date: date | None = None
+    patient_age_text: str | None = None
+    patient_age: int | None = None
+    patient_sex: Literal["F", "M"] | None = None
+    facts: list[ExtractedFact] = []
+    failed: bool = False                # schema-invalid after one retry, or transport failure (Decision 70)
+    error: str | None = None
+    attempts: int = 0
+    raw: list[str] = []                 # raw LLM replies, in order
+    latency_ms: int = 0
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
 
 
 class NormalisedFact(ExtractedFact):
@@ -92,7 +126,24 @@ class NormalisedFact(ExtractedFact):
     status: Literal["normal", "borderline", "abnormal", "unknown"] = "unknown"
     implies_conditions: list[Condition] = []
     drug_ambiguity: Ambiguity | None = None   # from drug_condition_map.yaml
-    stale: bool = False       # outside the question's look-back window (§6.5)
+    stale: bool = False       # outside the question's look-back window, outside: stale (§6.5)
+    outside_window: bool = False   # outside a window whose `outside` is ignore (Q_HOSP > 5 years)
+    reading: list[float] = []      # combined readings, e.g. BP [systolic, diastolic] (Decision 33)
+    band_label: str | None = None  # label of the matched band, for risk notes
+    indication_conditions: list[str] = []   # conditions.yaml keys matched by a written indication
+    regular: bool | None = None    # medication: regular schedule (Q_MEDS, §6.1)
+    current: bool | None = None    # medication: current at proposal_date (§6.5); None if undated
+    supplement: bool = False       # routine supplement (Decision 44)
+    evidence_date: date | None = None   # date used for windows (Q_HOSP: admission date)
+    notes: list[str] = []          # why a status is unknown, fallbacks used, unrecognised indications
+
+
+class NormalisedDocument(BaseModel):
+    doc_id: str
+    document_date: date | None
+    patient_age: int | None
+    patient_age_fallback: bool = False   # Decision 62
+    facts: list[NormalisedFact]
 
 
 class Finding(BaseModel):

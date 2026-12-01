@@ -1,0 +1,28 @@
+# Prompt changelog
+
+Prompts are tuned on the dev split only (SPEC §2.6). Each entry names the run that motivated it.
+All data is synthetic. Not medical advice.
+
+## extract.md
+
+- **extract-v1** (2026-11-24): first version.
+- **extract-v2** (2026-11-24), from dev run `runs/extract_dev_20261124-222317` (k=1):
+  - hospitalisation: quote the "Admitted on ..." sentence and copy the admission date. C043's admission
+    produced no hospitalisation fact.
+  - The output JSON schema is now appended to the system message at render time (`extract.system_message`),
+    so the model sees the allowed `condition` values. Under v1 "Dx: Hypothyroidism" (C024) and
+    "Mother — hypothyroid" (C032) were tagged `hypertension`. The schema is generated from the Pydantic
+    model and is not part of extract.md, so the prompt-leak test still covers extract.md alone.
+  - Code changes in the same step (not prompt): every LLM field is required (nullable), because Ollama's
+    grammar let the model omit optional fields (C033 lost its document date and age); and
+    `normalise.line_in_document` checks single lines before line pairs (it had joined a neighbouring drug
+    line, mapping Cefixime to diabetes in C043).
+- **extract-v3** (2026-11-24), from dev run `runs/extract_dev_20261124-222912` (k=1):
+  - Document date accuracy fell from 15/16 (v1) to 10/16: with header fields required and first, the model
+    wrote `document_date: null` before reading the document (C010, C013, C017, C021, C024, C032-D1; all
+    print "Date: ..."). The schema now lists `facts` first and the header after, and the prompt says to fill
+    the header after the facts and where dates are usually labelled.
+  - `indication`: the required field was filled with dosing text and once with invented text
+    ("— for c/o weight gain x 6 months", C021, whose line has no "for"). The prompt now says dose, timing and
+    duration are not an indication. Code change in the same step: an extracted indication counts only if
+    its text appears in the drug's own line (`normalise.written_indication`); otherwise it is ignored and noted.

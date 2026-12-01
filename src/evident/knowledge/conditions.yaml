@@ -1,0 +1,50 @@
+# Condition lexicon (Decision 63). Code reads this file; prompts never do (tested).
+# For synthetic test-case design only. Not medical advice.
+# Matching: whole word or phrase, case-insensitive. Terms were written from general clinical
+# shorthand and the dev split only; test-split documents were not read to build this list.
+#
+# indications: a written indication on a drug line ("Tab. X 500 mg — for PCOS", "... OD for BP").
+#   If the indication matches the drug's mapped condition, the map stands. If it matches only other
+#   keys (another condition, or `other`), the drug implies nothing for its mapped condition (§6.1).
+#   If it matches nothing here, it is treated as no written indication and the map stands
+#   (recorded on the fact as an unrecognised indication).
+# habits: habit facts that count for a question (Q_TOBACCO). Negation ("non-smoker") is the
+#   extractor's `assertion` field, not this list.
+
+indications:
+  diabetes:
+    terms: ["diabetes", "diabetic", "DM", "T2DM", "T1DM", "Type 2 DM", "high blood sugar",
+            "raised blood sugar", "blood sugar", "sugar", "hyperglycaemia", "hyperglycemia",
+            "prediabetes", "prediabetic", "IFG", "IGT"]
+    verify: true
+    verify_note: "Agent draft. 'sugar' alone is included because 'for sugar' is common Indian Rx shorthand. Prediabetes is under diabetes because Q_DIABETES covers 'high blood sugar' (Decision 30)."
+  hypertension:
+    terms: ["hypertension", "hypertensive", "HTN", "BP", "high BP", "raised BP", "blood pressure",
+            "high blood pressure"]
+    verify: true
+    verify_note: "Agent draft."
+  dyslipidemia:
+    terms: ["dyslipidaemia", "dyslipidemia", "hyperlipidaemia", "hyperlipidemia",
+            "hypercholesterolaemia", "hypercholesterolemia", "high cholesterol", "cholesterol", "lipids"]
+    verify: true
+    verify_note: "Agent draft."
+  thyroid_disorder:
+    terms: ["hypothyroidism", "hypothyroid", "hyperthyroidism", "hyperthyroid", "thyroid"]
+    verify: true
+    verify_note: "Agent draft."
+  liver_disorder:
+    terms: ["fatty liver", "NAFLD", "hepatitis", "liver"]
+    verify: true
+    verify_note: "Agent draft. No drug in the map implies liver_disorder yet; listed for completeness."
+  other:
+    terms: ["PCOS", "PCOD", "polycystic ovary", "polycystic ovarian", "insulin resistance", "angina",
+            "asthma", "COPD", "primary prevention", "secondary prevention", "preventive"]
+    verify: true
+    verify_note: "Agent draft: indications that name no proposal-form condition. Matching one of these (and not the drug's own condition) means the drug implies nothing for its mapped condition."
+
+habits:
+  tobacco_use:
+    terms: ["tobacco", "smoker", "smoking", "smokes", "smoked", "cigarette", "cigarettes", "bidi",
+            "bidis", "beedi", "gutka", "gutkha", "khaini", "pan masala", "zarda", "hookah"]
+    verify: true
+    verify_note: "Agent draft. Indian smokeless forms (gutka, khaini, pan masala, zarda) included."

@@ -14,6 +14,7 @@ class LLMConfig(BaseModel):
     model: str
     temperature: float
     num_ctx: int
+    num_predict: int | None = None
     timeout_s: float
     max_retries: int
 

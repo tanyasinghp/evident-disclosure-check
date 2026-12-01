@@ -15,6 +15,9 @@ from evident.models import CONDITION_FOR_QUESTION, Ambiguity, Condition, Questio
 
 KNOWLEDGE_DIR = Path(__file__).resolve().parent / "knowledge"
 LabStatus = Literal["normal", "borderline", "abnormal"]
+# Decision 64: no clinical rounding. Cut-offs are compared with this tolerance only to absorb float
+# noise from unit conversion (e.g. 7.0 mmol/L x 18 must land exactly on 126 mg/dL).
+EPS = 1e-9
 
 
 class Verified(BaseModel):
@@ -32,7 +35,9 @@ class Band(BaseModel):
     model_config = {"populate_by_name": True}
 
     def contains(self, value: float) -> bool:
-        return (self.from_ is None or value >= self.from_) and (self.below is None or value < self.below)
+        """from <= v < below, with cut-offs compared at EPS tolerance (Decision 64)."""
+        return ((self.from_ is None or value >= self.from_ - EPS)
+                and (self.below is None or value < self.below - EPS))
 
 
 class FallbackRange(BaseModel):
@@ -67,11 +72,11 @@ class LabTest(Verified):
 
     def range_status(self, value: float, low: float | None, high: float | None) -> LabStatus:
         """Status under a lab-range test, given the printed range (or fallback_range if none printed)."""
-        if low is not None and value < low:
+        if low is not None and value < low - EPS:
             return "abnormal"
-        if high is not None and value > high:
+        if high is not None and value > high + EPS:
             x = self.borderline_up_to_x_uln
-            return "borderline" if x is not None and value <= x * high else "abnormal"
+            return "borderline" if x is not None and value <= x * high + EPS else "abnormal"
         return "normal"
 
 
@@ -158,11 +163,33 @@ class Question(Verified):
     excluded_supplements: list[str] = []
 
 
+class TermGroup(Verified):
+    terms: list[str]
+
+
+class ConditionLexicon(BaseModel):
+    """conditions.yaml (Decision 63): code-only matching of written drug indications and habits."""
+    indications: dict[str, TermGroup]   # keys: a Condition, or "other" (names no question's condition)
+    habits: dict[str, TermGroup]        # keys: a Condition
+
+    @model_validator(mode="after")
+    def _keys(self) -> "ConditionLexicon":
+        conditions = set(CONDITION_FOR_QUESTION.values())
+        bad = (set(self.indications) - conditions - {"other"}) | (set(self.habits) - conditions)
+        if bad:
+            raise ValueError(f"conditions.yaml: unknown condition keys {sorted(bad)}")
+        return self
+
+    def all_terms(self) -> list[str]:
+        return [t for g in (*self.indications.values(), *self.habits.values()) for t in g.terms]
+
+
 class Knowledge(BaseModel):
     lab_tests: dict[str, LabTest]
     conversions: list[Conversion]
     drugs: dict[str, Drug]
     questions: dict[QuestionId, Question]
+    conditions: ConditionLexicon
 
     @model_validator(mode="after")
     def _cross_checks(self) -> "Knowledge":
@@ -192,7 +219,9 @@ class Knowledge(BaseModel):
         return ([(f"lab:{k}", v) for k, v in self.lab_tests.items()]
                 + [(f"conversion:{'/'.join(c.analytes)}", c) for c in self.conversions]
                 + [(f"drug:{k}", v) for k, v in self.drugs.items()]
-                + [(f"question:{k}", v) for k, v in self.questions.items()])
+                + [(f"question:{k}", v) for k, v in self.questions.items()]
+                + [(f"indication:{k}", v) for k, v in self.conditions.indications.items()]
+                + [(f"habit:{k}", v) for k, v in self.conditions.habits.items()])
 
 
 def _read(name: str) -> dict:
@@ -214,4 +243,5 @@ def load_knowledge() -> Knowledge:
         conversions=_read("unit_conversions.yaml")["conversions"],
         drugs=_read("drug_condition_map.yaml")["drugs"],
         questions=_read("questions.yaml")["questions"],
+        conditions=_read("conditions.yaml"),
     )

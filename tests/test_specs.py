@@ -409,11 +409,7 @@ def test_verdict_mix_near_target():
 
 # --- extraction traps: text that must never become an expected finding -------------
 
-TRAP_MARKERS = {
-    "negation_trap": _re.compile(r"\b(no k/c/o|denies|no known)\b", _re.IGNORECASE),
-    "family_history_trap": _re.compile(r"\b(father|mother|family history)\b", _re.IGNORECASE),
-    "suspected_trap": _re.compile(r"(\?\s?[A-Z]{2,}|\br/o\b)", _re.IGNORECASE),
-}
+from evident.specs import TRAP_MARKERS  # noqa: E402  (shared with eval/extraction_metrics.py)
 
 
 @pytest.mark.parametrize("path", PATHS, ids=lambda p: p.stem)

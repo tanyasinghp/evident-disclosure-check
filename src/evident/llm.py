@@ -77,6 +77,8 @@ def chat_structured(
         "temperature": cfg.temperature if temperature is None else temperature,
         "num_ctx": cfg.num_ctx,
     }
+    if cfg.num_predict is not None:
+        options["num_predict"] = cfg.num_predict
     if seed is not None:
         options["seed"] = seed
 

@@ -125,8 +125,11 @@ def test_probe_and_decision3_helpers():
 
 def _content_sha(case_ids):
     import hashlib
+    # Only the DocumentText fields that existed in M1: M4 added readability fields with defaults,
+    # which change model_dump() but not the case content this hash pins.
+    m1_doc_fields = {"doc_id", "doc_type", "text", "ocr"}
     blob = json.dumps([[c.case_id, c.applicant.model_dump(), [d.model_dump() for d in c.declarations],
-                        [d.model_dump() for d in c.documents]]
+                        [d.model_dump(include=m1_doc_fields) for d in c.documents]]
                        for c in run_mini.load_cases() if c.case_id in case_ids])
     return hashlib.sha256(blob.encode()).hexdigest()[:12]
 

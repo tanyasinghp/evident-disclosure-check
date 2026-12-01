@@ -9,7 +9,8 @@ K = load_knowledge()
 
 def test_every_entry_marked_verify_true_with_note():
     entries = K.all_entries()
-    assert len(entries) == len(K.lab_tests) + len(K.conversions) + len(K.drugs) + len(K.questions)
+    assert len(entries) == (len(K.lab_tests) + len(K.conversions) + len(K.drugs) + len(K.questions)
+                            + len(K.conditions.indications) + len(K.conditions.habits))
     assert [name for name, e in entries if e.verify is not True or not e.verify_note.strip()] == []
 
 
