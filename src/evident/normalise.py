@@ -145,6 +145,22 @@ def norm_unit(u: str | None) -> str | None:
     return re.sub(r"\s+", "", u).replace("µ", "u").replace("μ", "u").lower()
 
 
+FLAG_TOKEN = re.compile(r"^\*?[HL]$")
+
+
+def strip_flag(unit: str | None) -> tuple[str | None, str | None]:
+    """(unit, flag). Removes a standalone H/L flag token (optionally starred) from the start or end of a unit
+    the extractor copied together with the flag ("H U/L" → "U/L"). Nothing else is changed (Decision 79)."""
+    if not unit:
+        return unit, None
+    parts = unit.split()
+    for i in (0, -1):
+        if len(parts) > 1 and FLAG_TOKEN.match(parts[i]):
+            flag = parts.pop(i)
+            return " ".join(parts), flag
+    return unit, None
+
+
 def match_lab_test(name: str, k: Knowledge) -> str | None:
     """Lab test whose alias appears as a whole word in the name; the longest alias wins
     ("Systolic BP" → bp_systolic, not bp). "VLDL" never matches LDL; "Haemoglobin" never matches HbA1c."""
@@ -200,7 +216,8 @@ def normalise_lab(f: ExtractedFact, k: Knowledge) -> LabResult:
     if key is None:
         return LabResult(canonical_name=slug(f.name), notes=("no threshold for this test",))
     test = k.lab_tests[key]
-    unit, notes = f.unit, []
+    unit, flag = strip_flag(f.unit)
+    notes = [f"flag {flag!r} stripped from unit {f.unit!r}"] if flag else []
     if not unit:
         unit = unit_from_quote(key, f.span.quote, k)
         notes.append("unit taken from quote" if unit else "no unit printed")

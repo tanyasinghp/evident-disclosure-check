@@ -489,3 +489,21 @@ def test_code_does_not_add_a_condition_the_llm_left_empty():
     q = "Urinary tract infection with hyperglycaemia"
     f = normalise_fact(fact("diagnosis", q, q, condition=None), ctx())
     assert f.condition is None and f.implies_conditions == [] and any("not added by code" in n for n in f.notes)
+
+
+# --- flag token in the unit (Decision 79) ---------------------------------------------------------------------
+
+@pytest.mark.parametrize("unit,expected", [
+    ("H U/L", ("U/L", "H")), ("U/L H", ("U/L", "H")), ("*H mg/dL", ("mg/dL", "*H")), ("mg/dL *L", ("mg/dL", "*L")),
+    ("U/L", ("U/L", None)), ("H", ("H", None)), (None, (None, None)), ("mmol/L", ("mmol/L", None)),
+    ("High U/L", ("High U/L", None)),
+])
+def test_strip_flag(unit, expected):
+    from evident.normalise import strip_flag
+    assert strip_flag(unit) == expected
+
+
+def test_alt_with_flag_in_unit_is_still_borderline():
+    """Regression (C047 under extract-v4): value '64', unit 'H U/L', range '< 35'."""
+    f = normalise_fact(lab("SGPT (ALT)", "64", "H U/L", "< 35", quote="SGPT (ALT) 64 H U/L < 35"), ctx())
+    assert f.status == "borderline" and f.canonical_unit == "U/L" and any("stripped" in n for n in f.notes)

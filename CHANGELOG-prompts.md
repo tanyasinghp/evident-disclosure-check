@@ -34,3 +34,10 @@ All data is synthetic. Not medical advice.
     rendered-prompt test (a coincidence, but the prompt should carry no ages). Leak tests now scan the full system message (extract.md + schema) with only the `condition`
     enum list removed.
   - v3 dev run for reference: `runs/extract_dev_20261125-002813` (k=1).
+- **extract-v5** (2026-12-01), from dev run `runs/extract_dev_20261201-232144` (v4, k=1):
+  - New rule: keep facts separate. Each quote covers one fact (one line, one table row, or a drug line with
+    its dosing line); never a heading or several lines that state different facts. Under v4, C043's discharge
+    summary came back as a single diagnosis fact whose quote spanned three lines; its admission ("Admitted
+    on 08-Dec-2025 ..."), drug lines and advice were lost. Under v3 the same seed gave all six facts.
+  - Code change in the same step (not prompt): normalise strips a standalone H/L flag token from the unit
+    (C047 under v4: value "64", unit "H U/L", so ALT could not be converted; Decision 79).
