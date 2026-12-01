@@ -4,7 +4,9 @@ All data is synthetic. Not medical advice."""
 
 import ast
 import inspect
+import json
 import re
+from typing import get_args
 from pathlib import Path
 
 import pytest
@@ -13,13 +15,19 @@ import evident.extract as ex
 from evident.config import load_config
 from evident.knowledge import load_knowledge
 from evident.llm import LLMError, LLMResponse, SchemaValidationError
-from evident.models import DocumentText
+from evident.models import Condition, DocumentText
 from evident.render import TEXT_DIR, fmt_date
 from evident.specs import load_all_specs
 
 K = load_knowledge()
-PROMPT = ex.prompt_text()
 CFG = load_config().llm
+# The output vocabulary for `condition` (the Condition enum) must reach the model, and some enum values
+# are lexicon terms ("diabetes", "hypertension"). Leak tests scan the full system message (extract.md +
+# schema) with exactly that one enum list removed; test_only_the_condition_enum_names_lexicon_terms checks
+# nothing else in the schema does.
+CONDITION_ENUM = json.dumps(list(get_args(Condition)))
+SYSTEM = ex.system_message()
+PROMPT = SYSTEM.replace(CONDITION_ENUM, "")
 
 
 def _has(text: str, term: str) -> bool:
@@ -68,6 +76,17 @@ def _knowledge_numbers() -> set[float]:
 def test_prompt_has_no_cut_off_conversion_or_window_number():
     in_prompt = {float(x) for x in re.findall(r"(?<![\w.])\d+(?:\.\d+)?(?![\w.])", PROMPT)}
     assert in_prompt & _knowledge_numbers() == set()
+
+
+def test_condition_enum_appears_once_and_schema_has_no_descriptions():
+    assert SYSTEM.count(CONDITION_ENUM) == 1
+    assert '"description"' not in ex.schema_text()
+
+
+def test_only_the_condition_enum_names_lexicon_terms():
+    schema = ex.schema_text().replace(CONDITION_ENUM, "")
+    assert [t for t in K.conditions.all_terms() if _has(schema, t)] == []
+    assert ex.prompt_text().rstrip() in SYSTEM
 
 
 def test_prompt_version_and_hash():

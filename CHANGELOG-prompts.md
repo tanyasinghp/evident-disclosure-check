@@ -26,3 +26,11 @@ All data is synthetic. Not medical advice.
     ("— for c/o weight gain x 6 months", C021, whose line has no "for"). The prompt now says dose, timing and
     duration are not an indication. Code change in the same step: an extracted indication counts only if
     its text appears in the drug's own line (`normalise.written_indication`); otherwise it is ignored and noted.
+- **extract-v4** (2026-12-01), no new run motivated it; test-driven wording change:
+  - "The proposal-form condition the fact is about" → "The condition the fact is about". The extractor
+    does not need to know a proposal form exists (Decision 67; `test_rendered_prompt_has_no_form_data`).
+  - Schema: model docstrings (`description`) are stripped before the schema is appended to the system
+    message. The example age "52 Y" became "<age> Y": it matched C012's applicant age in the
+    rendered-prompt test (a coincidence, but the prompt should carry no ages). Leak tests now scan the full system message (extract.md + schema) with only the `condition`
+    enum list removed.
+  - v3 dev run for reference: `runs/extract_dev_20261125-002813` (k=1).

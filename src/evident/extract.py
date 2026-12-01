@@ -83,7 +83,16 @@ def prompt_sha256(text: str | None = None) -> str:
 def schema_text() -> str:
     """The output JSON schema, appended to the system message so the model sees field names and allowed
     values (Ollama's `format=` only constrains decoding). It carries no thresholds, drug map or lexicon."""
-    return json.dumps(LLMExtraction.model_json_schema(), ensure_ascii=False)
+    return json.dumps(_strip_descriptions(LLMExtraction.model_json_schema()), ensure_ascii=False)
+
+
+def _strip_descriptions(node):
+    """Drop `description` keys (model docstrings) so only field names, types and allowed values reach the model."""
+    if isinstance(node, dict):
+        return {k: _strip_descriptions(v) for k, v in node.items() if k != "description"}
+    if isinstance(node, list):
+        return [_strip_descriptions(v) for v in node]
+    return node
 
 
 def system_message() -> str:

@@ -147,6 +147,10 @@ def compute(rows: list[dict], specs: dict[str, CaseSpec]) -> dict:
         "trap_facts_harmful": sum(t["harmful"] for t in traps),
         "trap_facts_strict": sum(t["strict"] for t in traps),
         "trap_facts_matched": len(traps),
+        "condition_overrides": sum(1 for r in rows if r.get("normalised") for f in r["normalised"]["facts"]
+                                   if f.get("condition_overridden_from")),
+        "condition_lexicon_only": sum(1 for r in rows if r.get("normalised") for f in r["normalised"]["facts"]
+                                      if any("not added by code" in n for n in f.get("notes", []))),
         "document_date_accuracy": _ratio(sum(doc_date_ok), len(doc_date_ok)),
         "patient_age_accuracy": _ratio(sum(age_ok), len(age_ok)),
         "per_anchor": [{"case_id": a.case_id, "source": a.source, "anchor": a.text, "kind": a.kind,

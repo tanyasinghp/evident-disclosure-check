@@ -419,3 +419,73 @@ def test_age_fallback_without_any_date_uses_applicant_age():
     ex = DocumentExtraction(doc_id="X-D1", facts=[])
     nd = normalise_document(ex, DocumentText(doc_id="X-D1", doc_type="prescription", text=""), form(age=46))
     assert nd.patient_age == 46 and nd.patient_age_fallback is True
+
+
+# --- advice rule (§6.1 / Decision 19; fix logged as Decision 75) ------------------------------------------
+
+@pytest.mark.parametrize("quote,tag", [
+    ("Advised low-salt diet and daily walk for raised BP", "hypertension"),       # C010
+    ("Advised to recheck BP after 3 months", "hypertension"),                     # C017
+    ("Advised to recheck BP after 3 months", None),
+    ("Advised foot care and regular sugar monitoring", "diabetes"),               # C040
+    ("Diabetic diet. Review in diabetes OPD after 2 weeks with FBS and PPBS.", "diabetes"),   # C043
+    ("Advised home BP monitoring x 2 weeks, then review", "hypertension"),        # C033
+])
+def test_lifestyle_or_monitoring_advice_implies_nothing(quote, tag):
+    f = normalise_fact(fact("advice", quote, quote, condition=tag), ctx(quote))
+    assert f.implies_conditions == []
+
+
+def test_advice_starting_a_matching_drug_implies_its_condition():
+    line = "Start Tab. Losartan 50 mg OD for BP"
+    f = normalise_fact(fact("advice", "Start Losartan", line, condition="hypertension"), ctx(line))
+    assert f.implies_conditions == ["hypertension"]
+
+
+def test_advice_drug_for_another_condition_implies_nothing():
+    line = "Start Tab. Losartan 50 mg OD"
+    f = normalise_fact(fact("advice", "Start Losartan", line, condition="diabetes"), ctx(line))
+    assert f.implies_conditions == []
+
+
+def test_advice_drug_with_indication_for_other_condition_implies_nothing():
+    line = "Start Tab. Metformin 500 mg BD for PCOS"
+    f = normalise_fact(fact("advice", "Start Metformin", line, condition="diabetes"), ctx(line, sex="F", age=27))
+    assert "diabetes" not in f.implies_conditions
+
+
+def test_lipid_advice_is_explicit_without_a_drug():
+    line = "Advised low-fat diet for high cholesterol"
+    f = normalise_fact(fact("advice", line, line, condition="dyslipidemia"), ctx(line))
+    assert f.implies_conditions == ["dyslipidemia"]
+
+
+# --- condition cross-check on diagnosis facts (Decision 74) -------------------------------------------------
+
+def test_lexicon_overrides_a_wrong_condition_tag():
+    f = normalise_fact(fact("diagnosis", "Hypothyroidism", "Dx: Hypothyroidism (x 3 years)", condition="hypertension"), ctx())
+    assert f.condition == "thyroid_disorder" and f.condition_overridden_from == "hypertension"
+    assert f.implies_conditions == ["thyroid_disorder"] and any("overridden" in n for n in f.notes)
+
+
+def test_family_history_override_still_implies_nothing():
+    f = normalise_fact(fact("diagnosis", "hypothyroid", "Mother — hypothyroid", assertion="family_history",
+                            condition="hypertension"), ctx())
+    assert f.condition == "thyroid_disorder" and f.implies_conditions == []
+
+
+@pytest.mark.parametrize("quote,tag", [
+    ("k/c/o T2DM x 2 years, on diet control", "diabetes"),     # lexicon agrees
+    ("c/o burning feet x 2 months", None),                     # lexicon finds nothing
+    ("c/o burning feet x 2 months", "diabetes"),               # lexicon finds nothing: LLM tag stands
+    ("k/c/o HTN and DM", "hypertension"),                      # two conditions: LLM tag stands
+])
+def test_llm_tag_stands_when_lexicon_does_not_name_exactly_one_other(quote, tag):
+    f = normalise_fact(fact("diagnosis", quote, quote, condition=tag), ctx())
+    assert f.condition == tag and f.condition_overridden_from is None
+
+
+def test_code_does_not_add_a_condition_the_llm_left_empty():
+    q = "Urinary tract infection with hyperglycaemia"
+    f = normalise_fact(fact("diagnosis", q, q, condition=None), ctx())
+    assert f.condition is None and f.implies_conditions == [] and any("not added by code" in n for n in f.notes)

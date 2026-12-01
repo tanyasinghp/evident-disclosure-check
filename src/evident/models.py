@@ -130,6 +130,7 @@ class NormalisedFact(ExtractedFact):
     outside_window: bool = False   # outside a window whose `outside` is ignore (Q_HOSP > 5 years)
     reading: list[float] = []      # combined readings, e.g. BP [systolic, diastolic] (Decision 33)
     band_label: str | None = None  # label of the matched band, for risk notes
+    condition_overridden_from: Condition | None = None   # diagnosis: LLM tag replaced by the lexicon (Decision 74)
     indication_conditions: list[str] = []   # conditions.yaml keys matched by a written indication
     regular: bool | None = None    # medication: regular schedule (Q_MEDS, §6.1)
     current: bool | None = None    # medication: current at proposal_date (§6.5); None if undated

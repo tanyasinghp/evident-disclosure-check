@@ -50,7 +50,7 @@ def closest(anchor, rows_for_run) -> dict | None:
 
 
 def write_report(run_dir: Path) -> Path:
-    run_dir = Path(run_dir)
+    run_dir = Path(run_dir).resolve()
     meta = json.loads((run_dir / "meta.json").read_text())
     ingest = json.loads((run_dir / "ingest.json").read_text())
     rows = load_rows(run_dir)
@@ -95,6 +95,8 @@ def write_report(run_dir: Path) -> Path:
         f"{_fmt(m['normalised_correct_rate'])}",
         f"- Facts extracted: {m['facts']}; quote check methods: {m['quote_methods']}",
         f"- Documents that needed the retry and then passed: {m['retried_ok']}",
+        f"- Diagnosis condition tags overridden by the lexicon (Decision 74): {m['condition_overrides']}; "
+        f"lexicon named a condition the extractor left empty (not added): {m['condition_lexicon_only']}",
         f"- Trap lines in dev: {m['trap_lines']}; facts matching a trap line: {m['trap_facts_matched']}; "
         f"with an assertion other than the tag's (strict): {m['trap_facts_strict']}",
         f"- Latency per document: p50 {_pct(lat, 0.5)} ms, p95 {_pct(lat, 0.95)} ms; mean tokens "
@@ -146,6 +148,11 @@ def write_report(run_dir: Path) -> Path:
                  f"{t['condition']} | {'**yes**' if t['harmful'] else 'no'} | {'yes' if t['strict'] else 'no'} |")
     if not m["traps"]:
         L.append("| — | | no fact matched a trap line | | | | | |")
+
+    L += ["", "## Condition overrides (Decision 74)", "", "| Run | Doc | Quote | LLM tag | Used |", "|---|---|---|---|---|"]
+    ov = [(r, f) for r in rows if r.get("normalised") for f in r["normalised"]["facts"] if f.get("condition_overridden_from")]
+    L += [f"| {r['run_idx']} | {r['doc_id']} | `{_esc(f['span']['quote'])}` | {f['condition_overridden_from']} | {f['condition']} |"
+          for r, f in ov] or ["| — | | none | | |"]
 
     L += ["", "## Unverified quotes", "", "| Run | Doc | Kind | Quote | Best score |", "|---|---|---|---|---|"]
     n_unv = 0

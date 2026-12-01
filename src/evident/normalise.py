@@ -291,6 +291,44 @@ def written_indication(f: ExtractedFact, line: str) -> tuple[str | None, str | N
     return (m.group(1).strip() if m else None), note
 
 
+def lexicon_conditions(text: str, k: Knowledge) -> list[str]:
+    """Proposal-form conditions whose conditions.yaml terms appear in the text (indication and habit groups;
+    the `other` group is not a condition)."""
+    groups = {**{c: g for c, g in k.conditions.indications.items() if c != "other"}, **k.conditions.habits}
+    return [c for c, g in groups.items() if matching_terms(text, g.terms)]
+
+
+def checked_condition(f: ExtractedFact, k: Knowledge) -> tuple[str | None, str | None, str | None]:
+    """Code check on the LLM's condition tag for a diagnosis fact (Decision 74): (condition, overridden_from, note).
+    If the quote names exactly one condition in conditions.yaml and the LLM tagged a different one, the
+    lexicon wins. If the LLM gave no tag, the tag is not created by code (noted only). If the lexicon finds
+    nothing, or more than one condition, the LLM tag stands."""
+    found = lexicon_conditions(f.span.quote, k)
+    if len(found) != 1 or found[0] == f.condition:
+        return f.condition, None, None
+    if f.condition is None:
+        return None, None, f"lexicon names {found[0]} but the extractor gave no condition; not added by code"
+    return found[0], f.condition, f"condition tag {f.condition} overridden by lexicon: {found[0]}"
+
+
+def advice_implies(f: ExtractedFact, line: str, drug_key: str | None, k: Knowledge) -> tuple[str | None, str | None]:
+    """§6.1 / Decision 19 (Decision 75): advice implies a condition only if it names a mapped drug whose
+    condition matches the extractor's tag (and no written indication names a different condition), or the
+    tag is dyslipidemia (Q_LIPIDS asks whether the applicant was "told"). Lifestyle or monitoring advice
+    implies nothing. Returns (condition, note)."""
+    if f.condition is None:
+        return None, None
+    if f.condition == "dyslipidemia":
+        return f.condition, None
+    if drug_key and k.drugs[drug_key].condition == f.condition:
+        ind, _ = written_indication(f, line)
+        keys = indication_keys(ind, k) if ind else []
+        if keys and f.condition not in keys:
+            return None, f"advice drug has a written indication {ind!r} for a different condition"
+        return f.condition, None
+    return None, f"advice tagged {f.condition} names no drug for it; lifestyle/monitoring advice implies nothing"
+
+
 def habit_keys(text: str, k: Knowledge) -> list[str]:
     return [key for key, g in k.conditions.habits.items() if matching_terms(text, g.terms)]
 
@@ -432,10 +470,13 @@ def normalise_fact(f: ExtractedFact, ctx: Context) -> NormalisedFact:
                         notes.append(f"unrecognised indication {ind!r}; drug map stands")
                     implies.append(mapped)
                     question = QUESTION_FOR_CONDITION[mapped]
-        else:  # advice: the extractor's condition tag
-            if f.condition and present:
-                implies.append(f.condition)
-                question = QUESTION_FOR_CONDITION[f.condition]
+        else:  # advice: §6.1 / Decision 19 (see advice_implies)
+            cond, why = advice_implies(f, line, drug_key, k)
+            if why:
+                notes.append(why)
+            if cond and present:
+                implies.append(cond)
+                question = QUESTION_FOR_CONDITION[cond]
         if f.kind == "medication" or MED_LINE.search(line):
             fields["supplement"] = is_supplement(line, k)
             fields["regular"] = is_regular(line, k)
@@ -447,9 +488,14 @@ def normalise_fact(f: ExtractedFact, ctx: Context) -> NormalisedFact:
                 implies.append("regular_medication")
 
     elif f.kind == "diagnosis":
-        if f.condition and present:
-            implies.append(f.condition)
-            question = QUESTION_FOR_CONDITION[f.condition]
+        cond, overridden_from, why = checked_condition(f, k)
+        if why:
+            notes.append(why)
+        fields["condition"] = cond
+        fields["condition_overridden_from"] = overridden_from
+        if cond and present:
+            implies.append(cond)
+            question = QUESTION_FOR_CONDITION[cond]
 
     elif f.kind == "hospitalisation":
         if present:
@@ -469,7 +515,7 @@ def normalise_fact(f: ExtractedFact, ctx: Context) -> NormalisedFact:
     if question and question != "Q_MEDS":
         stale, outside = window_flags(question, f.kind, evidence_date, ctx.proposal_date, k)
 
-    return NormalisedFact(**f.model_dump(), **fields, implies_conditions=list(dict.fromkeys(implies)),
+    return NormalisedFact(**(f.model_dump() | fields), implies_conditions=list(dict.fromkeys(implies)),
                           stale=stale, outside_window=outside, evidence_date=evidence_date, notes=notes)
 
 
