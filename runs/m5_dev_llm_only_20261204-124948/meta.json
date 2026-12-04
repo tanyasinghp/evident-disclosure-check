@@ -1,0 +1,25 @@
+{
+  "split": "dev",
+  "system": "llm_only",
+  "cases": [
+    "C001"
+  ],
+  "k": 1,
+  "seeds": [
+    42
+  ],
+  "git_commit": "8374ca6",
+  "ingest_from": "runs/extract_dev_20261201-233900",
+  "started": "2026-12-04T12:49:48",
+  "model": "qwen2.5:7b-instruct",
+  "temperature": 0.2,
+  "num_ctx": 8192,
+  "num_predict": 4096,
+  "timeout_s": 180.0,
+  "ollama_version": "0.40.16",
+  "prompt_version": "llm-only-v1",
+  "prompt_sha256": "12eff439b9c9ef1025168a04824d747b826bd74bd80a2b1d57f901ce23c1e49e",
+  "latency_note": "LLM call(s) + verify; ingest excluded",
+  "finished": "2026-12-04T12:49:57",
+  "wall_s": 9.2
+}

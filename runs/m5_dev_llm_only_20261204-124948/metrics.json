@@ -1,0 +1,147 @@
+{
+  "runs": 1,
+  "cases": 1,
+  "case_runs": 1,
+  "verdict_accuracy": {
+    "n": 0,
+    "d": 1,
+    "value": 0.0
+  },
+  "verdict_accuracy_per_run": [
+    0.0
+  ],
+  "verdict_accuracy_mean": 0.0,
+  "verdict_accuracy_std": null,
+  "confusion": {
+    "clear": {
+      "clear": 0,
+      "refer": 0,
+      "likely_non_disclosure": 1
+    },
+    "refer": {
+      "clear": 0,
+      "refer": 0,
+      "likely_non_disclosure": 0
+    },
+    "likely_non_disclosure": {
+      "clear": 0,
+      "refer": 0,
+      "likely_non_disclosure": 0
+    }
+  },
+  "dangerous_misses": {
+    "n": 0,
+    "d": 0,
+    "value": null
+  },
+  "false_flags": {
+    "n": 1,
+    "d": 1,
+    "value": 1.0
+  },
+  "refer_rate": {
+    "n": 0,
+    "d": 1,
+    "value": 0.0
+  },
+  "consistency_across_seeds": {
+    "n": 1,
+    "d": 1,
+    "value": 1.0
+  },
+  "finding_recall": {
+    "n": 0,
+    "d": 0,
+    "value": null
+  },
+  "finding_precision": {
+    "n": 0,
+    "d": 1,
+    "value": 0.0
+  },
+  "collapsed_away": 0,
+  "evidence_faithfulness": {
+    "n": 1,
+    "d": 1,
+    "value": 1.0
+  },
+  "dropped": {},
+  "unverified_with_a_passing_span": 0,
+  "case_runs_with_failures": 0,
+  "failed_documents": 0,
+  "unreadable_case_runs": 0,
+  "latency_ms_p50": 9190,
+  "latency_ms_p95": 9190,
+  "tokens_mean": 1785,
+  "per_case": [
+    {
+      "case_id": "C001",
+      "expected": "clear",
+      "bucket": "clean",
+      "tags": [
+        "looks_suspicious",
+        "borderline_value",
+        "lab_flag_high",
+        "risk_note"
+      ],
+      "verdicts": [
+        "likely_non_disclosure"
+      ],
+      "reasons": [
+        "model verdict, used as given"
+      ],
+      "risk_notes": [
+        []
+      ],
+      "expected_risk_notes": [
+        "fasting_glucose"
+      ],
+      "failed_documents": [
+        []
+      ],
+      "findings": [
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_DIABETES numeric: Fasting Blood Sugar (FBS) 108 H mg/dL 70 - 100"
+          ]
+        }
+      ]
+    }
+  ],
+  "slices": {
+    "bucket": {
+      "clean": {
+        "n": 0,
+        "d": 1,
+        "value": 0.0
+      }
+    },
+    "tag": {
+      "borderline_value": {
+        "n": 0,
+        "d": 1,
+        "value": 0.0
+      },
+      "lab_flag_high": {
+        "n": 0,
+        "d": 1,
+        "value": 0.0
+      },
+      "looks_suspicious": {
+        "n": 0,
+        "d": 1,
+        "value": 0.0
+      },
+      "risk_note": {
+        "n": 0,
+        "d": 1,
+        "value": 0.0
+      }
+    }
+  }
+}

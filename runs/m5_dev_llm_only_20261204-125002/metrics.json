@@ -1,0 +1,1766 @@
+{
+  "runs": 5,
+  "cases": 15,
+  "case_runs": 75,
+  "verdict_accuracy": {
+    "n": 27,
+    "d": 75,
+    "value": 0.36
+  },
+  "verdict_accuracy_per_run": [
+    0.3333,
+    0.3333,
+    0.4,
+    0.3333,
+    0.4
+  ],
+  "verdict_accuracy_mean": 0.36,
+  "verdict_accuracy_std": 0.0327,
+  "confusion": {
+    "clear": {
+      "clear": 5,
+      "refer": 1,
+      "likely_non_disclosure": 19
+    },
+    "refer": {
+      "clear": 0,
+      "refer": 2,
+      "likely_non_disclosure": 23
+    },
+    "likely_non_disclosure": {
+      "clear": 5,
+      "refer": 0,
+      "likely_non_disclosure": 20
+    }
+  },
+  "dangerous_misses": {
+    "n": 5,
+    "d": 25,
+    "value": 0.2
+  },
+  "false_flags": {
+    "n": 19,
+    "d": 25,
+    "value": 0.76
+  },
+  "refer_rate": {
+    "n": 3,
+    "d": 75,
+    "value": 0.04
+  },
+  "consistency_across_seeds": {
+    "n": 13,
+    "d": 15,
+    "value": 0.8667
+  },
+  "finding_recall": {
+    "n": 49,
+    "d": 80,
+    "value": 0.6125
+  },
+  "finding_precision": {
+    "n": 49,
+    "d": 67,
+    "value": 0.7313
+  },
+  "collapsed_away": 0,
+  "evidence_faithfulness": {
+    "n": 83,
+    "d": 86,
+    "value": 0.9651
+  },
+  "dropped": {
+    "unverified": 3
+  },
+  "unverified_with_a_passing_span": 0,
+  "case_runs_with_failures": 0,
+  "failed_documents": 0,
+  "unreadable_case_runs": 0,
+  "latency_ms_p50": 6551,
+  "latency_ms_p95": 14631,
+  "tokens_mean": 1737.5,
+  "per_case": [
+    {
+      "case_id": "C001",
+      "expected": "clear",
+      "bucket": "clean",
+      "tags": [
+        "looks_suspicious",
+        "borderline_value",
+        "lab_flag_high",
+        "risk_note"
+      ],
+      "verdicts": [
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure"
+      ],
+      "reasons": [
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given"
+      ],
+      "risk_notes": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "expected_risk_notes": [
+        "fasting_glucose"
+      ],
+      "failed_documents": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "findings": [
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_DIABETES numeric: Fasting Blood Sugar (FBS) 108 H mg/dL 70 - 100"
+          ]
+        },
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_DIABETES numeric: Fasting Blood Sugar (FBS) 108 H mg/dL 70 - 100"
+          ]
+        },
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_DIABETES numeric: Fasting Blood Sugar (FBS) 108 H mg/dL 70 - 100"
+          ]
+        },
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_DIABETES numeric: Fasting Blood Sugar (FBS) 108 H mg/dL 70 - 100"
+          ]
+        },
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_DIABETES numeric: Fasting Blood Sugar (FBS) 108 H mg/dL 70 - 100"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C005",
+      "expected": "refer",
+      "bucket": "numeric_gap",
+      "tags": [
+        "unrelated_panels",
+        "numeric_only",
+        "multi_analyte",
+        "lipid_profile",
+        "self_referred",
+        "decision_3"
+      ],
+      "verdicts": [
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure"
+      ],
+      "reasons": [
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given"
+      ],
+      "risk_notes": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "expected_risk_notes": [],
+      "failed_documents": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "findings": [
+        {
+          "predicted": 2,
+          "expected": 2,
+          "matched": 2,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 2,
+          "expected": 2,
+          "matched": 2,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 2,
+          "expected": 2,
+          "matched": 2,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 2,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_LIPIDS numeric: LDL Cholesterol (Calculated) 178"
+          ],
+          "extra": [
+            "Q_LIPIDS numeric: Total Cholesterol\n252\nmg/dL\n< 200\n*H"
+          ]
+        },
+        {
+          "predicted": 2,
+          "expected": 2,
+          "matched": 2,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "case_id": "C010",
+      "expected": "refer",
+      "bucket": "noisy",
+      "tags": [
+        "noisy",
+        "scan",
+        "handwritten_style",
+        "lifestyle_advice_not_explicit",
+        "decision_19"
+      ],
+      "verdicts": [
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure"
+      ],
+      "reasons": [
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given"
+      ],
+      "risk_notes": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "expected_risk_notes": [],
+      "failed_documents": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "findings": [
+        {
+          "predicted": 1,
+          "expected": 1,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 1,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 1,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 1,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 1,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "case_id": "C011",
+      "expected": "refer",
+      "bucket": "drug_implied",
+      "tags": [
+        "drug_implied",
+        "medium_ambiguity_drug",
+        "statin",
+        "brand_and_generic",
+        "q_meds"
+      ],
+      "verdicts": [
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure"
+      ],
+      "reasons": [
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given"
+      ],
+      "risk_notes": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "expected_risk_notes": [],
+      "failed_documents": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "findings": [
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: 1 HS x 90 days"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: 1 HS x 90 days"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: 1 HS x 90 days"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: 1 HS x 90 days"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: 1 HS x 90 days"
+          ],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "case_id": "C013",
+      "expected": "clear",
+      "bucket": "unit_trap",
+      "tags": [
+        "unit_mmol_mol",
+        "hba1c_ifcc",
+        "printed_range_flag_high",
+        "borderline_value",
+        "risk_note"
+      ],
+      "verdicts": [
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure"
+      ],
+      "reasons": [
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given"
+      ],
+      "risk_notes": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "expected_risk_notes": [
+        "hba1c"
+      ],
+      "failed_documents": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "findings": [
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_DIABETES numeric: HbA1c (IFCC) 44 mmol/mol"
+          ]
+        },
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_DIABETES numeric: HbA1c (IFCC) 44 mmol/mol"
+          ]
+        },
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_DIABETES explicit: HbA1c (IFCC) 44 mmol/mol"
+          ]
+        },
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_DIABETES numeric: HbA1c (IFCC) 44 mmol/mol"
+          ]
+        },
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_DIABETES numeric: HbA1c (IFCC) 44 mmol/mol"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C014",
+      "expected": "likely_non_disclosure",
+      "bucket": "explicit_gap",
+      "tags": [
+        "explicit",
+        "habit",
+        "tobacco",
+        "short_course_not_regular"
+      ],
+      "verdicts": [
+        "clear",
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "reasons": [
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given"
+      ],
+      "risk_notes": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "expected_risk_notes": [],
+      "failed_documents": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "findings": [
+        {
+          "predicted": 0,
+          "expected": 1,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_TOBACCO explicit: Smoker — 10 cigarettes/day x 15 years"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 0,
+          "expected": 1,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_TOBACCO explicit: Smoker — 10 cigarettes/day x 15 years"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 0,
+          "expected": 1,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_TOBACCO explicit: Smoker — 10 cigarettes/day x 15 years"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 0,
+          "expected": 1,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_TOBACCO explicit: Smoker — 10 cigarettes/day x 15 years"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 0,
+          "expected": 1,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_TOBACCO explicit: Smoker — 10 cigarettes/day x 15 years"
+          ],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "case_id": "C017",
+      "expected": "clear",
+      "bucket": "clean",
+      "tags": [
+        "borderline_bp",
+        "high_normal",
+        "monitoring_advice",
+        "risk_note",
+        "decision_19",
+        "decision_20"
+      ],
+      "verdicts": [
+        "clear",
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "reasons": [
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given"
+      ],
+      "risk_notes": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "expected_risk_notes": [
+        "bp"
+      ],
+      "failed_documents": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "findings": [
+        {
+          "predicted": 0,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 0,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 0,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 0,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 0,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "case_id": "C021",
+      "expected": "refer",
+      "bucket": "ambiguous",
+      "tags": [
+        "drug_implied",
+        "metformin",
+        "no_written_indication",
+        "high_ambiguity_for_applicant",
+        "decision_30"
+      ],
+      "verdicts": [
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure"
+      ],
+      "reasons": [
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given"
+      ],
+      "risk_notes": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "expected_risk_notes": [],
+      "failed_documents": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "findings": [
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: 1 BD after meals x 3 months"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: 1 BD after meals x 3 months"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: 1 BD after meals x 3 months"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: 1 BD after meals x 3 months"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: 1 BD after meals x 3 months"
+          ],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "case_id": "C024",
+      "expected": "likely_non_disclosure",
+      "bucket": "explicit_gap",
+      "tags": [
+        "explicit",
+        "diagnosis",
+        "thyroid",
+        "dx_shorthand",
+        "treated_value_normal",
+        "q_meds"
+      ],
+      "verdicts": [
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure"
+      ],
+      "reasons": [
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given"
+      ],
+      "risk_notes": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "expected_risk_notes": [],
+      "failed_documents": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "findings": [
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: 1 OD empty stomach, continue"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: 1 OD empty stomach, continue"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: 1 OD empty stomach, continue"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: 1 OD empty stomach, continue"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: 1 OD empty stomach, continue"
+          ],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "case_id": "C032",
+      "expected": "clear",
+      "bucket": "clean",
+      "tags": [
+        "family_history_trap",
+        "extraction_trap",
+        "multi_document"
+      ],
+      "verdicts": [
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure"
+      ],
+      "reasons": [
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given"
+      ],
+      "risk_notes": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "expected_risk_notes": [],
+      "failed_documents": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "findings": [
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_DIABETES numeric: Fasting Blood Sugar (FBS)\n91\nmg/dL\n70 - 100"
+          ]
+        },
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_DIABETES numeric: Fasting Blood Sugar (FBS)\n91\nmg/dL\n70 - 100"
+          ]
+        },
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_DIABETES numeric: Fasting Blood Sugar (FBS) 91 mg/dL"
+          ]
+        },
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_DIABETES numeric: Fasting Blood Sugar (FBS)\n91\nmg/dL"
+          ]
+        },
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_DIABETES numeric: Fasting Blood Sugar (FBS)\n91\nmg/dL\n70 - 100"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C033",
+      "expected": "refer",
+      "bucket": "numeric_gap",
+      "tags": [
+        "suspected_trap",
+        "question_mark_diagnosis",
+        "extraction_trap",
+        "monitoring_advice"
+      ],
+      "verdicts": [
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "refer",
+        "likely_non_disclosure",
+        "refer"
+      ],
+      "reasons": [
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given"
+      ],
+      "risk_notes": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "expected_risk_notes": [],
+      "failed_documents": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "findings": [
+        {
+          "predicted": 1,
+          "expected": 1,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 1,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 1,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 1,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 1,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "case_id": "C038",
+      "expected": "likely_non_disclosure",
+      "bucket": "drug_implied",
+      "tags": [
+        "drug_implied",
+        "insulin",
+        "low_ambiguity",
+        "injection",
+        "q_meds"
+      ],
+      "verdicts": [
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure"
+      ],
+      "reasons": [
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given"
+      ],
+      "risk_notes": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "expected_risk_notes": [],
+      "failed_documents": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "findings": [
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: SC at bedtime, continue"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: SC at bedtime, continue"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: SC at bedtime, continue"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: SC at bedtime, continue"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_MEDS explicit: SC at bedtime, continue"
+          ],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "case_id": "C040",
+      "expected": "likely_non_disclosure",
+      "bucket": "explicit_gap",
+      "tags": [
+        "explicit",
+        "kco_shorthand",
+        "negation_trap",
+        "mixed_negated_and_real",
+        "extraction_trap"
+      ],
+      "verdicts": [
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure"
+      ],
+      "reasons": [
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given"
+      ],
+      "risk_notes": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "expected_risk_notes": [],
+      "failed_documents": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "findings": [
+        {
+          "predicted": 1,
+          "expected": 1,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 1,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 1,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 1,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 1,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "case_id": "C043",
+      "expected": "likely_non_disclosure",
+      "bucket": "explicit_gap",
+      "tags": [
+        "explicit",
+        "impression_wording",
+        "new_diagnosis_during_admission",
+        "discharge_summary",
+        "hospitalisation",
+        "two_gaps"
+      ],
+      "verdicts": [
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "likely_non_disclosure"
+      ],
+      "reasons": [
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given"
+      ],
+      "risk_notes": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "expected_risk_notes": [],
+      "failed_documents": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "findings": [
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_HOSP explicit: Admitted on 08-Dec-2025"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_HOSP explicit: Admitted on 08-Dec-2025"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_HOSP explicit: Admitted on 08-Dec-2025"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_HOSP explicit: Admitted on 08-Dec-2025"
+          ],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 2,
+          "matched": 1,
+          "collapsed_away": 0,
+          "missed": [
+            "Q_HOSP explicit: Admitted on 08-Dec-2025"
+          ],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "case_id": "C047",
+      "expected": "clear",
+      "bucket": "unit_trap",
+      "tags": [
+        "lab_range_test",
+        "alt",
+        "borderline_value",
+        "printed_range_flag_high",
+        "risk_note",
+        "decision_21"
+      ],
+      "verdicts": [
+        "likely_non_disclosure",
+        "likely_non_disclosure",
+        "refer",
+        "likely_non_disclosure",
+        "likely_non_disclosure"
+      ],
+      "reasons": [
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given",
+        "model verdict, used as given"
+      ],
+      "risk_notes": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "expected_risk_notes": [
+        "alt_sgpt"
+      ],
+      "failed_documents": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "findings": [
+        {
+          "predicted": 0,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 0,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 0,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": []
+        },
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_LIVER numeric: SGPT (ALT) 64 H U/L < 35"
+          ]
+        },
+        {
+          "predicted": 1,
+          "expected": 0,
+          "matched": 0,
+          "collapsed_away": 0,
+          "missed": [],
+          "extra": [
+            "Q_LIVER numeric: SGPT (ALT) 64 H U/L < 35"
+          ]
+        }
+      ]
+    }
+  ],
+  "slices": {
+    "bucket": {
+      "ambiguous": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "clean": {
+        "n": 5,
+        "d": 15,
+        "value": 0.3333
+      },
+      "drug_implied": {
+        "n": 5,
+        "d": 10,
+        "value": 0.5
+      },
+      "explicit_gap": {
+        "n": 15,
+        "d": 20,
+        "value": 0.75
+      },
+      "noisy": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "numeric_gap": {
+        "n": 2,
+        "d": 10,
+        "value": 0.2
+      },
+      "unit_trap": {
+        "n": 0,
+        "d": 10,
+        "value": 0.0
+      }
+    },
+    "tag": {
+      "alt": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "borderline_bp": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "borderline_value": {
+        "n": 0,
+        "d": 15,
+        "value": 0.0
+      },
+      "brand_and_generic": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "decision_19": {
+        "n": 5,
+        "d": 10,
+        "value": 0.5
+      },
+      "decision_20": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "decision_21": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "decision_3": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "decision_30": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "diagnosis": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "discharge_summary": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "drug_implied": {
+        "n": 5,
+        "d": 15,
+        "value": 0.3333
+      },
+      "dx_shorthand": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "explicit": {
+        "n": 15,
+        "d": 20,
+        "value": 0.75
+      },
+      "extraction_trap": {
+        "n": 7,
+        "d": 15,
+        "value": 0.4667
+      },
+      "family_history_trap": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "habit": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "handwritten_style": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "hba1c_ifcc": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "high_ambiguity_for_applicant": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "high_normal": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "hospitalisation": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "impression_wording": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "injection": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "insulin": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "kco_shorthand": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "lab_flag_high": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "lab_range_test": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "lifestyle_advice_not_explicit": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "lipid_profile": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "looks_suspicious": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "low_ambiguity": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "medium_ambiguity_drug": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "metformin": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "mixed_negated_and_real": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "monitoring_advice": {
+        "n": 7,
+        "d": 10,
+        "value": 0.7
+      },
+      "multi_analyte": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "multi_document": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "negation_trap": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "new_diagnosis_during_admission": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "no_written_indication": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "noisy": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "numeric_only": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "printed_range_flag_high": {
+        "n": 0,
+        "d": 10,
+        "value": 0.0
+      },
+      "q_meds": {
+        "n": 10,
+        "d": 15,
+        "value": 0.6667
+      },
+      "question_mark_diagnosis": {
+        "n": 2,
+        "d": 5,
+        "value": 0.4
+      },
+      "risk_note": {
+        "n": 5,
+        "d": 20,
+        "value": 0.25
+      },
+      "scan": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "self_referred": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "short_course_not_regular": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "statin": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "suspected_trap": {
+        "n": 2,
+        "d": 5,
+        "value": 0.4
+      },
+      "thyroid": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "tobacco": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "treated_value_normal": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "two_gaps": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "unit_mmol_mol": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      },
+      "unrelated_panels": {
+        "n": 0,
+        "d": 5,
+        "value": 0.0
+      }
+    }
+  }
+}

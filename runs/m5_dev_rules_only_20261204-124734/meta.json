@@ -1,0 +1,32 @@
+{
+  "split": "dev",
+  "system": "rules_only",
+  "cases": [
+    "C001",
+    "C005",
+    "C010",
+    "C011",
+    "C013",
+    "C014",
+    "C017",
+    "C021",
+    "C024",
+    "C032",
+    "C033",
+    "C038",
+    "C040",
+    "C043",
+    "C047"
+  ],
+  "k": 1,
+  "seeds": [
+    42
+  ],
+  "git_commit": "714c493",
+  "ingest_from": "runs/extract_dev_20261201-233900",
+  "started": "2026-12-04T12:47:34",
+  "rules_version": "rules-v1",
+  "latency_note": "regex + normalise..decide; ingest excluded",
+  "finished": "2026-12-04T12:47:34",
+  "wall_s": 0.0
+}

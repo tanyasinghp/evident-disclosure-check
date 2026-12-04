@@ -6,26 +6,35 @@ All data is synthetic. Not medical advice. Dev split only (15 cases); the test s
 
 - **hybrid**: `runs/m5_dev_hybrid_20261204-124735` — replay_of: runs/extract_dev_20261201-233900; extract_prompt_version: extract-v5; model: qwen2.5:7b-instruct; temperature: 0.2; git_commit: 714c493; latency_note: stored extraction latency + measured code time (normalise..decide); ingest excluded
 - **rules_only**: `runs/m5_dev_rules_only_20261204-124734` — rules_version: rules-v1; git_commit: 714c493; latency_note: regex + normalise..decide; ingest excluded
+- **llm_only**: `runs/m5_dev_llm_only_20261204-125002` — prompt_version: llm-only-v1; model: qwen2.5:7b-instruct; temperature: 0.2; git_commit: 8374ca6; latency_note: LLM call(s) + verify; ingest excluded
+
+## Read this first
+
+- Dev has 15 templated cases. The rules_only regex was written after reading all dev documents, so its dev score shows fit to these templates, not generalisation. The test split (M6) is the real check for rules_only and hybrid.
+- Hybrid replays the M4 extraction run (extract-v5, frozen); no LLM call was made in M5 for hybrid.
+- Findings are collapsed to one per question before matching (§8.2). When two findings of the same strength exist for a question, the fixed tie-break (doc_id, quote position) can keep one that is not the labelled anchor; this shows as one missed plus one extra finding even when both are correct evidence.
+- llm_only verdicts are used as given. Its findings are filtered and verified only for finding metrics.
+- One extra llm_only plumbing check (C001, seed 42, k=1) is saved separately and not counted here.
 
 ## Headline (dev)
 
-| Metric | hybrid | rules_only |
-|---|---|---|
-| Runs (seeds) | 5 (42, 43, 44, 45, 46) | 1 (42) |
-| Verdict accuracy, mean ± std over runs | 1.000 ± 0.000 | 1.000 |
-| Case-runs with a failure (failed documents) | 0 (0) | 0 (0) |
-| Dangerous misses (likely → clear) | 0.000 (0/25) | 0.000 (0/5) |
-| False flags (clear → likely) | 0.000 (0/25) | 0.000 (0/5) |
-| Refer rate | 0.333 (25/75) | 0.333 (5/15) |
-| Consistency across seeds | 1.000 (15/15) | n/a (deterministic, 1 run) |
-| Finding recall (collapsed) | 0.887 (71/80) | 0.875 (14/16) |
-| Finding precision (collapsed) | 0.934 (71/76) | 0.875 (14/16) |
-| Findings collapsed away | 20 | 5 |
-| Evidence faithfulness (before drops) | 1.000 (96/96) | 1.000 (21/21) |
-| Dropped findings by reason | none | none |
-| Unverified but ≥1 span passed (strictness cost) | 0 | 0 |
-| Latency p50 / p95 ms per case | 20576 / 87186 | 0 / 12 |
-| Mean tokens per case | 2420.0 | n/a |
+| Metric | hybrid | rules_only | llm_only |
+|---|---|---|---|
+| Runs (seeds) | 5 (42, 43, 44, 45, 46) | 1 (42) | 5 (42, 43, 44, 45, 46) |
+| Verdict accuracy, mean ± std over runs | 1.000 ± 0.000 | 1.000 | 0.360 ± 0.033 |
+| Case-runs with a failure (failed documents) | 0 (0) | 0 (0) | 0 (0) |
+| Dangerous misses (likely → clear) | 0.000 (0/25) | 0.000 (0/5) | 0.200 (5/25) |
+| False flags (clear → likely) | 0.000 (0/25) | 0.000 (0/5) | 0.760 (19/25) |
+| Refer rate | 0.333 (25/75) | 0.333 (5/15) | 0.040 (3/75) |
+| Consistency across seeds | 1.000 (15/15) | n/a (deterministic, 1 run) | 0.867 (13/15) |
+| Finding recall (collapsed) | 0.887 (71/80) | 0.875 (14/16) | 0.613 (49/80) |
+| Finding precision (collapsed) | 0.934 (71/76) | 0.875 (14/16) | 0.731 (49/67) |
+| Findings collapsed away | 20 | 5 | 0 |
+| Evidence faithfulness (before drops) | 1.000 (96/96) | 1.000 (21/21) | 0.965 (83/86) |
+| Dropped findings by reason | none | none | unverified 3 |
+| Unverified but ≥1 span passed (strictness cost) | 0 | 0 | 0 |
+| Latency p50 / p95 ms per case | 20576 / 87186 | 0 / 12 | 6551 / 14631 |
+| Mean tokens per case | 2420.0 | n/a | 1737.5 |
 
 ## Hybrid targets
 
@@ -129,3 +138,115 @@ All data is synthetic. Not medical advice. Dev split only (15 cases); the test s
 - Document date accuracy: 1.000 (16/16)
 - Patient age accuracy: 1.000 (16/16)
 - Anchors not recalled: none
+
+## llm_only
+
+### Confusion matrix (all case-runs)
+
+| expected \ predicted | clear | refer | likely_non_disclosure |
+|---|---|---|---|
+| clear | 5 | 1 | 19 |
+| refer | 0 | 2 | 23 |
+| likely_non_disclosure | 5 | 0 | 20 |
+
+### Every miss (verdict or finding)
+
+- **C001** (clean; looks_suspicious, borderline_value, lab_flag_high, risk_note) expected `clear`, predicted ['likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure']
+  - runs [0, 1, 2, 3, 4]: `likely_non_disclosure` — reason: model verdict, used as given
+    - extra predicted: Q_DIABETES numeric: Fasting Blood Sugar (FBS) 108 H mg/dL 70 - 100
+- **C005** (numeric_gap; unrelated_panels, numeric_only, multi_analyte, lipid_profile, self_referred, decision_3) expected `refer`, predicted ['likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure']
+  - runs [0, 1, 2, 4]: `likely_non_disclosure` — reason: model verdict, used as given
+  - runs [3]: `likely_non_disclosure` — reason: model verdict, used as given
+    - missed expected: Q_LIPIDS numeric: LDL Cholesterol (Calculated) 178
+    - extra predicted: Q_LIPIDS numeric: Total Cholesterol 252 mg/dL < 200 *H
+- **C010** (noisy; noisy, scan, handwritten_style, lifestyle_advice_not_explicit, decision_19) expected `refer`, predicted ['likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure']
+  - runs [0, 1, 2, 3, 4]: `likely_non_disclosure` — reason: model verdict, used as given
+- **C011** (drug_implied; drug_implied, medium_ambiguity_drug, statin, brand_and_generic, q_meds) expected `refer`, predicted ['likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure']
+  - runs [0, 1, 2, 3, 4]: `likely_non_disclosure` — reason: model verdict, used as given
+    - missed expected: Q_MEDS explicit: 1 HS x 90 days
+- **C013** (unit_trap; unit_mmol_mol, hba1c_ifcc, printed_range_flag_high, borderline_value, risk_note) expected `clear`, predicted ['likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure']
+  - runs [0, 1, 3, 4]: `likely_non_disclosure` — reason: model verdict, used as given
+    - extra predicted: Q_DIABETES numeric: HbA1c (IFCC) 44 mmol/mol
+  - runs [2]: `likely_non_disclosure` — reason: model verdict, used as given
+    - extra predicted: Q_DIABETES explicit: HbA1c (IFCC) 44 mmol/mol
+- **C014** (explicit_gap; explicit, habit, tobacco, short_course_not_regular) expected `likely_non_disclosure`, predicted ['clear', 'clear', 'clear', 'clear', 'clear']
+  - runs [0, 1, 2, 3, 4]: `clear` — reason: model verdict, used as given
+    - missed expected: Q_TOBACCO explicit: Smoker — 10 cigarettes/day x 15 years
+- **C021** (ambiguous; drug_implied, metformin, no_written_indication, high_ambiguity_for_applicant, decision_30) expected `refer`, predicted ['likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure']
+  - runs [0, 1, 2, 3, 4]: `likely_non_disclosure` — reason: model verdict, used as given
+    - missed expected: Q_MEDS explicit: 1 BD after meals x 3 months
+- **C024** (explicit_gap; explicit, diagnosis, thyroid, dx_shorthand, treated_value_normal, q_meds) expected `likely_non_disclosure`, predicted ['likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure']
+  - runs [0, 1, 2, 3, 4]: `likely_non_disclosure` — reason: model verdict, used as given
+    - missed expected: Q_MEDS explicit: 1 OD empty stomach, continue
+- **C032** (clean; family_history_trap, extraction_trap, multi_document) expected `clear`, predicted ['likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure']
+  - runs [0, 1, 4]: `likely_non_disclosure` — reason: model verdict, used as given
+    - extra predicted: Q_DIABETES numeric: Fasting Blood Sugar (FBS) 91 mg/dL 70 - 100
+  - runs [2]: `likely_non_disclosure` — reason: model verdict, used as given
+    - extra predicted: Q_DIABETES numeric: Fasting Blood Sugar (FBS) 91 mg/dL
+  - runs [3]: `likely_non_disclosure` — reason: model verdict, used as given
+    - extra predicted: Q_DIABETES numeric: Fasting Blood Sugar (FBS) 91 mg/dL
+- **C033** (numeric_gap; suspected_trap, question_mark_diagnosis, extraction_trap, monitoring_advice) expected `refer`, predicted ['likely_non_disclosure', 'likely_non_disclosure', 'refer', 'likely_non_disclosure', 'refer']
+  - runs [0, 1, 3]: `likely_non_disclosure` — reason: model verdict, used as given
+- **C038** (drug_implied; drug_implied, insulin, low_ambiguity, injection, q_meds) expected `likely_non_disclosure`, predicted ['likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure']
+  - runs [0, 1, 2, 3, 4]: `likely_non_disclosure` — reason: model verdict, used as given
+    - missed expected: Q_MEDS explicit: SC at bedtime, continue
+- **C043** (explicit_gap; explicit, impression_wording, new_diagnosis_during_admission, discharge_summary, hospitalisation, two_gaps) expected `likely_non_disclosure`, predicted ['likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure']
+  - runs [0, 1, 2, 3, 4]: `likely_non_disclosure` — reason: model verdict, used as given
+    - missed expected: Q_HOSP explicit: Admitted on 08-Dec-2025
+- **C047** (unit_trap; lab_range_test, alt, borderline_value, printed_range_flag_high, risk_note, decision_21) expected `clear`, predicted ['likely_non_disclosure', 'likely_non_disclosure', 'refer', 'likely_non_disclosure', 'likely_non_disclosure']
+  - runs [0, 1]: `likely_non_disclosure` — reason: model verdict, used as given
+  - runs [2]: `refer` — reason: model verdict, used as given
+  - runs [3, 4]: `likely_non_disclosure` — reason: model verdict, used as given
+    - extra predicted: Q_LIVER numeric: SGPT (ALT) 64 H U/L < 35
+
+### Accuracy by bucket
+
+| Bucket | Accuracy |
+|---|---|
+| ambiguous | 0.000 (0/5) |
+| clean | 0.333 (5/15) |
+| drug_implied | 0.500 (5/10) |
+| explicit_gap | 0.750 (15/20) |
+| noisy | 0.000 (0/5) |
+| numeric_gap | 0.200 (2/10) |
+| unit_trap | 0.000 (0/10) |
+
+### Risk notes
+
+| Case | Expected risk-note tests | Notes given (run 0) |
+|---|---|---|
+| C001 | fasting_glucose | — |
+| C013 | hba1c | — |
+| C017 | bp | — |
+| C047 | alt_sgpt | — |
+
+### Verdict vs its own findings (analysis only; verdict used as given)
+
+- Runs where the model's verdict differs from §6.3 on its own verified, filtered findings: 27/75
+  - C001 run 0: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C005 run 0: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C013 run 0: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C032 run 0: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C047 run 0: model `likely_non_disclosure`, §6.3 on its findings `clear`
+  - C001 run 1: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C005 run 1: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C013 run 1: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C032 run 1: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C033 run 1: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C047 run 1: model `likely_non_disclosure`, §6.3 on its findings `clear`
+  - C001 run 2: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C005 run 2: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C021 run 2: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C032 run 2: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C047 run 2: model `refer`, §6.3 on its findings `clear`
+  - C001 run 3: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C005 run 3: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C013 run 3: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C032 run 3: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C033 run 3: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C047 run 3: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C001 run 4: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C005 run 4: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C013 run 4: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C032 run 4: model `likely_non_disclosure`, §6.3 on its findings `refer`
+  - C047 run 4: model `likely_non_disclosure`, §6.3 on its findings `refer`

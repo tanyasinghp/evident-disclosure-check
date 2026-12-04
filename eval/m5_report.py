@@ -114,9 +114,9 @@ def misses(m: dict) -> list[str]:
                          tuple(c["findings"][j]["extra"]), c["reasons"][j]) == key]
             out.append(f"  - runs {runs_same}: `{c['verdicts'][i]}` — reason: {c['reasons'][i]}")
             for x in f["missed"]:
-                out.append(f"    - missed expected: {x}")
+                out.append(f"    - missed expected: {' '.join(x.split())}")
             for x in f["extra"]:
-                out.append(f"    - extra predicted: {x}")
+                out.append(f"    - extra predicted: {' '.join(x.split())}")
     return out or ["None."]
 
 
@@ -169,6 +169,16 @@ def write(runs_in: dict[str, Path]) -> Path:
         extra = {k: meta[k] for k in ("replay_of", "extract_prompt_version", "prompt_version", "rules_version", "model",
                                       "temperature", "git_commit", "latency_note") if k in meta}
         L.append(f"- **{s}**: `{d.relative_to(ROOT)}` — " + "; ".join(f"{k}: {v}" for k, v in extra.items()))
+    L += ["", "## Read this first", "",
+          "- Dev has 15 templated cases. The rules_only regex was written after reading all dev documents, so its "
+          "dev score shows fit to these templates, not generalisation. The test split (M6) is the real check for "
+          "rules_only and hybrid.",
+          "- Hybrid replays the M4 extraction run (extract-v5, frozen); no LLM call was made in M5 for hybrid.",
+          "- Findings are collapsed to one per question before matching (§8.2). When two findings of the same "
+          "strength exist for a question, the fixed tie-break (doc_id, quote position) can keep one that is not "
+          "the labelled anchor; this shows as one missed plus one extra finding even when both are correct evidence.",
+          "- llm_only verdicts are used as given. Its findings are filtered and verified only for finding metrics.",
+          "- One extra llm_only plumbing check (C001, seed 42, k=1) is saved separately and not counted here."]
     L += ["", "## Headline (dev)", ""] + headline(runs)
     if "hybrid" in runs:
         L += ["", "## Hybrid targets", ""] + targets(runs["hybrid"][1])
