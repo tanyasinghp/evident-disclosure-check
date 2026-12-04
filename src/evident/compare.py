@@ -70,7 +70,8 @@ def apply_declarations(findings: list[Finding], form: ProposalForm) -> list[Find
 
 
 def risk_note_text(f: NormalisedFact) -> str:
-    value = " ".join(x for x in (f.value_text, f.unit) if x)
+    unit = f.unit if f.unit and not (f.value_text or "").rstrip().endswith(f.unit) else None
+    value = " ".join(x for x in (f.value_text, unit) if x)
     return f"{f.name} {value} — {f.band_label}" if f.band_label else f"{f.name} {value} — borderline"
 
 

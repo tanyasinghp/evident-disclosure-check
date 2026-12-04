@@ -164,3 +164,17 @@ def test_replayed_quote_not_in_document_is_unverified(tmp_path):
     altered = stored.texts["X-D1"].model_copy(update={"text": "Synthetic Clinic\nDate: 03-Oct-2026\nnothing here\n" * 5})
     r = run_documents(FORM, [altered], stored, system="hybrid", run_idx=0, seed=42).result
     assert r.verdict == "clear" and r.findings[0].dropped_reason == "unverified"
+
+
+@needs_tesseract
+@pytest.mark.parametrize("unreadable", ["blank", "blur6"])
+@pytest.mark.parametrize("evidence", ["clear", "refer", "likely"])
+def test_unreadable_floor_with_the_real_regex_extractor(tmp_path, unreadable, evidence):
+    """Same fixtures through the real rules_only extractor (no stub, no LLM)."""
+    from baselines.rules_only import RegexExtractor
+    lines, _ = READABLE[evidence]
+    good = InputDocument("X-D1", "prescription", "pdf", (text_pdf(tmp_path / "good.pdf", HEADER + lines + FOOTER),))
+    r = run_case(FORM, [good, unreadable_input(unreadable, tmp_path)], CFG, RegexExtractor(), system="rules_only",
+                 run_idx=0, seed=42).result
+    assert r.verdict == EXPECTED[evidence], r.verdict_reason
+    assert r.unreadable_documents == ["X-D2"] and "unreadable document" in r.verdict_reason

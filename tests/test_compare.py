@@ -182,3 +182,9 @@ def test_collapse_skips_dropped_and_keeps_one_per_question():
           cf("explicit", "Tab. Metformin 500 mg", q="Q_MEDS")]
     kept, n = collapse(fs, TEXT)
     assert sorted(f.question_id for f in kept) == ["Q_DIABETES", "Q_MEDS"] and n == 0
+
+
+def test_risk_note_does_not_repeat_a_unit_already_in_the_value():
+    bp = nf("lab", "BP: 134/82 mmHg", [], name="BP", canonical_name="bp", value_text="134/82 mmHg", unit="mmHg",
+            status="borderline", band_label="high-normal (systolic 130–139 mmHg)")
+    assert risk_notes([ndoc(bp)], form(), K) == ["BP 134/82 mmHg — high-normal (systolic 130–139 mmHg)"]
