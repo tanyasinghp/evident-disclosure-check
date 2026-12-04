@@ -507,3 +507,9 @@ def test_alt_with_flag_in_unit_is_still_borderline():
     """Regression (C047 under extract-v4): value '64', unit 'H U/L', range '< 35'."""
     f = normalise_fact(lab("SGPT (ALT)", "64", "H U/L", "< 35", quote="SGPT (ALT) 64 H U/L < 35"), ctx())
     assert f.status == "borderline" and f.canonical_unit == "U/L" and any("stripped" in n for n in f.notes)
+
+
+@pytest.mark.parametrize("unit", ["mmHg", "mIU/L", "µIU/mL", "U/L", "lakh/cumm", "IU/L"])
+def test_strip_flag_leaves_plain_units_unchanged(unit):
+    from evident.normalise import strip_flag
+    assert strip_flag(unit) == (unit, None)

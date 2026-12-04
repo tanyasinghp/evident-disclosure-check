@@ -1,0 +1,29 @@
+{
+  "split": "dev",
+  "cases": [
+    "C010",
+    "C033",
+    "C040",
+    "C047"
+  ],
+  "k": 1,
+  "seeds": [
+    42
+  ],
+  "model": "qwen2.5:7b-instruct",
+  "temperature": 0.2,
+  "num_ctx": 8192,
+  "ollama_version": "0.40.16",
+  "tesseract": "5.5.4",
+  "prompt_file": "src/evident/prompts/extract.md",
+  "prompt_version": "extract-v1",
+  "prompt_sha256": "2e5e991cd52af50b71ed9a05c8c47d394b46695989288a55759cf25accdce014",
+  "git_commit": "4be91e2-dirty",
+  "ingest_thresholds": {
+    "min_alnum_per_page": 100,
+    "min_ocr_mean_conf": 60.0
+  },
+  "started": "2026-11-24T22:22:02",
+  "finished": "2026-11-24T22:22:58",
+  "wall_s": 55.5
+}

@@ -94,3 +94,21 @@ def test_targets_are_the_logged_decision():
     assert TARGETS == {"anchor_recall": (">=", 0.90), "quote_faithfulness": (">=", 0.98),
                        "schema_failures": ("==", 0), "trap_facts_harmful": ("==", 0),
                        "document_date_accuracy": (">=", 0.95), "patient_age_accuracy": (">=", 0.95)}
+
+
+def test_quote_span_lines():
+    from eval.extraction_metrics import quote_span_lines
+    text = "SGPT (ALT)\n64 H\nU/L\n< 35\nTab. X 10 mg\n1 OD x 30 days\nReview"
+    assert quote_span_lines("SGPT (ALT) 64 H U/L < 35", text) == 4
+    assert quote_span_lines("Tab. X 10 mg 1 OD x 30 days", text) == 2
+    assert quote_span_lines("Review", text) == 1
+    assert quote_span_lines("not in the text", text) is None
+
+
+def test_multiline_quotes_counts_per_run():
+    from eval.extraction_metrics import multiline_quotes
+    text = "A\nB\nC\nD"
+    rows = [{"run_idx": 0, "doc_id": "D", "extraction": {"facts": [
+        {"kind": "diagnosis", "span": {"quote": "A B C"}}, {"kind": "lab", "span": {"quote": "B C D"}},
+        {"kind": "advice", "span": {"quote": "A"}}, {"kind": "advice", "span": {"quote": "zzz"}}]}}]
+    assert multiline_quotes(rows, {"D": text}) == {0: {"over_limit": 2, "over_limit_non_lab": 1, "not_located": 1, "facts": 4}}

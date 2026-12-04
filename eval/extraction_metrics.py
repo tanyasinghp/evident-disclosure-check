@@ -86,6 +86,45 @@ def trap_hits(spec: CaseSpec, facts: list[dict]) -> list[dict]:
     return out
 
 
+MAX_SPAN = 12   # lines searched when locating a quote
+
+
+def quote_span_lines(quote: str, doc_text: str) -> int | None:
+    """Fewest consecutive document lines whose whitespace-collapsed join contains the collapsed quote
+    (case-insensitive). None if the quote is not found within MAX_SPAN lines."""
+    q = " ".join(quote.split()).lower()
+    lines = [" ".join(x.split()).lower() for x in doc_text.replace("\f", "\n").splitlines() if x.strip()]
+    if not q:
+        return None
+    best = None
+    for i in range(len(lines)):
+        joined = ""
+        for j in range(i, min(i + MAX_SPAN, len(lines))):
+            joined = f"{joined} {lines[j]}".strip()
+            if q in joined:
+                n = j - i + 1
+                best = n if best is None else min(best, n)
+                break
+    return best
+
+
+def multiline_quotes(rows: list[dict], doc_texts: dict[str, str], limit: int = 2) -> dict:
+    """Per run: facts whose quote spans more than `limit` document lines (all kinds, and excluding lab facts,
+    whose table rows are split one cell per line in PDF text), plus quotes not located."""
+    out: dict[int, dict] = {}
+    for r in rows:
+        c = out.setdefault(r["run_idx"], {"over_limit": 0, "over_limit_non_lab": 0, "not_located": 0, "facts": 0})
+        for f in r["extraction"]["facts"]:
+            c["facts"] += 1
+            n = quote_span_lines(f["span"]["quote"], doc_texts[r["doc_id"]])
+            if n is None:
+                c["not_located"] += 1
+            elif n > limit:
+                c["over_limit"] += 1
+                c["over_limit_non_lab"] += f["kind"] != "lab"
+    return dict(sorted(out.items()))
+
+
 def _facts(row: dict) -> list[dict]:
     """Normalised facts if present, else extracted facts (a failed document has none)."""
     if row.get("normalised"):

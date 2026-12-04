@@ -10,6 +10,9 @@ runs/*
 # M1/M1b runs and render-check runs are kept in git (Decisions 10, 56)
 !runs/mini_*/
 !runs/render_check_*/
+# M4 extraction runs and ingest-check runs are kept in git (Decision 66)
+!runs/extract_dev_*/
+!runs/ingest_check_*/
 data/generated/*
 !data/generated/.gitkeep
 

@@ -1,0 +1,112 @@
+{
+  "tesseract": "5.5.4",
+  "binarisation": "global Otsu",
+  "test_scans_included": true,
+  "thresholds": {
+    "min_alnum_per_page": 100,
+    "min_ocr_mean_conf": 60.0
+  },
+  "fixtures": [
+    {
+      "fixture": "blank_a4",
+      "raw_alnum": 0,
+      "raw_conf": null,
+      "bin_alnum": 0,
+      "bin_conf": null,
+      "readable_bin": false
+    },
+    {
+      "fixture": "C010-D1_clean",
+      "raw_alnum": 295,
+      "raw_conf": 92.4,
+      "bin_alnum": 295,
+      "bin_conf": 90.5,
+      "readable_bin": true
+    },
+    {
+      "fixture": "C010-D1_blur6",
+      "raw_alnum": 46,
+      "raw_conf": 24.4,
+      "bin_alnum": 88,
+      "bin_conf": 34.1,
+      "readable_bin": false
+    }
+  ],
+  "scans": [
+    {
+      "case_id": "C010",
+      "doc_id": "C010-D1",
+      "split": "dev",
+      "pages": 1,
+      "raw": {
+        "alnum_min_page": 295,
+        "conf_min_page": 93.0,
+        "anchors_exact": 1,
+        "anchors_fuzzy": 1,
+        "content_exact": 7,
+        "content_fuzzy": 8
+      },
+      "bin": {
+        "alnum_min_page": 295,
+        "conf_min_page": 89.9,
+        "anchors_exact": 1,
+        "anchors_fuzzy": 1,
+        "content_exact": 6,
+        "content_fuzzy": 7
+      },
+      "anchors": 1,
+      "content_strings": 8,
+      "readable_bin": true
+    },
+    {
+      "case_id": "C016",
+      "doc_id": "C016-D1",
+      "split": "test",
+      "pages": 1,
+      "raw": {
+        "alnum_min_page": 454,
+        "conf_min_page": 88.5,
+        "anchors_exact": 1,
+        "anchors_fuzzy": 1,
+        "content_exact": 10,
+        "content_fuzzy": 10
+      },
+      "bin": {
+        "alnum_min_page": 455,
+        "conf_min_page": 86.7,
+        "anchors_exact": 0,
+        "anchors_fuzzy": 1,
+        "content_exact": 8,
+        "content_fuzzy": 10
+      },
+      "anchors": 1,
+      "content_strings": 15,
+      "readable_bin": true
+    },
+    {
+      "case_id": "C050",
+      "doc_id": "C050-D1",
+      "split": "test",
+      "pages": 1,
+      "raw": {
+        "alnum_min_page": 586,
+        "conf_min_page": 94.6,
+        "anchors_exact": 2,
+        "anchors_fuzzy": 2,
+        "content_exact": 14,
+        "content_fuzzy": 14
+      },
+      "bin": {
+        "alnum_min_page": 586,
+        "conf_min_page": 92.4,
+        "anchors_exact": 2,
+        "anchors_fuzzy": 2,
+        "content_exact": 14,
+        "content_fuzzy": 14
+      },
+      "anchors": 2,
+      "content_strings": 15,
+      "readable_bin": true
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "C001-D1": {
+    "doc_id": "C001-D1",
+    "doc_type": "lab_report",
+    "text": "Bluepeak Diagnostics\nShop 3, Maple Heights, Baner Road, Pune\nPatient: Nikhil Sawant\nAge/Sex: 46 Y / M\nRef. by: SELF\nLab No.: BPD179343\nCollected: 28-Sep-2026\nReported: 28-Sep-2026\nLaboratory Report\nTest\nResult\nFlag Units\nBiological Ref. Interval\nFasting Blood Sugar (FBS)\n108\nH\nmg/dL 70 - 100\nHbA1c (Glycated Haemoglobin)\n5.6\n%\nNon-diabetic: < 5.7; Prediabetic: 5.7 - 6.4; Diabetic: >= 6.5\nMethod (HbA1c): HPLC\nResults relate only to the sample tested.\nPlease correlate clinically.\nReport verified by: Consultant Pathologist\n*** End of Report ***\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 461,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  },
+  "C005-D1": {
+    "doc_id": "C005-D1",
+    "doc_type": "lab_report",
+    "text": "Northgate Clinical Labs\nPlot 22, MIDC Road, Nagpur\nPatient : Amit Joshi\nAge/Sex : 44 Y / M\nRef. by: SELF\nReg No : NCL/729092\nDate : 20-Sep-2026\nTest Name\nResult\nUnit\nNormal Range\nHbA1c (Glycated Haemoglobin)\n6.5\n%\n4.0 - 5.6\n*H\nFasting Blood Sugar (FBS)\n142\nmg/dL\n70 - 110\n*H\nTotal Cholesterol\n252\nmg/dL\n< 200\n*H\nTriglycerides\n180\nmg/dL\n< 150\n*H\nHDL Cholesterol\n38\nmg/dL\n> 40\n*L\nLDL Cholesterol (Calculated)\n178\nmg/dL\n< 130\n*H\nHaemoglobin\n14.2\ng/dL\n13.0 - 17.0\nTotal WBC Count\n7,400\n/cumm\n4,000 - 11,000\nPlatelet Count\n2.6\nlakh/cumm\n1.5 - 4.5\nBlood Urea\n26\nmg/dL\n15 - 40\nSerum Creatinine\n0.9\nmg/dL\n0.7 - 1.3\nExecutive health package\nResults relate only to the sample tested.\nPlease correlate clinically.\nReport verified by: Consultant Pathologist\n*** End of Report ***\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 608,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  },
+  "C010-D1": {
+    "doc_id": "C010-D1",
+    "doc_type": "prescription",
+    "text": "Greenfield Medical Centre\nDr. B. Sequeira, MBBS\nReg. No. 69353\nName: Faisal Shaikh Age/Sex: 42 Y /M Date: 27-Oct-2026\nclo headache x ! week\nBP: 150/96 mmHg\nAdvised low-salt diet and daily walk for raised BP\nReview after 2 weeks with home BP readings\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays) Signature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD Page 1 of 1",
+    "ocr": true,
+    "pages": 1,
+    "alnum_min_page": 295,
+    "ocr_mean_conf": 89.94520547945206,
+    "ocr_mean_conf_raw": 92.98630136986301,
+    "readable": true
+  },
+  "C011-D1": {
+    "doc_id": "C011-D1",
+    "doc_type": "prescription",
+    "text": "Hillcrest Family Clinic\nDr. P. Banerjee, MBBS, MD (General Medicine)\nReg. No. 67137\nDate: 18-Sep-2026\nName: Ramesh Nair     Age/Sex: 56 Y / M\nAnnual review; c/o mild knee pain\nRx\nTab. Lumqarest 10 (Atorvastatin 10 mg) — 1 HS x 90 days\nReview after 3 months\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 291,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  },
+  "C013-D1": {
+    "doc_id": "C013-D1",
+    "doc_type": "lab_report",
+    "text": "Northgate Clinical Labs\nPlot 22, MIDC Road, Nagpur\nPatient : Leena Kamath\nAge/Sex : 47 Y / F\nRef. by: SELF\nReg No : NCL/204482\nDate : 24-Oct-2026\nTest Name\nResult\nUnit\nNormal Range\nHbA1c (IFCC)\n44\nmmol/mol\n< 39\n*H\nMethod: HPLC, IFCC-standardised\nResults relate only to the sample tested.\nPlease correlate clinically.\nReport verified by: Consultant Pathologist\n*** End of Report ***\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 338,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  },
+  "C014-D1": {
+    "doc_id": "C014-D1",
+    "doc_type": "prescription",
+    "text": "Lakeview Family Clinic\nDr. T. Wadhwa, MBBS, MD (General Medicine)\nReg. No. 2188\nDate: 14-Aug-2026\nName: Kunal Bhosale     Age/Sex: 39 Y / M\nc/o cough with expectoration x 2 weeks\nSmoker — 10 cigarettes/day x 15 years\nAdvised to quit smoking\nRx\nTab. Azithromycin 500 mg — 1 OD x 3 days\nReview if no relief\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 330,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  },
+  "C017-D1": {
+    "doc_id": "C017-D1",
+    "doc_type": "prescription",
+    "text": "Riverbend Care Clinic\nDr. N. Bhattacharya, MBBS, MD (General Medicine)\nReg. No. 99540\nName: Rekha Iyer   Age/Sex: 45 Y / F\nDate: 11-Oct-2026\nc/o mild headache x 3 days\nBP: 134/82 mmHg\nTab. Paracetamol 650 mg — SOS\nAdvised to recheck BP after 3 months\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 289,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  },
+  "C021-D1": {
+    "doc_id": "C021-D1",
+    "doc_type": "prescription",
+    "text": "Greenfield Medical Centre\nDr. A. Fernandes, MBBS\nReg. No. 49957\nName: Sneha Pawar   Age/Sex: 30 Y / F\nDate: 06-Oct-2026\nc/o weight gain x 6 months\nRx\nTab. Metformin 500 mg — 1 BD after meals x 3 months\nReview after 3 months\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 269,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  },
+  "C024-D1": {
+    "doc_id": "C024-D1",
+    "doc_type": "prescription",
+    "text": "Riverbend Care Clinic\nDr. Y. Kale, MBBS, DNB (Family Medicine)\nReg. No. 66117\nName: Asha Pillai   Age/Sex: 38 Y / F\nDate: 03-Oct-2026\nDx: Hypothyroidism (x 3 years)\nTSH (01-Oct-2026): 3.1 mIU/L on treatment\nRx\nTab. Quembrolin 75 (Levothyroxine 75 mcg) — 1 OD empty stomach, continue\nReview after 6 months with TSH\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 334,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  },
+  "C032-D1": {
+    "doc_id": "C032-D1",
+    "doc_type": "prescription",
+    "text": "Riverbend Care Clinic\nDr. N. Bhattacharya, MBBS, MD (General Medicine)\nReg. No. 99540\nName: Anjali Gokhale   Age/Sex: 41 Y / F\nDate: 07-Oct-2026\nRoutine check-up\nFamily history: Father k/c/o DM; Mother — hypothyroid\nNo complaints\nAdvised annual screening in view of family history\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 320,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  },
+  "C032-D2": {
+    "doc_id": "C032-D2",
+    "doc_type": "lab_report",
+    "text": "Bluepeak Diagnostics\nShop 3, Maple Heights, Baner Road, Pune\nPatient: Anjali Gokhale\nAge/Sex: 41 Y / F\nRef. by: Dr. N. Bhattacharya\nLab No.: BPD750315\nCollected: 05-Oct-2026\nReported: 05-Oct-2026\nLaboratory Report\nTest\nResult Flag Units\nBiological Ref. Interval\nFasting Blood Sugar (FBS)\n91\nmg/dL\n70 - 100\nHbA1c (Glycated Haemoglobin)\n5.4\n%\nNon-diabetic: < 5.7; Prediabetic: 5.7 - 6.4; Diabetic: >= 6.5\nTSH (Ultrasensitive)\n2.6\nµIU/mL 0.35 - 5.50\nResults relate only to the sample tested.\nPlease correlate clinically.\nReport verified by: Consultant Pathologist\n*** End of Report ***\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 485,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  },
+  "C033-D1": {
+    "doc_id": "C033-D1",
+    "doc_type": "prescription",
+    "text": "Palmgrove Clinic\nDr. K. Iyer, MBBS\nReg. No. 32269\nDate: 30-Oct-2026\nName: Girish Pande     Age/Sex: 47 Y / M\nc/o occasional headache\nBP: 150/94 mmHg\n?HTN\nAdvised home BP monitoring x 2 weeks, then review\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 253,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  },
+  "C038-D1": {
+    "doc_id": "C038-D1",
+    "doc_type": "prescription",
+    "text": "Hillcrest Family Clinic\nDr. P. Banerjee, MBBS, MD (General Medicine)\nReg. No. 67137\nDate: 21-Oct-2026\nName: Karan Mehta     Age/Sex: 34 Y / M\nFollow-up visit\nRx\nInj. Insulin Glargine 12 units — SC at bedtime, continue\nGlucometer readings to be maintained\nReview after 1 month\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 313,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  },
+  "C040-D1": {
+    "doc_id": "C040-D1",
+    "doc_type": "prescription",
+    "text": "Palmgrove Clinic\nDr. J. Chitnis, MBBS, MD (Medicine)\nReg. No. 84169\nDate: 28-Oct-2026\nName: Meena Sathaye     Age/Sex: 50 Y / F\nc/o burning feet x 2 months\nk/c/o T2DM x 2 years, on diet control\nNo k/c/o HTN\nBP: 124/80 mmHg\nAdvised foot care and regular sugar monitoring\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 300,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  },
+  "C043-D1": {
+    "doc_id": "C043-D1",
+    "doc_type": "discharge_summary",
+    "text": "Lindenfield General Hospital\nDischarge Summary\nPatient: Suresh Kadam\nAge/Sex: 46 Y / M\nIP No.: IPD/725122\nConsultant: Dr. H. Qureshi, MD (Internal Medicine)\nDate of Admission: 08-Dec-2025\nDate of Discharge: 11-Dec-2025\nDiagnosis\nUrinary tract infection with hyperglycaemia\nImpression: Newly detected Type 2 Diabetes Mellitus\nHistory\nAdmitted on 08-Dec-2025 with fever, burning micturition and excessive thirst x 5 days.\nCourse in hospital\nIV antibiotics. Blood sugars controlled with insulin, then switched to oral agents.\nMedication on discharge\nTab. Metformin 500 mg — 1 BD after meals, continue\nTab. Cefixime 200 mg — 1 BD x 5 days\nAdvice on discharge\nDiabetic diet. Review in diabetes OPD after 2 weeks with FBS and PPBS.\nIn case of emergency, contact the hospital casualty department.\nSummary prepared by: Resident Medical Officer\nSignature of consultant\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 743,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  },
+  "C047-D1": {
+    "doc_id": "C047-D1",
+    "doc_type": "lab_report",
+    "text": "Cedarline Pathology Lab\n2nd Floor, Orchid Arcade, Koramangala, Bengaluru\nPatient\nRahul Bapat\nAge/Sex\n38 Y / M\nCollected\n13-Oct-2026\nReported\n13-Oct-2026\nSample ID\nCPL-282306\nRef. by: SELF\nClinical Laboratory\nInvestigation\nObserved Value\nUnit\nReference Range\nSGPT (ALT)\n64 H\nU/L\n< 35\nSGOT (AST)\n48 H\nU/L\n< 35\nTotal Bilirubin\n0.8\nmg/dL\n0.2 - 1.2\nLiver Function Test (LFT)\nResults relate only to the sample tested.\nPlease correlate clinically.\nReport verified by: Consultant Pathologist\n*** End of Report ***\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 440,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  }
+}

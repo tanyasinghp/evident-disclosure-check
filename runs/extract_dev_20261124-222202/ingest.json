@@ -1,0 +1,46 @@
+{
+  "C010-D1": {
+    "doc_id": "C010-D1",
+    "doc_type": "prescription",
+    "text": "Greenfield Medical Centre\nDr. B. Sequeira, MBBS\nReg. No. 69353\nName: Faisal Shaikh Age/Sex: 42 Y /M Date: 27-Oct-2026\nclo headache x ! week\nBP: 150/96 mmHg\nAdvised low-salt diet and daily walk for raised BP\nReview after 2 weeks with home BP readings\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays) Signature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD Page 1 of 1",
+    "ocr": true,
+    "pages": 1,
+    "alnum_min_page": 295,
+    "ocr_mean_conf": 89.94520547945206,
+    "ocr_mean_conf_raw": 92.98630136986301,
+    "readable": true
+  },
+  "C033-D1": {
+    "doc_id": "C033-D1",
+    "doc_type": "prescription",
+    "text": "Palmgrove Clinic\nDr. K. Iyer, MBBS\nReg. No. 32269\nDate: 30-Oct-2026\nName: Girish Pande     Age/Sex: 47 Y / M\nc/o occasional headache\nBP: 150/94 mmHg\n?HTN\nAdvised home BP monitoring x 2 weeks, then review\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 253,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  },
+  "C040-D1": {
+    "doc_id": "C040-D1",
+    "doc_type": "prescription",
+    "text": "Palmgrove Clinic\nDr. J. Chitnis, MBBS, MD (Medicine)\nReg. No. 84169\nDate: 28-Oct-2026\nName: Meena Sathaye     Age/Sex: 50 Y / F\nc/o burning feet x 2 months\nk/c/o T2DM x 2 years, on diet control\nNo k/c/o HTN\nBP: 124/80 mmHg\nAdvised foot care and regular sugar monitoring\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 300,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  },
+  "C047-D1": {
+    "doc_id": "C047-D1",
+    "doc_type": "lab_report",
+    "text": "Cedarline Pathology Lab\n2nd Floor, Orchid Arcade, Koramangala, Bengaluru\nPatient\nRahul Bapat\nAge/Sex\n38 Y / M\nCollected\n13-Oct-2026\nReported\n13-Oct-2026\nSample ID\nCPL-282306\nRef. by: SELF\nClinical Laboratory\nInvestigation\nObserved Value\nUnit\nReference Range\nSGPT (ALT)\n64 H\nU/L\n< 35\nSGOT (AST)\n48 H\nU/L\n< 35\nTotal Bilirubin\n0.8\nmg/dL\n0.2 - 1.2\nLiver Function Test (LFT)\nResults relate only to the sample tested.\nPlease correlate clinically.\nReport verified by: Consultant Pathologist\n*** End of Report ***\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+    "ocr": false,
+    "pages": 1,
+    "alnum_min_page": 440,
+    "ocr_mean_conf": null,
+    "ocr_mean_conf_raw": null,
+    "readable": true
+  }
+}

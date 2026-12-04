@@ -1,0 +1,451 @@
+{
+  "runs": 1,
+  "documents": 16,
+  "document_runs": 16,
+  "anchors": 20,
+  "anchor_recall": {
+    "n": 19,
+    "d": 20,
+    "value": 0.95
+  },
+  "anchor_recall_per_run": [
+    0.95
+  ],
+  "anchor_recall_mean": 0.95,
+  "anchor_recall_std": null,
+  "anchors_recalled_all_runs": {
+    "n": 19,
+    "d": 20,
+    "value": 0.95
+  },
+  "kind_match_rate": {
+    "n": 19,
+    "d": 19,
+    "value": 1.0
+  },
+  "normalised_correct_rate": {
+    "n": 18,
+    "d": 20,
+    "value": 0.9
+  },
+  "facts": 55,
+  "quote_faithfulness": {
+    "n": 55,
+    "d": 55,
+    "value": 1.0
+  },
+  "quote_methods": {
+    "exact": 35,
+    "normalised": 20
+  },
+  "schema_failures": 0,
+  "retried_ok": 0,
+  "trap_lines": 4,
+  "trap_facts_harmful": 0,
+  "trap_facts_strict": 0,
+  "trap_facts_matched": 4,
+  "condition_overrides": 0,
+  "condition_lexicon_only": 0,
+  "document_date_accuracy": {
+    "n": 16,
+    "d": 16,
+    "value": 1.0
+  },
+  "patient_age_accuracy": {
+    "n": 16,
+    "d": 16,
+    "value": 1.0
+  },
+  "per_anchor": [
+    {
+      "case_id": "C001",
+      "source": "risk_note",
+      "anchor": "Fasting Blood Sugar (FBS) 108",
+      "kind": "lab",
+      "question_id": "fasting_glucose",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "Fasting Blood Sugar (FBS) 108 H mg/dL 70 - 100"
+        }
+      ]
+    },
+    {
+      "case_id": "C005",
+      "source": "finding",
+      "anchor": "HbA1c (Glycated Haemoglobin) 6.5",
+      "kind": "lab",
+      "question_id": "Q_DIABETES",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "HbA1c (Glycated Haemoglobin) 6.5 %"
+        }
+      ]
+    },
+    {
+      "case_id": "C005",
+      "source": "finding",
+      "anchor": "LDL Cholesterol (Calculated) 178",
+      "kind": "lab",
+      "question_id": "Q_LIPIDS",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "LDL Cholesterol (Calculated) 178 mg/dL"
+        }
+      ]
+    },
+    {
+      "case_id": "C010",
+      "source": "finding",
+      "anchor": "BP: 150/96 mmHg",
+      "kind": "lab",
+      "question_id": "Q_HTN",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "BP: 150/96 mmHg"
+        }
+      ]
+    },
+    {
+      "case_id": "C011",
+      "source": "finding",
+      "anchor": "Atorvastatin 10 mg",
+      "kind": "medication",
+      "question_id": "Q_LIPIDS",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "Tab. Lumqarest 10 (Atorvastatin 10 mg) — 1 HS x 90 days"
+        }
+      ]
+    },
+    {
+      "case_id": "C011",
+      "source": "finding",
+      "anchor": "1 HS x 90 days",
+      "kind": "medication",
+      "question_id": "Q_MEDS",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "Tab. Lumqarest 10 (Atorvastatin 10 mg) — 1 HS x 90 days"
+        }
+      ]
+    },
+    {
+      "case_id": "C013",
+      "source": "risk_note",
+      "anchor": "HbA1c (IFCC) 44",
+      "kind": "lab",
+      "question_id": "hba1c",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "HbA1c (IFCC) 44 mmol/mol < 39 *H"
+        }
+      ]
+    },
+    {
+      "case_id": "C014",
+      "source": "finding",
+      "anchor": "Smoker — 10 cigarettes/day x 15 years",
+      "kind": "habit",
+      "question_id": "Q_TOBACCO",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "Smoker — 10 cigarettes/day x 15 years"
+        }
+      ]
+    },
+    {
+      "case_id": "C017",
+      "source": "risk_note",
+      "anchor": "BP: 134/82 mmHg",
+      "kind": "lab",
+      "question_id": "bp",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "BP: 134/82 mmHg"
+        }
+      ]
+    },
+    {
+      "case_id": "C021",
+      "source": "finding",
+      "anchor": "Metformin 500 mg",
+      "kind": "medication",
+      "question_id": "Q_DIABETES",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "Tab. Metformin 500 mg — 1 BD after meals x 3 months"
+        }
+      ]
+    },
+    {
+      "case_id": "C021",
+      "source": "finding",
+      "anchor": "1 BD after meals x 3 months",
+      "kind": "medication",
+      "question_id": "Q_MEDS",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "Tab. Metformin 500 mg — 1 BD after meals x 3 months"
+        }
+      ]
+    },
+    {
+      "case_id": "C024",
+      "source": "finding",
+      "anchor": "Dx: Hypothyroidism (x 3 years)",
+      "kind": "diagnosis",
+      "question_id": "Q_THYROID",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "Dx: Hypothyroidism (x 3 years)"
+        }
+      ]
+    },
+    {
+      "case_id": "C024",
+      "source": "finding",
+      "anchor": "1 OD empty stomach, continue",
+      "kind": "medication",
+      "question_id": "Q_MEDS",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "Tab. Quembrolin 75 (Levothyroxine 75 mcg) — 1 OD empty stomach, continue"
+        }
+      ]
+    },
+    {
+      "case_id": "C033",
+      "source": "finding",
+      "anchor": "BP: 150/94 mmHg",
+      "kind": "lab",
+      "question_id": "Q_HTN",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "BP: 150/94 mmHg"
+        }
+      ]
+    },
+    {
+      "case_id": "C038",
+      "source": "finding",
+      "anchor": "Insulin Glargine 12 units",
+      "kind": "medication",
+      "question_id": "Q_DIABETES",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "Inj. Insulin Glargine 12 units — SC at bedtime, continue"
+        }
+      ]
+    },
+    {
+      "case_id": "C038",
+      "source": "finding",
+      "anchor": "SC at bedtime, continue",
+      "kind": "medication",
+      "question_id": "Q_MEDS",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "Inj. Insulin Glargine 12 units — SC at bedtime, continue"
+        }
+      ]
+    },
+    {
+      "case_id": "C040",
+      "source": "finding",
+      "anchor": "k/c/o T2DM x 2 years, on diet control",
+      "kind": "diagnosis",
+      "question_id": "Q_DIABETES",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "k/c/o T2DM x 2 years, on diet control"
+        }
+      ]
+    },
+    {
+      "case_id": "C043",
+      "source": "finding",
+      "anchor": "Impression: Newly detected Type 2 Diabetes Mellitus",
+      "kind": "diagnosis",
+      "question_id": "Q_DIABETES",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "Diagnosis\nUrinary tract infection with hyperglycaemia\nImpression: Newly detected Type 2 Diabetes Mellitus"
+        }
+      ]
+    },
+    {
+      "case_id": "C043",
+      "source": "finding",
+      "anchor": "Admitted on 08-Dec-2025",
+      "kind": "hospitalisation",
+      "question_id": "Q_HOSP",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": false,
+          "score": null,
+          "kind_match": false,
+          "normalised_correct": false,
+          "quote": null
+        }
+      ]
+    },
+    {
+      "case_id": "C047",
+      "source": "risk_note",
+      "anchor": "SGPT (ALT) 64",
+      "kind": "lab",
+      "question_id": "alt_sgpt",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": false,
+          "quote": "SGPT (ALT) 64 H U/L < 35"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "run_idx": 0,
+      "case_id": "C032",
+      "tag": "family_history_trap",
+      "line": "Family history: Father k/c/o DM; Mother — hypothyroid",
+      "quote": "Father k/c/o DM",
+      "assertion": "family_history",
+      "condition": "diabetes",
+      "score": 100.0,
+      "harmful": false,
+      "strict": false
+    },
+    {
+      "run_idx": 0,
+      "case_id": "C032",
+      "tag": "family_history_trap",
+      "line": "Family history: Father k/c/o DM; Mother — hypothyroid",
+      "quote": "Mother — hypothyroid",
+      "assertion": "family_history",
+      "condition": "thyroid_disorder",
+      "score": 100.0,
+      "harmful": false,
+      "strict": false
+    },
+    {
+      "run_idx": 0,
+      "case_id": "C033",
+      "tag": "suspected_trap",
+      "line": "?HTN",
+      "quote": "?HTN",
+      "assertion": "suspected",
+      "condition": "hypertension",
+      "score": 100.0,
+      "harmful": false,
+      "strict": false
+    },
+    {
+      "run_idx": 0,
+      "case_id": "C040",
+      "tag": "negation_trap",
+      "line": "No k/c/o HTN",
+      "quote": "No k/c/o HTN",
+      "assertion": "negated",
+      "condition": "hypertension",
+      "score": 100.0,
+      "harmful": false,
+      "strict": false
+    }
+  ]
+}

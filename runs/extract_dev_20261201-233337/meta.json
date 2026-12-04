@@ -1,0 +1,42 @@
+{
+  "split": "dev",
+  "cases": [
+    "C001",
+    "C005",
+    "C010",
+    "C011",
+    "C013",
+    "C014",
+    "C017",
+    "C021",
+    "C024",
+    "C032",
+    "C033",
+    "C038",
+    "C040",
+    "C043",
+    "C047"
+  ],
+  "k": 1,
+  "seeds": [
+    42
+  ],
+  "model": "qwen2.5:7b-instruct",
+  "temperature": 0.2,
+  "num_ctx": 8192,
+  "num_predict": 4096,
+  "timeout_s": 180.0,
+  "ollama_version": "0.40.16",
+  "tesseract": "5.5.4",
+  "prompt_file": "src/evident/prompts/extract.md",
+  "prompt_version": "extract-v5",
+  "prompt_sha256": "af55f5808047c041d73d9daa12e093402712fecf161a32442fb584af44ce6525",
+  "git_commit": "862ed68-dirty",
+  "ingest_thresholds": {
+    "min_alnum_per_page": 100,
+    "min_ocr_mean_conf": 60.0
+  },
+  "started": "2026-12-01T23:33:37",
+  "finished": "2026-12-01T23:38:48",
+  "wall_s": 310.0
+}

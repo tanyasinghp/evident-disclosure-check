@@ -1,0 +1,153 @@
+{
+  "runs": 1,
+  "documents": 4,
+  "document_runs": 4,
+  "anchors": 4,
+  "anchor_recall": {
+    "n": 4,
+    "d": 4,
+    "value": 1.0
+  },
+  "anchor_recall_per_run": [
+    1.0
+  ],
+  "anchor_recall_mean": 1.0,
+  "anchor_recall_std": null,
+  "anchors_recalled_all_runs": {
+    "n": 4,
+    "d": 4,
+    "value": 1.0
+  },
+  "kind_match_rate": {
+    "n": 4,
+    "d": 4,
+    "value": 1.0
+  },
+  "normalised_correct_rate": {
+    "n": 4,
+    "d": 4,
+    "value": 1.0
+  },
+  "facts": 14,
+  "quote_faithfulness": {
+    "n": 14,
+    "d": 14,
+    "value": 1.0
+  },
+  "quote_methods": {
+    "exact": 11,
+    "normalised": 3
+  },
+  "schema_failures": 0,
+  "retried_ok": 0,
+  "trap_lines": 2,
+  "trap_facts_harmful": 0,
+  "trap_facts_strict": 0,
+  "trap_facts_matched": 2,
+  "document_date_accuracy": {
+    "n": 3,
+    "d": 4,
+    "value": 0.75
+  },
+  "patient_age_accuracy": {
+    "n": 3,
+    "d": 4,
+    "value": 0.75
+  },
+  "per_anchor": [
+    {
+      "case_id": "C010",
+      "source": "finding",
+      "anchor": "BP: 150/96 mmHg",
+      "kind": "lab",
+      "question_id": "Q_HTN",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "BP: 150/96 mmHg"
+        }
+      ]
+    },
+    {
+      "case_id": "C033",
+      "source": "finding",
+      "anchor": "BP: 150/94 mmHg",
+      "kind": "lab",
+      "question_id": "Q_HTN",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "BP: 150/94 mmHg"
+        }
+      ]
+    },
+    {
+      "case_id": "C040",
+      "source": "finding",
+      "anchor": "k/c/o T2DM x 2 years, on diet control",
+      "kind": "diagnosis",
+      "question_id": "Q_DIABETES",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "k/c/o T2DM x 2 years, on diet control"
+        }
+      ]
+    },
+    {
+      "case_id": "C047",
+      "source": "risk_note",
+      "anchor": "SGPT (ALT) 64",
+      "kind": "lab",
+      "question_id": "alt_sgpt",
+      "runs": [
+        {
+          "run_idx": 0,
+          "recalled": true,
+          "score": 100.0,
+          "kind_match": true,
+          "normalised_correct": true,
+          "quote": "SGPT (ALT) 64 H U/L"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "run_idx": 0,
+      "case_id": "C033",
+      "tag": "suspected_trap",
+      "line": "?HTN",
+      "quote": "?HTN",
+      "assertion": "suspected",
+      "condition": "hypertension",
+      "score": 100.0,
+      "harmful": false,
+      "strict": false
+    },
+    {
+      "run_idx": 0,
+      "case_id": "C040",
+      "tag": "negation_trap",
+      "line": "No k/c/o HTN",
+      "quote": "No k/c/o HTN",
+      "assertion": "negated",
+      "condition": "hypertension",
+      "score": 100.0,
+      "harmful": false,
+      "strict": false
+    }
+  ]
+}

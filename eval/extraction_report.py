@@ -13,7 +13,7 @@ from evident.config import REPO_ROOT
 
 sys.path.insert(0, str(REPO_ROOT))
 from eval.extraction_metrics import (  # noqa: E402
-    TARGETS, best_match, compute, score, spec_anchors, target_met,
+    TARGETS, best_match, compute, multiline_quotes, quote_span_lines, score, spec_anchors, target_met,
 )
 from evident.specs import load_all_specs  # noqa: E402
 
@@ -112,6 +112,21 @@ def write_report(run_dir: Path) -> Path:
     for r in rows:
         by_run_case.setdefault((r["run_idx"], r["case_id"]), []).append(r)
     anchors = {(a.case_id, a.text): a for s in specs.values() if s.case_id in meta["cases"] for a in spec_anchors(s)}
+    texts = {k: v["text"] for k, v in ingest.items()}
+    ml = multiline_quotes(rows, texts)
+    m["multiline_quotes"] = ml
+    L += ["", "## Quotes spanning more than 2 document lines (no target)", "",
+          "Fewest consecutive lines of the ingested text that contain the quote (whitespace-collapsed). Lab table "
+          "rows are split one cell per line in PDF text, so lab facts are also counted separately.", "",
+          "| Run | Facts | > 2 lines | > 2 lines, non-lab | Not located within 12 lines |", "|---|---|---|---|---|"]
+    L += [f"| {run} | {c['facts']} | {c['over_limit']} | {c['over_limit_non_lab']} | {c['not_located']} |" for run, c in ml.items()]
+    long_non_lab = [(r["run_idx"], r["doc_id"], f["kind"], f["span"]["quote"], quote_span_lines(f["span"]["quote"], texts[r["doc_id"]]))
+                    for r in rows for f in r["extraction"]["facts"] if f["kind"] != "lab"]
+    long_non_lab = [x for x in long_non_lab if x[4] is not None and x[4] > 2]
+    if long_non_lab:
+        L += ["", "| Run | Doc | Kind | Lines | Quote |", "|---|---|---|---|---|"]
+        L += [f"| {a} | {b} | {c} | {e} | `{_esc(d)}` |" for a, b, c, d, e in long_non_lab]
+
     L += ["", "## Anchor misses and wrong normalisations", "",
           "Each row is one anchor in one run where the anchor was not recalled, or was recalled by a fact that "
           "does not normalise to what the label needs. `Closest fact` is the best-scoring fact from the anchor's "
@@ -137,6 +152,32 @@ def write_report(run_dir: Path) -> Path:
                      f"{', '.join(c.get('implies_conditions', []))} | {_esc('; '.join(c.get('notes', [])))} |")
     if not n_bad:
         L.append("| — | none | | | | | | | |")
+
+    L += ["", "## Known extraction failures (for M7)", "",
+          "Generated from the rows above: each anchor that failed in at least one run, how often, and the "
+          "failure type. Not recalled = no fact from the anchor's line in that run; normalised wrong = a fact "
+          "matched but its status or implied condition is not what the label needs (notes show why). No prompt "
+          "change follows from this list in M4 (Decision 78 stop rule).", "",
+          "| Case | Anchor | Not recalled (runs) | Normalised wrong (runs) | Notes seen |", "|---|---|---|---|---|"]
+    n_known = 0
+    for pa in m["per_anchor"]:
+        a = anchors[(pa["case_id"], pa["anchor"])]
+        miss = [x["run_idx"] for x in pa["runs"] if not x["recalled"]]
+        wrong = [x["run_idx"] for x in pa["runs"] if x["recalled"] and not x["normalised_correct"]]
+        if not miss and not wrong:
+            continue
+        n_known += 1
+        notes = set()
+        for x in pa["runs"]:
+            rr = by_run_case.get((x["run_idx"], a.case_id), [])
+            mm = best_match(a, [(r["doc_id"], f) for r in rr for f in
+                                (r["normalised"]["facts"] if r.get("normalised") else r["extraction"]["facts"])])
+            if mm and not x["normalised_correct"]:
+                notes |= set(mm[0].get("notes", []))
+        L.append(f"| {a.case_id} | `{_esc(a.text)}` | {len(miss)}/{m['runs']} {miss if miss else ''} | "
+                 f"{len(wrong)}/{m['runs']} {wrong if wrong else ''} | {_esc('; '.join(sorted(notes)))} |")
+    if not n_known:
+        L.append("| — | none | | | |")
 
     L += ["", "## Trap facts", "",
           "Diagnosis/advice facts whose quote matches a trap line (partial_ratio ≥ 90). Harmful = assertion "
