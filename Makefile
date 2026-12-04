@@ -2,7 +2,7 @@ PYTHON ?= python3.12
 VENV   := .venv
 PY     := $(VENV)/bin/python
 
-.PHONY: setup test test-unit mini mini-b mini-report data render-check render-review ingest-check extract-dev extraction-report eval
+.PHONY: setup test test-unit mini mini-b mini-report data render-check render-review ingest-check extract-dev extraction-report eval eval-resume
 
 setup:
 	$(PYTHON) -m venv $(VENV)
@@ -51,5 +51,11 @@ extract-dev:
 extraction-report:
 	$(PY) eval/extraction_report.py $(RUN)
 
+# M6: all three systems on eval.split (config.yaml), k = eval.k_runs; resumable. Dev only until the
+# m6-freeze guard exists (Decision 88). Extra flags via ARGS, e.g. ARGS="--cases C001 C033 --k 1".
+# Resume an interrupted run: make eval-resume RUN=runs/eval_dev_<ts>
 eval:
-	@echo "make eval: not implemented yet (M6)"; exit 1
+	$(PY) eval/run_eval.py $(ARGS)
+
+eval-resume:
+	$(PY) eval/run_eval.py --resume $(RUN)
