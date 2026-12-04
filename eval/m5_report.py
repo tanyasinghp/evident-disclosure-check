@@ -22,16 +22,18 @@ from evident.models import CaseResult  # noqa: E402
 from evident.specs import load_all_specs  # noqa: E402
 from evident.verify import check_quote  # noqa: E402
 
-SYSTEMS = ["hybrid", "rules_only", "llm_only"]
-
-
 def latest_runs() -> dict[str, Path]:
+    """Latest run for hybrid and rules_only; for llm_only, the latest k>1 run per prompt version (the k=1
+    plumbing check is excluded), labelled "llm_only v1", "llm_only v2"."""
     out = {}
-    for s in SYSTEMS:
-        dirs = sorted((ROOT / "runs").glob(f"m5_dev_{s}_*"))
-        dirs = [d for d in dirs if (d / "metrics.json").exists()]
+    for s in ("hybrid", "rules_only"):
+        dirs = [d for d in sorted((ROOT / "runs").glob(f"m5_dev_{s}_*")) if (d / "metrics.json").exists()]
         if dirs:
             out[s] = dirs[-1]
+    for d in sorted((ROOT / "runs").glob("m5_dev_llm_only_*")):
+        meta = json.loads((d / "meta.json").read_text())
+        if (d / "metrics.json").exists() and meta["k"] > 1:
+            out[f"llm_only {meta['prompt_version'].removeprefix('llm-only-')}"] = d
     return out
 
 
@@ -46,10 +48,9 @@ def load(run_dir: Path, specs: dict, texts: dict[str, str]) -> tuple[dict, dict,
 
 def rule_comparison(runs: dict) -> list[str]:
     out = ["| System | Rule | Finding recall | Finding precision |", "|---|---|---|---|"]
-    for s in SYSTEMS:
-        if s in runs:
-            for label, m in (("collapsed (M5, old)", runs[s][3]), ("tier (Decision 86, new)", runs[s][1])):
-                out.append(f"| {s} | {label} | {fmt(m['finding_recall'])} | {fmt(m['finding_precision'])} |")
+    for s in runs:
+        for label, m in (("collapsed (M5, old)", runs[s][3]), ("tier (Decision 86, new)", runs[s][1])):
+            out.append(f"| {s} | {label} | {fmt(m['finding_recall'])} | {fmt(m['finding_precision'])} |")
     return out
 
 
@@ -84,7 +85,7 @@ def headline(runs: dict) -> list[str]:
         ("Latency p50 / p95 ms per case", lambda m, _: f"{m['latency_ms_p50']} / {m['latency_ms_p95']}"),
         ("Mean tokens per case", lambda m, _: str(m["tokens_mean"]) if m["tokens_mean"] is not None else "n/a"),
     ]
-    systems = [s for s in SYSTEMS if s in runs]
+    systems = list(runs)
     out = ["| Metric | " + " | ".join(systems) + " |", "|---|" + "---|" * len(systems)]
     for name, fn in rows:
         out.append(f"| {name} | " + " | ".join(fn(runs[s][1], runs[s][0]) for s in systems) + " |")
@@ -191,6 +192,8 @@ def write(runs_in: dict[str, Path]) -> Path:
           "the kept finding was compared with the anchor, so a correct same-strength finding could count as one miss "
           "plus one extra. The tier rule (Decision 86) matches the anchor against every top-tier finding for the "
           "question; both are shown below.",
+          "- llm_only v1 and v2 are both shown; v2 (the one allowed revision, Decision 80) is the final baseline "
+          "and the prompt is frozen.",
           "- llm_only verdicts are used as given. Its findings are filtered and verified only for finding metrics.",
           "- One llm_only plumbing check (runs/m5_dev_llm_only_20261204-124948: C001, seed 42, k=1, llm-only-v1) is "
           "kept in git, labelled, and not counted here."]
@@ -217,7 +220,7 @@ def write(runs_in: dict[str, Path]) -> Path:
             missed = [f"{a['case_id']} {a['question_id']}: {a['anchor']}" for a in em["per_anchor"]
                       if not any(x["recalled"] for x in a["runs"])]
             L += ["- Anchors not recalled: " + ("; ".join(missed) if missed else "none")]
-        if s == "llm_only":
+        if s.startswith("llm_only"):
             n, d, details = llm_self_consistency(runs[s][2])
             L += ["", "### Verdict vs its own findings (analysis only; verdict used as given)", "",
                   f"- Runs where the model's verdict differs from §6.3 on its own verified, filtered findings: {n}/{d}"]
@@ -228,8 +231,6 @@ def write(runs_in: dict[str, Path]) -> Path:
 
 
 if __name__ == "__main__":
-    given = [Path(a).resolve() for a in sys.argv[1:]]
-    chosen = latest_runs()
-    for d in given:
-        chosen[json.loads((d / "meta.json").read_text())["system"]] = d
-    print(write(chosen).relative_to(ROOT))
+    if sys.argv[1:]:
+        sys.exit("usage: python eval/m5_report.py  (uses the latest runs; see latest_runs)")
+    print(write(latest_runs()).relative_to(ROOT))

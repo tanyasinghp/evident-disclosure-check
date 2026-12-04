@@ -1,0 +1,43 @@
+{
+  "split": "dev",
+  "system": "llm_only",
+  "cases": [
+    "C001",
+    "C005",
+    "C010",
+    "C011",
+    "C013",
+    "C014",
+    "C017",
+    "C021",
+    "C024",
+    "C032",
+    "C033",
+    "C038",
+    "C040",
+    "C043",
+    "C047"
+  ],
+  "k": 5,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "git_commit": "791256c",
+  "ingest_from": "runs/extract_dev_20261201-233900",
+  "started": "2026-12-04T13:07:10",
+  "model": "qwen2.5:7b-instruct",
+  "temperature": 0.2,
+  "num_ctx": 8192,
+  "num_predict": 4096,
+  "timeout_s": 180.0,
+  "ollama_version": "0.40.16",
+  "prompt_version": "llm-only-v2",
+  "prompt_sha256": "0975e539a1dfd363f5fffdb6af79223800c97393f77b12ee5edc61deabfb0b77",
+  "latency_note": "LLM call(s) + verify; ingest excluded",
+  "finished": "2026-12-04T13:13:58",
+  "wall_s": 408.5
+}
