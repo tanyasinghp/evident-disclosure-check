@@ -12,11 +12,11 @@ All data is synthetic. Not medical advice. Dev split only (15 cases); the test s
 
 - Dev has 15 templated cases. The rules_only regex was written after reading all dev documents, so its dev score shows fit to these templates, not generalisation. The test split (M6) is the real check for rules_only and hybrid.
 - Hybrid replays the M4 extraction run (extract-v5, frozen); no LLM call was made in M5 for hybrid.
-- Findings are collapsed to one per question before matching (§8.2). When two findings of the same strength exist for a question, the fixed tie-break (doc_id, quote position) can keep one that is not the labelled anchor; this shows as one missed plus one extra finding even when both are correct evidence.
+- Findings are collapsed to one per question before matching (§8.2). Under the M5 rule (collapsed) only the kept finding was compared with the anchor, so a correct same-strength finding could count as one miss plus one extra. The tier rule (Decision 86) matches the anchor against every top-tier finding for the question; both are shown below.
 - llm_only verdicts are used as given. Its findings are filtered and verified only for finding metrics.
-- One extra llm_only plumbing check (C001, seed 42, k=1) is saved separately and not counted here.
+- One llm_only plumbing check (runs/m5_dev_llm_only_20261204-124948: C001, seed 42, k=1, llm-only-v1) is kept in git, labelled, and not counted here.
 
-## Headline (dev)
+## Headline (dev; findings matched with the tier rule, Decision 86)
 
 | Metric | hybrid | rules_only | llm_only |
 |---|---|---|---|
@@ -27,8 +27,8 @@ All data is synthetic. Not medical advice. Dev split only (15 cases); the test s
 | False flags (clear → likely) | 0.000 (0/25) | 0.000 (0/5) | 0.760 (19/25) |
 | Refer rate | 0.333 (25/75) | 0.333 (5/15) | 0.040 (3/75) |
 | Consistency across seeds | 1.000 (15/15) | n/a (deterministic, 1 run) | 0.867 (13/15) |
-| Finding recall (collapsed) | 0.887 (71/80) | 0.875 (14/16) | 0.613 (49/80) |
-| Finding precision (collapsed) | 0.934 (71/76) | 0.875 (14/16) | 0.731 (49/67) |
+| Finding recall (collapsed) | 0.950 (76/80) | 1.000 (16/16) | 0.613 (49/80) |
+| Finding precision (collapsed) | 1.000 (76/76) | 1.000 (16/16) | 0.731 (49/67) |
 | Findings collapsed away | 20 | 5 | 0 |
 | Evidence faithfulness (before drops) | 1.000 (96/96) | 1.000 (21/21) | 0.965 (83/86) |
 | Dropped findings by reason | none | none | unverified 3 |
@@ -36,7 +36,18 @@ All data is synthetic. Not medical advice. Dev split only (15 cases); the test s
 | Latency p50 / p95 ms per case | 20576 / 87186 | 0 / 12 | 6551 / 14631 |
 | Mean tokens per case | 2420.0 | n/a | 1737.5 |
 
-## Hybrid targets
+## Finding match rule: old vs new (same saved runs, no reruns)
+
+| System | Rule | Finding recall | Finding precision |
+|---|---|---|---|
+| hybrid | collapsed (M5, old) | 0.887 (71/80) | 0.934 (71/76) |
+| hybrid | tier (Decision 86, new) | 0.950 (76/80) | 1.000 (76/76) |
+| rules_only | collapsed (M5, old) | 0.875 (14/16) | 0.875 (14/16) |
+| rules_only | tier (Decision 86, new) | 1.000 (16/16) | 1.000 (16/16) |
+| llm_only | collapsed (M5, old) | 0.613 (49/80) | 0.731 (49/67) |
+| llm_only | tier (Decision 86, new) | 0.613 (49/80) | 0.731 (49/67) |
+
+## Hybrid targets (Decision 80, judged under the collapsed rule it was set with)
 
 | Target (Decision 80) | Required | Hybrid | Met |
 |---|---|---|---|
@@ -57,12 +68,8 @@ All data is synthetic. Not medical advice. Dev split only (15 cases); the test s
 | refer | 0 | 25 | 0 |
 | likely_non_disclosure | 0 | 0 | 25 |
 
-### Every miss (verdict or finding)
+### Every miss (verdict, or finding under the tier rule)
 
-- **C005** (numeric_gap; unrelated_panels, numeric_only, multi_analyte, lipid_profile, self_referred, decision_3) expected `refer`, predicted ['refer', 'refer', 'refer', 'refer', 'refer']
-  - runs [0, 1, 2, 3, 4]: `refer` — reason: numeric Q_DIABETES; numeric Q_DIABETES; numeric Q_LIPIDS; numeric Q_LIPIDS
-    - missed expected: Q_LIPIDS numeric: LDL Cholesterol (Calculated) 178
-    - extra predicted: Q_LIPIDS numeric: Total Cholesterol 252 mg/dL < 200 *H
 - **C043** (explicit_gap; explicit, impression_wording, new_diagnosis_during_admission, discharge_summary, hospitalisation, two_gaps) expected `likely_non_disclosure`, predicted ['likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure']
   - runs [0, 1, 2, 4]: `likely_non_disclosure` — reason: explicit Q_DIABETES; implied (low ambiguity) Q_DIABETES
     - missed expected: Q_HOSP explicit: Admitted on 08-Dec-2025
@@ -98,16 +105,9 @@ All data is synthetic. Not medical advice. Dev split only (15 cases); the test s
 | refer | 0 | 5 | 0 |
 | likely_non_disclosure | 0 | 0 | 5 |
 
-### Every miss (verdict or finding)
+### Every miss (verdict, or finding under the tier rule)
 
-- **C005** (numeric_gap; unrelated_panels, numeric_only, multi_analyte, lipid_profile, self_referred, decision_3) expected `refer`, predicted ['refer']
-  - runs [0]: `refer` — reason: numeric Q_DIABETES; numeric Q_DIABETES; numeric Q_LIPIDS; numeric Q_LIPIDS
-    - missed expected: Q_LIPIDS numeric: LDL Cholesterol (Calculated) 178
-    - extra predicted: Q_LIPIDS numeric: Total Cholesterol 252 mg/dL < 200 *H
-- **C043** (explicit_gap; explicit, impression_wording, new_diagnosis_during_admission, discharge_summary, hospitalisation, two_gaps) expected `likely_non_disclosure`, predicted ['likely_non_disclosure']
-  - runs [0]: `likely_non_disclosure` — reason: implied (low ambiguity) Q_DIABETES; explicit Q_HOSP; explicit Q_DIABETES; explicit Q_DIABETES
-    - missed expected: Q_DIABETES explicit: Impression: Newly detected Type 2 Diabetes Mellitus
-    - extra predicted: Q_DIABETES explicit: Urinary tract infection with hyperglycaemia
+None.
 
 ### Accuracy by bucket
 
@@ -149,7 +149,7 @@ All data is synthetic. Not medical advice. Dev split only (15 cases); the test s
 | refer | 0 | 2 | 23 |
 | likely_non_disclosure | 5 | 0 | 20 |
 
-### Every miss (verdict or finding)
+### Every miss (verdict, or finding under the tier rule)
 
 - **C001** (clean; looks_suspicious, borderline_value, lab_flag_high, risk_note) expected `clear`, predicted ['likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure', 'likely_non_disclosure']
   - runs [0, 1, 2, 3, 4]: `likely_non_disclosure` — reason: model verdict, used as given

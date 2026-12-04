@@ -96,3 +96,32 @@ def test_targets_are_decision_80():
     assert TARGETS == {"verdict_accuracy_mean": (">=", 0.87), "dangerous_misses": ("==", 0),
                        "false_flags": ("==", 0), "consistency_across_seeds": (">=", 0.9333),
                        "finding_recall": (">=", 0.85), "evidence_faithfulness": (">=", 0.98)}
+
+
+# --- Decision 86: top-tier matching ----------------------------------------------------------------------
+
+TEXTS2 = {"C040-D1": "Other explicit line\nk/c/o T2DM x 2 years, on diet control\nTab. Metformin 500 mg"}
+EARLY = fnd("Q_DIABETES", "diabetes", "explicit", "Other explicit line", "C040-D1")   # collapse keeps this (position)
+
+
+def test_tier_rule_matches_any_top_tier_finding():
+    rows = [res("C040", "likely_non_disclosure", [DM, EARLY])]
+    new = compute(rows, SPECS, TEXTS2)
+    old = compute(rows, SPECS, TEXTS2, rule="collapsed")
+    assert new["match_rule"] == "tier" and new["finding_recall"]["value"] == 1.0
+    assert new["finding_precision"] == {"n": 1, "d": 1, "value": 1.0}     # still one predicted per question
+    assert old["finding_recall"]["value"] == 0.0 and old["finding_precision"]["value"] == 0.0
+
+
+def test_tier_rule_ignores_lower_tiers_and_dropped():
+    implied = fnd("Q_DIABETES", "diabetes", "implied", "k/c/o T2DM x 2 years, on diet control", "C040-D1", amb="high")
+    dropped = fnd("Q_DIABETES", "diabetes", "explicit", "k/c/o T2DM x 2 years, on diet control", "C040-D1",
+                  dropped="unverified")
+    m = compute([res("C040", "likely_non_disclosure", [EARLY, implied, dropped])], SPECS, TEXTS2)
+    assert m["finding_recall"]["value"] == 0.0
+
+
+def test_unknown_rule_is_an_error():
+    import pytest
+    with pytest.raises(ValueError):
+        compute([res("C040", "clear")], SPECS, TEXTS2, rule="loose")

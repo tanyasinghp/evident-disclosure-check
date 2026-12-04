@@ -52,3 +52,12 @@ All data is synthetic. Not medical advice.
   test checks that no drug alias and no lab band boundary appears in the system message). Output schema
   `LLMCaseOutput` (findings before verdict), appended to the system message with descriptions stripped.
   At most one revision in M5 (Decision 80).
+- **llm-only-v2** (2026-12-04), from dev run `runs/m5_dev_llm_only_20261204-125002` (v1, k=5). The one allowed
+  revision (approved at the M5 checkpoint); the prompt is frozen after this, no v3.
+  - numeric: a normal or borderline value is not a finding, and a lab's printed flag ("H", "L", "*") is not a
+    finding by itself. Under v1, normal and borderline values flagged by the lab were cited as numeric
+    findings in clear cases (19/25 clear case-runs flagged likely).
+  - New "How to decide" section: go through each question answered "no" one at a time; then decide the
+    verdict from the findings; before answering, check the verdict against its own findings. Under v1 the
+    verdict disagreed with §6.3 applied to its own verified findings in 27/75 runs.
+  - No dev case, drug name or threshold is named (tests check drug aliases, lab band boundaries and case ids).

@@ -11,12 +11,16 @@ from collections import defaultdict
 
 from rapidfuzz import fuzz
 
-from evident.compare import collapse
+from evident.compare import collapse, strength_rank
 from evident.models import CaseResult, Finding
 from evident.specs import CaseSpec, ExpectedFinding
 from evident.verify import _normalise
 
 MATCH = 80.0   # §8.2 finding match rule
+# Decision 86: "tier" (default from M6) — the expected anchor is matched if ANY active finding in the top
+# strength tier for its question scores >= 80; precision still counts one predicted finding per question.
+# "collapsed" — the M5 rule: only the single finding collapse keeps is compared with the anchor.
+MATCH_RULES = ("tier", "collapsed")
 VERDICTS = ["clear", "refer", "likely_non_disclosure"]
 
 
@@ -27,10 +31,13 @@ def match_score(p: Finding, e: ExpectedFinding) -> float:
     return max(fuzz.partial_ratio(_normalise(s.quote), _normalise(e.anchor_text)) for s in p.evidence)
 
 
-def match(predicted: list[Finding], expected: list[ExpectedFinding]) -> list[tuple[int, int, float]]:
-    """Greedy one-to-one by score; pairs (pred_idx, exp_idx, score) with score >= 80."""
-    pairs = sorted(((match_score(p, e), i, j) for i, p in enumerate(predicted) for j, e in enumerate(expected)),
-                   reverse=True)
+def match(predicted: list[Finding], expected: list[ExpectedFinding],
+          groups: list[list[Finding]] | None = None) -> list[tuple[int, int, float]]:
+    """Greedy one-to-one by score; pairs (pred_idx, exp_idx, score) with score >= 80. With `groups`, predicted
+    finding i scores as the best of groups[i] (its question's top-tier findings; Decision 86)."""
+    groups = groups or [[p] for p in predicted]
+    pairs = sorted(((max(match_score(g, e) for g in groups[i]), i, j)
+                    for i in range(len(predicted)) for j, e in enumerate(expected)), reverse=True)
     used_p, used_e, out = set(), set(), []
     for s, i, j in pairs:
         if s < MATCH or i in used_p or j in used_e:
@@ -41,9 +48,19 @@ def match(predicted: list[Finding], expected: list[ExpectedFinding]) -> list[tup
     return out
 
 
-def case_findings(r: CaseResult, spec: CaseSpec, doc_texts: dict[str, str]) -> dict:
+def top_tier(kept: Finding, findings: list[Finding]) -> list[Finding]:
+    """Active findings for the kept finding's question in the same strength tier (kept first)."""
+    same = [f for f in findings if f.dropped_reason is None and f.question_id == kept.question_id
+            and strength_rank(f) == strength_rank(kept) and f is not kept]
+    return [kept, *same]
+
+
+def case_findings(r: CaseResult, spec: CaseSpec, doc_texts: dict[str, str], rule: str = "tier") -> dict:
+    if rule not in MATCH_RULES:
+        raise ValueError(f"unknown match rule {rule!r}")
     kept, n_collapsed = collapse(r.findings, doc_texts)
-    pairs = match(kept, spec.expected.findings)
+    groups = [top_tier(p, r.findings) for p in kept] if rule == "tier" else None
+    pairs = match(kept, spec.expected.findings, groups)
     mp, me = {i for i, _, _ in pairs}, {j for _, j, _ in pairs}
     return {"predicted": len(kept), "expected": len(spec.expected.findings), "matched": len(pairs),
             "collapsed_away": n_collapsed,
@@ -59,7 +76,8 @@ def span_counts(r: CaseResult) -> tuple[int, int]:
     return sum(spans), len(spans)
 
 
-def compute(results: list[CaseResult], specs: dict[str, CaseSpec], doc_texts: dict[str, str]) -> dict:
+def compute(results: list[CaseResult], specs: dict[str, CaseSpec], doc_texts: dict[str, str],
+            rule: str = "tier") -> dict:
     runs = sorted({r.run_idx for r in results})
     cases = sorted({r.case_id for r in results})
     by_case: dict[str, list[CaseResult]] = defaultdict(list)
@@ -73,7 +91,7 @@ def compute(results: list[CaseResult], specs: dict[str, CaseSpec], doc_texts: di
     for r in results:
         confusion[exp[r.case_id]][r.verdict] += 1
 
-    fx = {(r.run_idx, r.case_id): case_findings(r, specs[r.case_id], doc_texts) for r in results}
+    fx = {(r.run_idx, r.case_id): case_findings(r, specs[r.case_id], doc_texts, rule) for r in results}
     spans_ok = sum(span_counts(r)[0] for r in results)
     spans_all = sum(span_counts(r)[1] for r in results)
     all_f = [f for r in results for f in r.findings]
@@ -84,7 +102,7 @@ def compute(results: list[CaseResult], specs: dict[str, CaseSpec], doc_texts: di
     likely_runs = [r for r in results if exp[r.case_id] == "likely_non_disclosure"]
     clear_runs = [r for r in results if exp[r.case_id] == "clear"]
     return {
-        "runs": len(runs), "cases": len(cases), "case_runs": len(results),
+        "match_rule": rule, "runs": len(runs), "cases": len(cases), "case_runs": len(results),
         "verdict_accuracy": _ratio(sum(r.verdict == exp[r.case_id] for r in results), len(results)),
         "verdict_accuracy_per_run": acc_per_run,
         "verdict_accuracy_mean": _mean(acc_per_run), "verdict_accuracy_std": _std(acc_per_run),

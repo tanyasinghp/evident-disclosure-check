@@ -2,7 +2,9 @@
 
   python eval/m5_report.py [RUN_DIR ...]
 
-Every number is read from metrics.json / results.jsonl of a saved run; nothing is written by hand.
+Every number is computed from results.jsonl of a saved run with the current eval.metrics code (both the
+"tier" match rule, Decision 86, and the M5 "collapsed" rule); nothing is written by hand. The metrics.json
+saved inside each M5 run was computed at run time under the "collapsed" rule.
 All data is synthetic. Not medical advice.
 """
 
@@ -14,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from eval.extraction_metrics import compute as extraction_compute  # noqa: E402
-from eval.metrics import TARGETS, target_met, target_value  # noqa: E402
+from eval.metrics import TARGETS, compute, target_met, target_value  # noqa: E402
 from evident.decide import policy_verdict  # noqa: E402
 from evident.models import CaseResult  # noqa: E402
 from evident.specs import load_all_specs  # noqa: E402
@@ -33,11 +35,22 @@ def latest_runs() -> dict[str, Path]:
     return out
 
 
-def load(run_dir: Path) -> tuple[dict, dict, list[dict]]:
+def load(run_dir: Path, specs: dict, texts: dict[str, str]) -> tuple[dict, dict, list[dict], dict]:
+    """(meta, metrics under the tier rule, rows, metrics under the old collapsed rule)."""
     meta = json.loads((run_dir / "meta.json").read_text())
-    metrics = json.loads((run_dir / "metrics.json").read_text())
     rows = [json.loads(x) for x in (run_dir / "results.jsonl").read_text().splitlines()]
-    return meta, metrics, rows
+    results = [CaseResult.model_validate(r["result"]) for r in rows]
+    used = {c: specs[c] for c in {r.case_id for r in results}}
+    return meta, compute(results, used, texts, "tier"), rows, compute(results, used, texts, "collapsed")
+
+
+def rule_comparison(runs: dict) -> list[str]:
+    out = ["| System | Rule | Finding recall | Finding precision |", "|---|---|---|---|"]
+    for s in SYSTEMS:
+        if s in runs:
+            for label, m in (("collapsed (M5, old)", runs[s][3]), ("tier (Decision 86, new)", runs[s][1])):
+                out.append(f"| {s} | {label} | {fmt(m['finding_recall'])} | {fmt(m['finding_precision'])} |")
+    return out
 
 
 def fmt(r: dict | None) -> str:
@@ -62,8 +75,8 @@ def headline(runs: dict) -> list[str]:
         ("Refer rate", lambda m, _: fmt(m["refer_rate"])),
         ("Consistency across seeds", lambda m, _: fmt(m["consistency_across_seeds"]) if m["runs"] > 1
          else "n/a (deterministic, 1 run)"),
-        ("Finding recall (collapsed)", lambda m, _: fmt(m["finding_recall"])),
-        ("Finding precision (collapsed)", lambda m, _: fmt(m["finding_precision"])),
+        ("Finding recall (tier rule)", lambda m, _: fmt(m["finding_recall"])),
+        ("Finding precision (tier rule)", lambda m, _: fmt(m["finding_precision"])),
         ("Findings collapsed away", lambda m, _: str(m["collapsed_away"])),
         ("Evidence faithfulness (before drops)", lambda m, _: fmt(m["evidence_faithfulness"])),
         ("Dropped findings by reason", lambda m, _: ", ".join(f"{k} {v}" for k, v in m["dropped"].items()) or "none"),
@@ -157,10 +170,10 @@ def llm_self_consistency(rows: list[dict]) -> tuple[int, int, list[str]]:
 
 
 def write(runs_in: dict[str, Path]) -> Path:
-    runs = {s: load(d) for s, d in runs_in.items()}
     specs = {s.case_id: s for s in load_all_specs()}
     texts = {k: v["text"] for k, v in json.loads((ROOT / "runs" / "extract_dev_20261201-233900" / "ingest.json")
                                                   .read_text()).items()}
+    runs = {s: load(d, specs, texts) for s, d in runs_in.items()}
     L = ["# M5 dev results: hybrid, rules_only, llm_only", "",
          "All data is synthetic. Not medical advice. Dev split only (15 cases); the test split has not been run.", "",
          "## Runs", ""]
@@ -174,18 +187,22 @@ def write(runs_in: dict[str, Path]) -> Path:
           "dev score shows fit to these templates, not generalisation. The test split (M6) is the real check for "
           "rules_only and hybrid.",
           "- Hybrid replays the M4 extraction run (extract-v5, frozen); no LLM call was made in M5 for hybrid.",
-          "- Findings are collapsed to one per question before matching (§8.2). When two findings of the same "
-          "strength exist for a question, the fixed tie-break (doc_id, quote position) can keep one that is not "
-          "the labelled anchor; this shows as one missed plus one extra finding even when both are correct evidence.",
+          "- Findings are collapsed to one per question before matching (§8.2). Under the M5 rule (collapsed) only "
+          "the kept finding was compared with the anchor, so a correct same-strength finding could count as one miss "
+          "plus one extra. The tier rule (Decision 86) matches the anchor against every top-tier finding for the "
+          "question; both are shown below.",
           "- llm_only verdicts are used as given. Its findings are filtered and verified only for finding metrics.",
-          "- One extra llm_only plumbing check (C001, seed 42, k=1) is saved separately and not counted here."]
-    L += ["", "## Headline (dev)", ""] + headline(runs)
+          "- One llm_only plumbing check (runs/m5_dev_llm_only_20261204-124948: C001, seed 42, k=1, llm-only-v1) is "
+          "kept in git, labelled, and not counted here."]
+    L += ["", "## Headline (dev; findings matched with the tier rule, Decision 86)", ""] + headline(runs)
+    L += ["", "## Finding match rule: old vs new (same saved runs, no reruns)", ""] + rule_comparison(runs)
     if "hybrid" in runs:
-        L += ["", "## Hybrid targets", ""] + targets(runs["hybrid"][1])
+        L += ["", "## Hybrid targets (Decision 80, judged under the collapsed rule it was set with)", ""]
+        L += targets(runs["hybrid"][3])
     for s in runs:
         m = runs[s][1]
         L += ["", f"## {s}", "", "### Confusion matrix (all case-runs)", ""] + confusion(m)
-        L += ["", "### Every miss (verdict or finding)", ""] + misses(m)
+        L += ["", "### Every miss (verdict, or finding under the tier rule)", ""] + misses(m)
         L += ["", "### Accuracy by bucket", "", "| Bucket | Accuracy |", "|---|---|"]
         L += [f"| {k} | {fmt(v)} |" for k, v in m["slices"]["bucket"].items()]
         L += ["", "### Risk notes", ""] + risk_notes(m)

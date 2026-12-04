@@ -92,9 +92,13 @@ def test_prompt_has_no_drug_map_and_no_thresholds():
 
 
 def test_prompt_version():
-    assert lo.prompt_version() == "llm-only-v1" and len(lo.prompt_sha256()) == 64
+    assert lo.prompt_version() == "llm-only-v2" and len(lo.prompt_sha256()) == 64
 
 
 @pytest.mark.parametrize("q", ["Q_DIABETES", "Q_HTN", "Q_LIPIDS", "Q_THYROID", "Q_LIVER", "Q_MEDS", "Q_HOSP", "Q_TOBACCO"])
 def test_prompt_lists_every_question(q):
     assert f"- {q}:" in lo.prompt_text()
+
+
+def test_prompt_names_no_case():
+    assert not re.search(r"\bC\d{3}\b", lo.system_message())
