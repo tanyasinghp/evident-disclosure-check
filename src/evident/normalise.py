@@ -420,10 +420,16 @@ def line_in_document(quote: str, doc_text: str) -> str:
 def window_flags(question: str, kind: str, evidence_date: date | None, proposal_date: date,
                  k: Knowledge) -> tuple[bool, bool]:
     """(stale, outside_window) for evidence of this kind on this question. Undated evidence is neither."""
+    return window_for(question, STRENGTH_BY_KIND[kind], evidence_date, proposal_date, k)
+
+
+def window_for(question: str, strength: str, evidence_date: date | None, proposal_date: date,
+               k: Knowledge) -> tuple[bool, bool]:
+    """(stale, outside_window) for evidence of this strength on this question (§6.5)."""
     q = k.questions[question]
     if q.lookback is None or evidence_date is None:
         return False, False
-    w = getattr(q.lookback, STRENGTH_BY_KIND[kind])
+    w = getattr(q.lookback, strength)
     if w.window_days is None or (proposal_date - evidence_date).days <= w.window_days:
         return False, False
     return w.outside == "stale", w.outside == "ignore"
@@ -448,6 +454,7 @@ def normalise_fact(f: ExtractedFact, ctx: Context) -> NormalisedFact:
     implies: list[str] = []
     present = f.assertion == "present"
     question: str | None = None
+    strength = STRENGTH_BY_KIND[f.kind]   # picks the look-back window; explicit for a stated indication
 
     if f.kind == "lab":
         r = normalise_lab(f, k)
@@ -478,6 +485,13 @@ def normalise_fact(f: ExtractedFact, ctx: Context) -> NormalisedFact:
                 notes.append(ind_note)
             keys = indication_keys(ind, k) if ind else []
             fields["indication_conditions"] = keys
+            # §6.1: a written indication naming a form condition is explicit evidence for it, whether or
+            # not the drug is in the map ("Tab. Foo 10 mg for HTN"). M5 fix: unmapped drugs implied nothing.
+            stated = [c for c in keys if c != "other"]
+            if stated and present:
+                implies += stated
+                question = QUESTION_FOR_CONDITION[stated[0]]
+                strength = "explicit"
             if drug_key and k.drugs[drug_key].condition and present:
                 mapped = k.drugs[drug_key].condition
                 if keys and mapped not in keys:
@@ -486,7 +500,7 @@ def normalise_fact(f: ExtractedFact, ctx: Context) -> NormalisedFact:
                     if ind and not keys:
                         notes.append(f"unrecognised indication {ind!r}; drug map stands")
                     implies.append(mapped)
-                    question = QUESTION_FOR_CONDITION[mapped]
+                    question = question or QUESTION_FOR_CONDITION[mapped]
         else:  # advice: §6.1 / Decision 19 (see advice_implies)
             cond, why = advice_implies(f, line, drug_key, k)
             if why:
@@ -530,7 +544,7 @@ def normalise_fact(f: ExtractedFact, ctx: Context) -> NormalisedFact:
         evidence_date = parse_date(f.date)
     stale = outside = False
     if question and question != "Q_MEDS":
-        stale, outside = window_flags(question, f.kind, evidence_date, ctx.proposal_date, k)
+        stale, outside = window_for(question, strength, evidence_date, ctx.proposal_date, k)
 
     return NormalisedFact(**(f.model_dump() | fields), implies_conditions=list(dict.fromkeys(implies)),
                           stale=stale, outside_window=outside, evidence_date=evidence_date, notes=notes)

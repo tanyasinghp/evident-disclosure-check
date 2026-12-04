@@ -259,6 +259,48 @@ def test_unmapped_drug_implies_no_condition():
     assert f.implies_conditions == [] and f.drug_ambiguity is None and f.regular is False
 
 
+# M5 fix: a written indication naming a form condition is explicit (§6.1), even for a drug not in the map.
+
+def test_unmapped_drug_with_written_indication_implies_the_stated_condition():
+    line = "Tab. Foo 10 mg OD for HTN x 30 days"
+    f = normalise_fact(med(line, "Foo"), ctx(line))
+    assert f.indication_conditions == ["hypertension"] and f.drug_ambiguity is None
+    assert f.implies_conditions == ["hypertension", "regular_medication"]
+
+
+def test_unmapped_drug_with_extracted_indication_in_line():
+    line = "Tab. Foo 10 mg — for sugar, 1 BD x 3 months"
+    f = normalise_fact(med(line, "Foo", indication="sugar"), ctx(line))
+    assert "diabetes" in f.implies_conditions
+
+
+def test_unmapped_drug_with_other_indication_implies_nothing():
+    line = "Tab. Foo 10 mg for PCOS"
+    assert normalise_fact(med(line, "Foo"), ctx(line)).implies_conditions == []
+
+
+@pytest.mark.parametrize("assertion", ["suspected", "negated", "family_history"])
+def test_unmapped_drug_indication_needs_present_assertion(assertion):
+    line = "Tab. Foo 10 mg for HTN"
+    f = normalise_fact(fact("medication", "Foo", line, assertion=assertion), ctx(line))
+    assert f.implies_conditions == []
+
+
+def test_stated_indication_uses_the_explicit_window():
+    """Explicit evidence for Q_HTN never goes stale; a mapped drug alone (implied) is stale after 2 years."""
+    old = date(2023, 6, 1)
+    stated = normalise_fact(med("Tab. Foo 10 mg OD for HTN", "Foo"), ctx("Tab. Foo 10 mg OD for HTN", doc_date=old))
+    mapped = normalise_fact(med("Tab. Telmisartan 40 mg OD"), ctx("Tab. Telmisartan 40 mg OD", doc_date=old))
+    assert "hypertension" in stated.implies_conditions and stated.stale is False
+    assert "hypertension" in mapped.implies_conditions and mapped.stale is True
+
+
+def test_mapped_drug_with_matching_indication_still_implies_once():
+    line = "Tab. Losartan 50 mg OD for BP, continue"
+    f = normalise_fact(med(line, "Losartan"), ctx(line))
+    assert f.implies_conditions.count("hypertension") == 1 and f.drug_ambiguity == "low"
+
+
 def test_negated_medication_implies_nothing():
     f = normalise_fact(fact("medication", "Telmisartan", "Not on Tab. Telmisartan 40 mg OD, continue",
                             assertion="negated"), ctx())

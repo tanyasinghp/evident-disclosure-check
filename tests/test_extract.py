@@ -213,13 +213,20 @@ def test_transport_failure_marks_the_document_failed(monkeypatch):
 
 # --- pipeline boundary -------------------------------------------------------------------------------------
 
-@pytest.mark.parametrize("module", ["ingest", "extract", "normalise"])
-def test_pipeline_stage_never_imports_specs(module):
-    src = (Path(ex.__file__).parent / f"{module}.py").read_text()
+SRC = Path(ex.__file__).parent
+PIPELINE_FILES = [SRC / f"{m}.py" for m in ("ingest", "extract", "normalise", "compare", "verify", "decide",
+                                            "pipeline")] + [SRC.parents[1] / "baselines" / f"{m}.py"
+                                                           for m in ("rules_only", "llm_only")]
+
+
+@pytest.mark.parametrize("path", PIPELINE_FILES, ids=lambda p: p.stem)
+def test_pipeline_stage_never_imports_specs(path):
+    """Systems see only the proposal form and documents: no specs, labels, renderer or eval code (M4, M5)."""
     imported = set()
-    for node in ast.walk(ast.parse(src)):
+    for node in ast.walk(ast.parse(path.read_text())):
         if isinstance(node, ast.ImportFrom) and node.module:
             imported.add(node.module)
         elif isinstance(node, ast.Import):
             imported |= {a.name for a in node.names}
-    assert not imported & {"evident.specs", "evident.case_input", "evident.render"}, imported
+    banned = {"evident.specs", "evident.case_input", "evident.render"}
+    assert not imported & banned and not any(m == "eval" or m.startswith("eval.") for m in imported), imported

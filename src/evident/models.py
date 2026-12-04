@@ -153,7 +153,8 @@ class Finding(BaseModel):
     strength: Strength        # set in code (§6.1) for rules_only/hybrid
     evidence: list[SourceSpan]
     reasoning: str
-    verified: bool = False
+    verified: bool = False    # every evidence span found in its cited document (strict; M5 A2)
+    span_verified: list[bool] = []   # per evidence span, aligned with `evidence`; set by verify
     stale: bool = False
     drug_ambiguity: Ambiguity | None = None   # implied findings only
     dropped_reason: Literal["declared_yes", "not_declared", "unverified"] | None = None
@@ -175,6 +176,9 @@ class CaseResult(BaseModel):
     # Includes "unreadable document" whenever unreadable_documents is non-empty. §6.0 sets a floor of
     # refer, not a ceiling: clear -> refer; refer and likely_non_disclosure are unchanged.
     verdict_reason: str | None = None
+    # Documents whose extraction failed (hybrid), or every document when the llm_only reply failed the
+    # schema. Same floor as unreadable: clear -> refer; reason "extraction failed" / "model output failed".
+    failed_documents: list[str] = []
     latency_ms: int
     prompt_tokens: int | None = None
     completion_tokens: int | None = None
