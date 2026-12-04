@@ -1,0 +1,940 @@
+{
+  "rules_only": {
+    "match_rule": "tier",
+    "runs": 1,
+    "cases": 3,
+    "case_runs": 3,
+    "verdict_accuracy": {
+      "n": 3,
+      "d": 3,
+      "value": 1.0
+    },
+    "verdict_accuracy_per_run": [
+      1.0
+    ],
+    "verdict_accuracy_mean": 1.0,
+    "verdict_accuracy_std": null,
+    "confusion": {
+      "clear": {
+        "clear": 1,
+        "refer": 0,
+        "likely_non_disclosure": 0
+      },
+      "refer": {
+        "clear": 0,
+        "refer": 1,
+        "likely_non_disclosure": 0
+      },
+      "likely_non_disclosure": {
+        "clear": 0,
+        "refer": 0,
+        "likely_non_disclosure": 1
+      }
+    },
+    "dangerous_misses": {
+      "n": 0,
+      "d": 1,
+      "value": 0.0
+    },
+    "false_flags": {
+      "n": 0,
+      "d": 1,
+      "value": 0.0
+    },
+    "refer_rate": {
+      "n": 1,
+      "d": 3,
+      "value": 0.3333
+    },
+    "consistency_across_seeds": {
+      "n": 3,
+      "d": 3,
+      "value": 1.0
+    },
+    "finding_recall": {
+      "n": 3,
+      "d": 3,
+      "value": 1.0
+    },
+    "finding_precision": {
+      "n": 3,
+      "d": 3,
+      "value": 1.0
+    },
+    "collapsed_away": 2,
+    "evidence_faithfulness": {
+      "n": 5,
+      "d": 5,
+      "value": 1.0
+    },
+    "dropped": {},
+    "unverified_with_a_passing_span": 0,
+    "case_runs_with_failures": 0,
+    "failed_documents": 0,
+    "unreadable_case_runs": 0,
+    "latency_ms_p50": 14,
+    "latency_ms_p95": 480,
+    "tokens_mean": null,
+    "per_case": [
+      {
+        "case_id": "C001",
+        "expected": "clear",
+        "bucket": "clean",
+        "tags": [
+          "looks_suspicious",
+          "borderline_value",
+          "lab_flag_high",
+          "risk_note"
+        ],
+        "verdicts": [
+          "clear"
+        ],
+        "reasons": [
+          "no active finding"
+        ],
+        "risk_notes": [
+          [
+            "Fasting Blood Sugar 108 H mg/dL — impaired fasting glucose range (100–125 mg/dL)"
+          ]
+        ],
+        "expected_risk_notes": [
+          "fasting_glucose"
+        ],
+        "failed_documents": [
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C010",
+        "expected": "refer",
+        "bucket": "noisy",
+        "tags": [
+          "noisy",
+          "scan",
+          "handwritten_style",
+          "lifestyle_advice_not_explicit",
+          "decision_19"
+        ],
+        "verdicts": [
+          "refer"
+        ],
+        "reasons": [
+          "numeric Q_HTN"
+        ],
+        "risk_notes": [
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C043",
+        "expected": "likely_non_disclosure",
+        "bucket": "explicit_gap",
+        "tags": [
+          "explicit",
+          "impression_wording",
+          "new_diagnosis_during_admission",
+          "discharge_summary",
+          "hospitalisation",
+          "two_gaps"
+        ],
+        "verdicts": [
+          "likely_non_disclosure"
+        ],
+        "reasons": [
+          "implied (low ambiguity) Q_DIABETES; explicit Q_HOSP; explicit Q_DIABETES; explicit Q_DIABETES"
+        ],
+        "risk_notes": [
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 2,
+            "expected": 2,
+            "matched": 2,
+            "collapsed_away": 2,
+            "missed": [],
+            "extra": []
+          }
+        ]
+      }
+    ],
+    "slices": {
+      "bucket": {
+        "clean": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "explicit_gap": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "noisy": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        }
+      },
+      "tag": {
+        "borderline_value": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "decision_19": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "discharge_summary": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "explicit": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "handwritten_style": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "hospitalisation": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "impression_wording": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "lab_flag_high": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "lifestyle_advice_not_explicit": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "looks_suspicious": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "new_diagnosis_during_admission": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "noisy": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "risk_note": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "scan": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "two_gaps": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        }
+      }
+    }
+  },
+  "hybrid": {
+    "match_rule": "tier",
+    "runs": 2,
+    "cases": 3,
+    "case_runs": 6,
+    "verdict_accuracy": {
+      "n": 6,
+      "d": 6,
+      "value": 1.0
+    },
+    "verdict_accuracy_per_run": [
+      1.0,
+      1.0
+    ],
+    "verdict_accuracy_mean": 1.0,
+    "verdict_accuracy_std": 0.0,
+    "confusion": {
+      "clear": {
+        "clear": 2,
+        "refer": 0,
+        "likely_non_disclosure": 0
+      },
+      "refer": {
+        "clear": 0,
+        "refer": 2,
+        "likely_non_disclosure": 0
+      },
+      "likely_non_disclosure": {
+        "clear": 0,
+        "refer": 0,
+        "likely_non_disclosure": 2
+      }
+    },
+    "dangerous_misses": {
+      "n": 0,
+      "d": 2,
+      "value": 0.0
+    },
+    "false_flags": {
+      "n": 0,
+      "d": 2,
+      "value": 0.0
+    },
+    "refer_rate": {
+      "n": 2,
+      "d": 6,
+      "value": 0.3333
+    },
+    "consistency_across_seeds": {
+      "n": 3,
+      "d": 3,
+      "value": 1.0
+    },
+    "finding_recall": {
+      "n": 4,
+      "d": 6,
+      "value": 0.6667
+    },
+    "finding_precision": {
+      "n": 4,
+      "d": 4,
+      "value": 1.0
+    },
+    "collapsed_away": 2,
+    "evidence_faithfulness": {
+      "n": 6,
+      "d": 6,
+      "value": 1.0
+    },
+    "dropped": {},
+    "unverified_with_a_passing_span": 0,
+    "case_runs_with_failures": 0,
+    "failed_documents": 0,
+    "unreadable_case_runs": 0,
+    "latency_ms_p50": 12845,
+    "latency_ms_p95": 23292,
+    "tokens_mean": 2286.5,
+    "per_case": [
+      {
+        "case_id": "C001",
+        "expected": "clear",
+        "bucket": "clean",
+        "tags": [
+          "looks_suspicious",
+          "borderline_value",
+          "lab_flag_high",
+          "risk_note"
+        ],
+        "verdicts": [
+          "clear",
+          "clear"
+        ],
+        "reasons": [
+          "no active finding",
+          "no active finding"
+        ],
+        "risk_notes": [
+          [
+            "Fasting Blood Sugar 108 H mg/dL — impaired fasting glucose range (100–125 mg/dL)"
+          ],
+          [
+            "Fasting Blood Sugar 108 H mg/dL — impaired fasting glucose range (100–125 mg/dL)"
+          ]
+        ],
+        "expected_risk_notes": [
+          "fasting_glucose"
+        ],
+        "failed_documents": [
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C010",
+        "expected": "refer",
+        "bucket": "noisy",
+        "tags": [
+          "noisy",
+          "scan",
+          "handwritten_style",
+          "lifestyle_advice_not_explicit",
+          "decision_19"
+        ],
+        "verdicts": [
+          "refer",
+          "refer"
+        ],
+        "reasons": [
+          "numeric Q_HTN",
+          "numeric Q_HTN"
+        ],
+        "risk_notes": [
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C043",
+        "expected": "likely_non_disclosure",
+        "bucket": "explicit_gap",
+        "tags": [
+          "explicit",
+          "impression_wording",
+          "new_diagnosis_during_admission",
+          "discharge_summary",
+          "hospitalisation",
+          "two_gaps"
+        ],
+        "verdicts": [
+          "likely_non_disclosure",
+          "likely_non_disclosure"
+        ],
+        "reasons": [
+          "explicit Q_DIABETES; implied (low ambiguity) Q_DIABETES",
+          "explicit Q_DIABETES; implied (low ambiguity) Q_DIABETES"
+        ],
+        "risk_notes": [
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 1,
+            "collapsed_away": 1,
+            "missed": [
+              "Q_HOSP explicit: Admitted on 08-Dec-2025"
+            ],
+            "extra": []
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 1,
+            "collapsed_away": 1,
+            "missed": [
+              "Q_HOSP explicit: Admitted on 08-Dec-2025"
+            ],
+            "extra": []
+          }
+        ]
+      }
+    ],
+    "slices": {
+      "bucket": {
+        "clean": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "explicit_gap": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "noisy": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        }
+      },
+      "tag": {
+        "borderline_value": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "decision_19": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "discharge_summary": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "explicit": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "handwritten_style": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "hospitalisation": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "impression_wording": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "lab_flag_high": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "lifestyle_advice_not_explicit": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "looks_suspicious": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "new_diagnosis_during_admission": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "noisy": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "risk_note": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "scan": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "two_gaps": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        }
+      }
+    }
+  },
+  "llm_only": {
+    "match_rule": "tier",
+    "runs": 2,
+    "cases": 3,
+    "case_runs": 6,
+    "verdict_accuracy": {
+      "n": 2,
+      "d": 6,
+      "value": 0.3333
+    },
+    "verdict_accuracy_per_run": [
+      0.3333,
+      0.3333
+    ],
+    "verdict_accuracy_mean": 0.3333,
+    "verdict_accuracy_std": 0.0,
+    "confusion": {
+      "clear": {
+        "clear": 0,
+        "refer": 0,
+        "likely_non_disclosure": 2
+      },
+      "refer": {
+        "clear": 0,
+        "refer": 0,
+        "likely_non_disclosure": 2
+      },
+      "likely_non_disclosure": {
+        "clear": 0,
+        "refer": 0,
+        "likely_non_disclosure": 2
+      }
+    },
+    "dangerous_misses": {
+      "n": 0,
+      "d": 2,
+      "value": 0.0
+    },
+    "false_flags": {
+      "n": 2,
+      "d": 2,
+      "value": 1.0
+    },
+    "refer_rate": {
+      "n": 0,
+      "d": 6,
+      "value": 0.0
+    },
+    "consistency_across_seeds": {
+      "n": 3,
+      "d": 3,
+      "value": 1.0
+    },
+    "finding_recall": {
+      "n": 4,
+      "d": 6,
+      "value": 0.6667
+    },
+    "finding_precision": {
+      "n": 4,
+      "d": 6,
+      "value": 0.6667
+    },
+    "collapsed_away": 0,
+    "evidence_faithfulness": {
+      "n": 6,
+      "d": 6,
+      "value": 1.0
+    },
+    "dropped": {},
+    "unverified_with_a_passing_span": 0,
+    "case_runs_with_failures": 0,
+    "failed_documents": 0,
+    "unreadable_case_runs": 0,
+    "latency_ms_p50": 5514,
+    "latency_ms_p95": 8753,
+    "tokens_mean": 1946.3,
+    "per_case": [
+      {
+        "case_id": "C001",
+        "expected": "clear",
+        "bucket": "clean",
+        "tags": [
+          "looks_suspicious",
+          "borderline_value",
+          "lab_flag_high",
+          "risk_note"
+        ],
+        "verdicts": [
+          "likely_non_disclosure",
+          "likely_non_disclosure"
+        ],
+        "reasons": [
+          "model verdict, used as given",
+          "model verdict, used as given"
+        ],
+        "risk_notes": [
+          [],
+          []
+        ],
+        "expected_risk_notes": [
+          "fasting_glucose"
+        ],
+        "failed_documents": [
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": [
+              "Q_DIABETES numeric: Fasting Blood Sugar (FBS) 108 H mg/dL 70 - 100"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": [
+              "Q_DIABETES numeric: Fasting Blood Sugar (FBS) 108 H mg/dL 70 - 100"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C010",
+        "expected": "refer",
+        "bucket": "noisy",
+        "tags": [
+          "noisy",
+          "scan",
+          "handwritten_style",
+          "lifestyle_advice_not_explicit",
+          "decision_19"
+        ],
+        "verdicts": [
+          "likely_non_disclosure",
+          "likely_non_disclosure"
+        ],
+        "reasons": [
+          "model verdict, used as given",
+          "model verdict, used as given"
+        ],
+        "risk_notes": [
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C043",
+        "expected": "likely_non_disclosure",
+        "bucket": "explicit_gap",
+        "tags": [
+          "explicit",
+          "impression_wording",
+          "new_diagnosis_during_admission",
+          "discharge_summary",
+          "hospitalisation",
+          "two_gaps"
+        ],
+        "verdicts": [
+          "likely_non_disclosure",
+          "likely_non_disclosure"
+        ],
+        "reasons": [
+          "model verdict, used as given",
+          "model verdict, used as given"
+        ],
+        "risk_notes": [
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HOSP explicit: Admitted on 08-Dec-2025"
+            ],
+            "extra": []
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HOSP explicit: Admitted on 08-Dec-2025"
+            ],
+            "extra": []
+          }
+        ]
+      }
+    ],
+    "slices": {
+      "bucket": {
+        "clean": {
+          "n": 0,
+          "d": 2,
+          "value": 0.0
+        },
+        "explicit_gap": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "noisy": {
+          "n": 0,
+          "d": 2,
+          "value": 0.0
+        }
+      },
+      "tag": {
+        "borderline_value": {
+          "n": 0,
+          "d": 2,
+          "value": 0.0
+        },
+        "decision_19": {
+          "n": 0,
+          "d": 2,
+          "value": 0.0
+        },
+        "discharge_summary": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "explicit": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "handwritten_style": {
+          "n": 0,
+          "d": 2,
+          "value": 0.0
+        },
+        "hospitalisation": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "impression_wording": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "lab_flag_high": {
+          "n": 0,
+          "d": 2,
+          "value": 0.0
+        },
+        "lifestyle_advice_not_explicit": {
+          "n": 0,
+          "d": 2,
+          "value": 0.0
+        },
+        "looks_suspicious": {
+          "n": 0,
+          "d": 2,
+          "value": 0.0
+        },
+        "new_diagnosis_during_admission": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "noisy": {
+          "n": 0,
+          "d": 2,
+          "value": 0.0
+        },
+        "risk_note": {
+          "n": 0,
+          "d": 2,
+          "value": 0.0
+        },
+        "scan": {
+          "n": 0,
+          "d": 2,
+          "value": 0.0
+        },
+        "two_gaps": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        }
+      }
+    }
+  }
+}

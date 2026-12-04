@@ -1,0 +1,42 @@
+{
+ "documents": {
+  "C001-D1": {
+   "doc_id": "C001-D1",
+   "doc_type": "lab_report",
+   "text": "Bluepeak Diagnostics\nShop 3, Maple Heights, Baner Road, Pune\nPatient: Nikhil Sawant\nAge/Sex: 46 Y / M\nRef. by: SELF\nLab No.: BPD179343\nCollected: 28-Sep-2026\nReported: 28-Sep-2026\nLaboratory Report\nTest\nResult\nFlag Units\nBiological Ref. Interval\nFasting Blood Sugar (FBS)\n108\nH\nmg/dL 70 - 100\nHbA1c (Glycated Haemoglobin)\n5.6\n%\nNon-diabetic: < 5.7; Prediabetic: 5.7 - 6.4; Diabetic: >= 6.5\nMethod (HbA1c): HPLC\nResults relate only to the sample tested.\nPlease correlate clinically.\nReport verified by: Consultant Pathologist\n*** End of Report ***\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+   "ocr": false,
+   "pages": 1,
+   "alnum_min_page": 461,
+   "ocr_mean_conf": null,
+   "ocr_mean_conf_raw": null,
+   "readable": true
+  },
+  "C010-D1": {
+   "doc_id": "C010-D1",
+   "doc_type": "prescription",
+   "text": "Greenfield Medical Centre\nDr. B. Sequeira, MBBS\nReg. No. 69353\nName: Faisal Shaikh Age/Sex: 42 Y /M Date: 27-Oct-2026\nclo headache x ! week\nBP: 150/96 mmHg\nAdvised low-salt diet and daily walk for raised BP\nReview after 2 weeks with home BP readings\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays) Signature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD Page 1 of 1",
+   "ocr": true,
+   "pages": 1,
+   "alnum_min_page": 295,
+   "ocr_mean_conf": 89.94520547945206,
+   "ocr_mean_conf_raw": 92.98630136986301,
+   "readable": true
+  },
+  "C043-D1": {
+   "doc_id": "C043-D1",
+   "doc_type": "discharge_summary",
+   "text": "Lindenfield General Hospital\nDischarge Summary\nPatient: Suresh Kadam\nAge/Sex: 46 Y / M\nIP No.: IPD/725122\nConsultant: Dr. H. Qureshi, MD (Internal Medicine)\nDate of Admission: 08-Dec-2025\nDate of Discharge: 11-Dec-2025\nDiagnosis\nUrinary tract infection with hyperglycaemia\nImpression: Newly detected Type 2 Diabetes Mellitus\nHistory\nAdmitted on 08-Dec-2025 with fever, burning micturition and excessive thirst x 5 days.\nCourse in hospital\nIV antibiotics. Blood sugars controlled with insulin, then switched to oral agents.\nMedication on discharge\nTab. Metformin 500 mg — 1 BD after meals, continue\nTab. Cefixime 200 mg — 1 BD x 5 days\nAdvice on discharge\nDiabetic diet. Review in diabetes OPD after 2 weeks with FBS and PPBS.\nIn case of emergency, contact the hospital casualty department.\nSummary prepared by: Resident Medical Officer\nSignature of consultant\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+   "ocr": false,
+   "pages": 1,
+   "alnum_min_page": 743,
+   "ocr_mean_conf": null,
+   "ocr_mean_conf_raw": null,
+   "readable": true
+  }
+ },
+ "case_ms": {
+  "C001": 2,
+  "C010": 477,
+  "C043": 2
+ }
+}

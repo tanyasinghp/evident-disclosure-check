@@ -14,6 +14,8 @@ runs/*
 !runs/extract_dev_*/
 !runs/ingest_check_*/
 !runs/m5_dev_*/
+# M6 evaluation runs are kept in git (Decision 91)
+!runs/eval_*/
 data/generated/*
 !data/generated/.gitkeep
 
