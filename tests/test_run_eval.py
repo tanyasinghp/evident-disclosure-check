@@ -86,11 +86,93 @@ def test_system_hashes_cover_prompts_rules_knowledge_and_pipeline():
         assert f in files
 
 
+# --- freeze guard (Decision 92) -----------------------------------------------------------------------
+
+def manifest(tmp_path, files, commit="abc123"):
+    p = tmp_path / "m.json"
+    p.write_text(json.dumps({"tag": re_.FREEZE_TAG, "commit": commit, "files": files}))
+    return p
+
+
+class FakeGit:
+    def __init__(self, tag_commit="abc123", tag_ok=True):
+        self.tag_commit, self.tag_ok = tag_commit, tag_ok
+
+    def __call__(self, cmd, **kw):
+        class R:
+            pass
+        r = R()
+        r.returncode, r.stdout = (0, self.tag_commit + "\n") if self.tag_ok else (128, "")
+        return r
+
+
+@pytest.fixture
+def frozen(monkeypatch):
+    monkeypatch.setattr(re_, "file_hashes", lambda: {"a.py": "1", "b.md": "2"})
+    monkeypatch.setattr(re_, "dirty_paths", lambda: [])
+    monkeypatch.setattr(re_.subprocess, "run", FakeGit())
+
+
+def test_clean_frozen_tree_passes(tmp_path, frozen):
+    assert re_.freeze_problems(manifest(tmp_path, {"a.py": "1", "b.md": "2"})) == []
+
+
+def test_changed_added_or_removed_file_fails(tmp_path, frozen):
+    assert "b.md" in re_.freeze_problems(manifest(tmp_path, {"a.py": "1", "b.md": "9"}))[0]
+    assert "c.py" in re_.freeze_problems(manifest(tmp_path, {"a.py": "1", "b.md": "2", "c.py": "3"}))[0]
+
+
+def test_dirty_tree_fails(tmp_path, frozen, monkeypatch):
+    monkeypatch.setattr(re_, "dirty_paths", lambda: ["data/specs/C051.yaml"])
+    assert any("not clean" in p for p in re_.freeze_problems(manifest(tmp_path, {"a.py": "1", "b.md": "2"})))
+
+
+def test_missing_or_moved_tag_fails(tmp_path, frozen, monkeypatch):
+    m = manifest(tmp_path, {"a.py": "1", "b.md": "2"})
+    monkeypatch.setattr(re_.subprocess, "run", FakeGit(tag_ok=False))
+    assert any("missing" in p for p in re_.freeze_problems(m))
+    monkeypatch.setattr(re_.subprocess, "run", FakeGit(tag_commit="fff000"))
+    assert any("does not point" in p for p in re_.freeze_problems(m))
+
+
+def test_no_manifest_fails(tmp_path):
+    assert "no freeze manifest" in re_.freeze_problems(tmp_path / "none.json")[0]
+
+
 @pytest.mark.parametrize("split", ["test", "oot"])
-def test_only_dev_until_the_freeze(split, monkeypatch):
+def test_frozen_splits_refuse_when_the_guard_fails(split, monkeypatch):
+    monkeypatch.setattr(re_, "freeze_problems", lambda: ["working tree is not clean: ['x']"])
     monkeypatch.setattr(re_, "split_specs", lambda *a: pytest.fail("specs must not be read for a blocked split"))
-    with pytest.raises(SystemExit, match="Decision 88"):
+    with pytest.raises(SystemExit, match="Decision 92"):
         re_.main(["--split", split, "--systems", "rules_only"])
+
+
+def test_frozen_split_proceeds_when_the_guard_passes(monkeypatch):
+    monkeypatch.setattr(re_, "freeze_problems", lambda: [])
+
+    def reached(*a):
+        raise RuntimeError("guard passed; specs requested")
+    monkeypatch.setattr(re_, "split_specs", reached)
+    with pytest.raises(RuntimeError, match="guard passed"):
+        re_.main(["--split", "test", "--systems", "rules_only"])
+
+
+def test_split_is_never_taken_from_config(monkeypatch):
+    cfg = re_.load_config()
+    monkeypatch.setattr(re_, "load_config", lambda: cfg.model_copy(update={"eval": cfg.eval.model_copy(update={"split": "test"})}))
+    with pytest.raises(SystemExit, match="must stay 'dev'"):
+        re_.main(["--systems", "rules_only"])
+
+
+def test_dev_needs_no_freeze(monkeypatch):
+    monkeypatch.setattr(re_, "freeze_problems", lambda: pytest.fail("dev must not check the freeze"))
+
+    def reached(split, cases):
+        assert split == "dev"
+        raise RuntimeError("dev proceeds")
+    monkeypatch.setattr(re_, "split_specs", reached)
+    with pytest.raises(RuntimeError, match="dev proceeds"):
+        re_.main(["--systems", "rules_only"])
 
 
 def test_metrics_and_report_from_a_saved_run(tmp_path, monkeypatch):
@@ -114,3 +196,20 @@ def test_metrics_and_report_from_a_saved_run(tmp_path, monkeypatch):
               "## Slices: verdict accuracy by bucket", "## Slices: verdict accuracy by tag", "## Every failure",
               "## Raw results", "| rules_only | hybrid |"):
         assert s in text, s
+
+
+@pytest.mark.parametrize("path,yes", [("src/evident/decide.py", True), ("src/evident/knowledge/questions.yaml", True),
+                                      ("src/evident/prompts/extract.md", True), ("baselines/prompts/llm_only.md", True),
+                                      ("baselines/rules_only.py", True), ("config.yaml", True),
+                                      ("eval/run_eval.py", False), ("tests/test_decide.py", False),
+                                      ("data/specs/C051.yaml", False), ("src/evident/sub/x.py", False)])
+def test_system_path_rule(path, yes):
+    assert re_.is_system_path(path) is yes
+
+
+def test_hashes_from_git_match_the_working_tree_when_system_files_are_committed():
+    from eval.freeze import hashes_at
+    dirty = [p for p in re_.dirty_paths() if re_.is_system_path(p)]
+    if dirty:
+        pytest.skip(f"system files have uncommitted changes: {dirty}")
+    assert hashes_at("HEAD") == re_.file_hashes()

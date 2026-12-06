@@ -14,7 +14,9 @@ and reports/eval_<YYYYMMDD-HHMM>.md (eval/report.py).
 
 Hybrid runs end to end from the document files (live Ollama extraction). rules_only is deterministic and
 runs once (run 0). Run i of an LLM system uses seed `seed + i`. Latency for every system includes the
-case's ingest time. Until the freeze guard exists (Decision 88), only the dev split may run.
+case's ingest time. The split is chosen with --split only (default dev); config.yaml eval.split must stay
+"dev". test and oot runs (and resumes) are refused unless the working tree is clean and every system-file
+hash equals eval/m6_freeze_manifest.json, written at the `m6-freeze` tag (Decisions 88, 92).
 Specs are read here to build the proposal form and document list (case_input) and to score.
 All data is synthetic. Not medical advice.
 """
@@ -37,18 +39,63 @@ from evident.models import CaseResult, DocumentText  # noqa: E402
 
 SYSTEMS = ("rules_only", "hybrid", "llm_only")
 LLM_SYSTEMS = ("hybrid", "llm_only")
-ALLOWED_SPLITS = ("dev",)   # Decision 88: test and oot only after the m6-freeze guard is added
-SYSTEM_FILES = sorted([*(ROOT / "src" / "evident").glob("*.py"), *(ROOT / "src" / "evident" / "knowledge").glob("*.yaml"),
-                       *(ROOT / "src" / "evident" / "prompts").glob("*.md"), *(ROOT / "baselines").glob("*.py"),
-                       *(ROOT / "baselines" / "prompts").glob("*.md"), ROOT / "config.yaml"])
+FROZEN_SPLITS = ("test", "oot")   # guarded by the freeze manifest (Decision 92)
+FREEZE_TAG = "m6-freeze"
+FREEZE_MANIFEST = ROOT / "eval" / "m6_freeze_manifest.json"
+# System files: everything that decides a system's output (hashed for resume and for the freeze).
+SYSTEM_DIRS = (("src/evident", ".py"), ("src/evident/knowledge", ".yaml"), ("src/evident/prompts", ".md"),
+               ("baselines", ".py"), ("baselines/prompts", ".md"))
+SYSTEM_SINGLE = ("config.yaml",)
+
+
+def is_system_path(rel: str) -> bool:
+    """Repo-relative POSIX path → is it a system file? (Direct children of SYSTEM_DIRS only.)"""
+    parent, _, name = rel.rpartition("/")
+    return rel in SYSTEM_SINGLE or any(parent == d and name.endswith(ext) for d, ext in SYSTEM_DIRS)
+
+
+def system_files() -> list[Path]:
+    found = [p for d, ext in SYSTEM_DIRS for p in (ROOT / d).glob(f"*{ext}")] + [ROOT / f for f in SYSTEM_SINGLE]
+    return sorted(p for p in found if p.is_file())
+
+
+SYSTEM_FILES = system_files()
 FINGERPRINT_KEYS = ("split", "cases", "systems", "k", "seeds", "model", "temperature", "num_ctx", "num_predict",
                     "system_hashes")
 
 
 # --- bookkeeping ------------------------------------------------------------------------------------
 
-def file_hashes(paths: list[Path] = SYSTEM_FILES) -> dict[str, str]:
+def file_hashes(paths: list[Path] | None = None) -> dict[str, str]:
+    """sha256 of every system file in the working tree (re-globbed, so an added file shows up)."""
+    paths = system_files() if paths is None else paths
     return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+
+
+def dirty_paths() -> list[str]:
+    """Paths git reports as modified, staged or untracked."""
+    out = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return [line[3:] for line in out.splitlines() if line.strip()]
+
+
+def freeze_problems(manifest_path: Path = FREEZE_MANIFEST) -> list[str]:
+    """Why a test/oot run may not start: no manifest, the tag missing or moved, a dirty working tree, or any
+    system file added, removed or changed since the freeze. Empty list = frozen and clean."""
+    if not manifest_path.exists():
+        return [f"no freeze manifest ({manifest_path.name}); run eval/freeze.py at the {FREEZE_TAG} tag"]
+    manifest = json.loads(manifest_path.read_text())
+    problems = []
+    tag = subprocess.run(["git", "rev-list", "-n", "1", FREEZE_TAG], cwd=ROOT, capture_output=True, text=True)
+    if tag.returncode != 0 or tag.stdout.strip() != manifest["commit"]:
+        problems.append(f"tag {FREEZE_TAG} is missing or does not point at the manifest commit {manifest['commit'][:7]}")
+    dirty = dirty_paths()
+    if dirty:
+        problems.append(f"working tree is not clean: {dirty}")
+    now, frozen = file_hashes(), manifest["files"]
+    changed = sorted(f for f in set(now) | set(frozen) if now.get(f) != frozen.get(f))
+    if changed:
+        problems.append(f"system files differ from the freeze: {changed}")
+    return problems
 
 
 def git_commit() -> str:
@@ -204,7 +251,10 @@ def write_metrics(run_dir: Path, specs: dict) -> dict:
 
 def split_specs(split: str, cases: list[str] | None) -> dict:
     from evident.specs import load_all_specs
-    ids = set(json.loads((ROOT / "data" / "splits.json").read_text())[split])
+    splits = json.loads((ROOT / "data" / "splits.json").read_text())
+    if split not in splits:
+        raise SystemExit(f"split {split!r} is not in data/splits.json")
+    ids = set(splits[split])
     specs = {s.case_id: s for s in load_all_specs() if s.case_id in ids and s.split == split}
     if cases:
         if not set(cases) <= set(specs):
@@ -241,25 +291,36 @@ def main(argv: list[str] | None = None) -> None:
     args = ap.parse_args(argv)
     cfg = load_config()
 
+    if cfg.eval.split != "dev":
+        raise SystemExit("config.yaml eval.split must stay 'dev'; choose the split with --split (Decision 92)")
     if args.resume:
         run_dir = args.resume.resolve()
         old = json.loads((run_dir / "meta.json").read_text())
-        split, systems, seeds = old["split"], old["systems"], old["seeds"]
+        split = old["split"]
+    else:
+        split = args.split or "dev"
+    if split not in ("dev", *FROZEN_SPLITS):
+        raise SystemExit(f"unknown split {split!r}")
+    if split in FROZEN_SPLITS:
+        problems = freeze_problems()
+        if problems:
+            raise SystemExit(f"{split} runs need the {FREEZE_TAG} freeze (Decision 92):\n- " + "\n- ".join(problems))
+    if args.resume:
+        systems, seeds = old["systems"], old["seeds"]
         specs = split_specs(split, old["cases"])
     else:
-        split = args.split or cfg.eval.split
         systems = list(args.systems or SYSTEMS)
         seeds = [cfg.seed + i for i in range(args.k or cfg.eval.k_runs)]
-        specs = split_specs(split, args.cases) if split in ALLOWED_SPLITS else {}
-    if split not in ALLOWED_SPLITS:
-        raise SystemExit(f"split {split!r} is not allowed yet: test and oot run only after the m6-freeze guard "
-                         "exists (Decision 88)")
+        specs = split_specs(split, args.cases)
     if any(s in LLM_SYSTEMS for s in systems):
         from evident.llm import model_available
         if not model_available(cfg.llm.host, cfg.llm.model):
             raise SystemExit(f"Ollama model {cfg.llm.model} not available at {cfg.llm.host}")
 
     meta = new_meta(cfg, split, specs, systems, seeds)
+    if split in FROZEN_SPLITS:
+        manifest = json.loads(FREEZE_MANIFEST.read_text())
+        meta["freeze"] = {"tag": FREEZE_TAG, "commit": manifest["commit"], "files": len(manifest["files"])}
     if args.resume:
         check_resume(old, meta)
         meta = old | {"resumed": old.get("resumed", []) + [datetime.now().isoformat(timespec="seconds")]}

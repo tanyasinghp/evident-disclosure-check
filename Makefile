@@ -2,7 +2,7 @@ PYTHON ?= python3.12
 VENV   := .venv
 PY     := $(VENV)/bin/python
 
-.PHONY: setup test test-unit mini mini-b mini-report data render-check render-review ingest-check extract-dev extraction-report eval eval-resume
+.PHONY: setup test test-unit mini mini-b mini-report data render-check render-review ingest-check extract-dev extraction-report eval eval-resume freeze
 
 setup:
 	$(PYTHON) -m venv $(VENV)
@@ -51,11 +51,16 @@ extract-dev:
 extraction-report:
 	$(PY) eval/extraction_report.py $(RUN)
 
-# M6: all three systems on eval.split (config.yaml), k = eval.k_runs; resumable. Dev only until the
-# m6-freeze guard exists (Decision 88). Extra flags via ARGS, e.g. ARGS="--cases C001 C033 --k 1".
+# M6: all three systems, k = eval.k_runs; resumable. The split is chosen with --split only (default dev),
+# never by editing config.yaml. test/oot need the m6-freeze manifest and a clean tree (Decision 92).
+# Examples: ARGS="--cases C001 C033 --k 1"   ARGS="--split test"
 # Resume an interrupted run: make eval-resume RUN=runs/eval_dev_<ts>
 eval:
 	$(PY) eval/run_eval.py $(ARGS)
 
 eval-resume:
 	$(PY) eval/run_eval.py --resume $(RUN)
+
+# Write eval/m6_freeze_manifest.json from the commit tagged m6-freeze (once).
+freeze:
+	$(PY) eval/freeze.py
