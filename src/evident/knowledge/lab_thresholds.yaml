@@ -23,7 +23,7 @@ tests:
       - {status: borderline, from: 5.7, below: 6.5, label: "prediabetic range (5.7–6.4%)"}
       - {status: abnormal, from: 6.5, label: "diabetes range (≥ 6.5%)"}
     verify: true
-    verify_note: "Appendix A. 6.45% falls in borderline by the half-open band."
+    verify_note: "Verified 2026-12-06 (Tanya), no value change: ADA Standards of Care 2025 (HbA1c ≥ 6.5% diabetes, 5.7–6.4% prediabetes). Appendix A. 6.45% falls in borderline by the half-open band."
 
   fasting_glucose:
     question: Q_DIABETES
@@ -35,7 +35,7 @@ tests:
       - {status: borderline, from: 100, below: 126, label: "impaired fasting glucose range (100–125 mg/dL)"}
       - {status: abnormal, from: 126, label: "diabetes range (≥ 126 mg/dL)"}
     verify: true
-    verify_note: "Appendix A. 5.6–6.9 mmol/L (Decision 12) = 100.8–124.2 mg/dL, i.e. borderline."
+    verify_note: "Verified 2026-12-06 (Tanya), no value change: ADA Standards of Care 2025 (fasting glucose ≥ 126 mg/dL diabetes, 100–125 impaired fasting glucose). Appendix A. 5.6–6.9 mmol/L (Decision 12) = 100.8–124.2 mg/dL, i.e. borderline."
 
   postprandial_glucose:
     question: Q_DIABETES
@@ -47,7 +47,7 @@ tests:
       - {status: borderline, from: 140, below: 200, label: "impaired glucose tolerance range (140–199 mg/dL)"}
       - {status: abnormal, from: 200, label: "diabetes range (≥ 200 mg/dL)"}
     verify: true
-    verify_note: "Appendix A gives 140–199 borderline and ≥ 200; normal < 140 is implied."
+    verify_note: "Verified 2026-12-06 (Tanya), no value change: ADA Standards of Care 2025 2-hour OGTT cut-offs (≥ 200 mg/dL, 140–199). DESIGN CHOICE: a post-meal (post-prandial) test is not an OGTT; the OGTT cut-offs are applied to it by design. Appendix A gives 140–199 borderline and ≥ 200; normal < 140 is implied."
 
   bp:
     question: Q_HTN
@@ -57,7 +57,7 @@ tests:
     components: [bp_systolic, bp_diastolic]
     rule: "reading 'S/D': status = worse of bp_systolic(S) and bp_diastolic(D)"
     verify: true
-    verify_note: "Decision 33: one key per BP reading. Band values live in bp_systolic / bp_diastolic and are unchanged."
+    verify_note: "Verified 2026-12-06 (Tanya), no value change: ESH 2023. Decision 33: one key per BP reading. Band values live in bp_systolic / bp_diastolic and are unchanged."
 
   bp_systolic:
     question: Q_HTN
@@ -69,7 +69,7 @@ tests:
       - {status: borderline, from: 130, below: 140, label: "high-normal (systolic 130–139 mmHg)"}
       - {status: abnormal, from: 140, label: "hypertensive range (systolic ≥ 140 mmHg)"}
     verify: true
-    verify_note: "Appendix A (≥ 140) + Decision 20 (high-normal 130–139). Reading status = worse of systolic and diastolic."
+    verify_note: "Verified 2026-12-06 (Tanya), no value change: ESH 2023 (hypertension ≥ 140/90; high-normal 130–139/85–89). DESIGN CHOICE: ESH 2023, not ACC/AHA 2017 (≥ 130/80). Appendix A (≥ 140) + Decision 20 (high-normal 130–139). Reading status = worse of systolic and diastolic."
 
   bp_diastolic:
     question: Q_HTN
@@ -81,7 +81,7 @@ tests:
       - {status: borderline, from: 85, below: 90, label: "high-normal (diastolic 85–89 mmHg)"}
       - {status: abnormal, from: 90, label: "hypertensive range (diastolic ≥ 90 mmHg)"}
     verify: true
-    verify_note: "Appendix A (≥ 90) + Decision 20 (high-normal 85–89)."
+    verify_note: "Verified 2026-12-06 (Tanya), no value change: ESH 2023 (hypertension ≥ 140/90; high-normal 130–139/85–89). DESIGN CHOICE: ESH 2023, not ACC/AHA 2017 (≥ 130/80). Appendix A (≥ 90) + Decision 20 (high-normal 85–89)."
 
   ldl_cholesterol:
     question: Q_LIPIDS
@@ -93,7 +93,7 @@ tests:
       - {status: borderline, from: 130, below: 160, label: "borderline high (130–159 mg/dL)"}
       - {status: abnormal, from: 160, label: "high (≥ 160 mg/dL)"}
     verify: true
-    verify_note: "Appendix A (≥ 160) + Decision 20 (borderline 130–159, as NCEP ATP III)."
+    verify_note: "Verified 2026-12-06 (Tanya), no value change: NCEP ATP III (LDL 130–159 borderline high, ≥ 160 high). Appendix A (≥ 160) + Decision 20 (borderline 130–159, as NCEP ATP III)."
 
   total_cholesterol:
     question: Q_LIPIDS
@@ -105,7 +105,7 @@ tests:
       - {status: borderline, from: 200, below: 240, label: "borderline high (200–239 mg/dL)"}
       - {status: abnormal, from: 240, label: "high (≥ 240 mg/dL)"}
     verify: true
-    verify_note: "Appendix A (≥ 240) + Decision 20 (borderline 200–239, as NCEP ATP III)."
+    verify_note: "Verified 2026-12-06 (Tanya), no value change: NCEP ATP III (total cholesterol 200–239 borderline high, ≥ 240 high). Appendix A (≥ 240) + Decision 20 (borderline 200–239, as NCEP ATP III)."
 
   tsh:
     question: Q_THYROID
@@ -115,7 +115,7 @@ tests:
     fallback_range: {low: 0.4, high: 4.0}
     rule: "below low or above high -> abnormal; within -> normal. No borderline band."
     verify: true
-    verify_note: "Appendix A: lab-dependent, ~0.4–4.0 mIU/L. µIU/mL is numerically equal to mIU/L."
+    verify_note: "Verified 2026-12-06 (Tanya), no value change: ATA (TSH reference ~0.4–4.0 mIU/L). Appendix A: lab-dependent, ~0.4–4.0 mIU/L. µIU/mL is numerically equal to mIU/L."
 
   alt_sgpt:
     question: Q_LIVER
@@ -126,4 +126,4 @@ tests:
     borderline_up_to_x_uln: 2.0
     rule: "<= ULN -> normal; > ULN and <= 2 × ULN -> borderline (risk note); > 2 × ULN -> abnormal."
     verify: true
-    verify_note: "Appendix A: lab-dependent ULN ~40–56 U/L; fallback ULN 40. Borderline up to 2 × ULN is a design choice (Decision 21)."
+    verify_note: "Verified 2026-12-06 (Tanya), no value change: ACG 2017. DESIGN CHOICE: the fallback upper limit of 40 U/L is more lenient than ACG's 29–33 (men) / 19–25 (women); the 2× upper-limit borderline band is our own rule. Appendix A: lab-dependent ULN ~40–56 U/L; fallback ULN 40. Borderline up to 2 × ULN is a design choice (Decision 21)."
