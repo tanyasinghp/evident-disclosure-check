@@ -143,7 +143,7 @@ def test_no_manifest_fails(tmp_path):
 def test_frozen_splits_refuse_when_the_guard_fails(split, monkeypatch):
     monkeypatch.setattr(re_, "freeze_problems", lambda: ["working tree is not clean: ['x']"])
     monkeypatch.setattr(re_, "split_specs", lambda *a: pytest.fail("specs must not be read for a blocked split"))
-    with pytest.raises(SystemExit, match="Decision 92"):
+    with pytest.raises(SystemExit, match="Decisions 92, 94"):
         re_.main(["--split", split, "--systems", "rules_only"])
 
 
@@ -202,7 +202,9 @@ def test_metrics_and_report_from_a_saved_run(tmp_path, monkeypatch):
                                       ("src/evident/prompts/extract.md", True), ("baselines/prompts/llm_only.md", True),
                                       ("baselines/rules_only.py", True), ("config.yaml", True),
                                       ("eval/run_eval.py", False), ("tests/test_decide.py", False),
-                                      ("data/specs/C051.yaml", False), ("src/evident/sub/x.py", False)])
+                                      ("data/specs/C051.yaml", False), ("src/evident/sub/x.py", False),
+                                      ("src/evident/specs.py", False), ("src/evident/render.py", False),
+                                      ("src/evident/case_input.py", True)])
 def test_system_path_rule(path, yes):
     assert re_.is_system_path(path) is yes
 
@@ -213,3 +215,41 @@ def test_hashes_from_git_match_the_working_tree_when_system_files_are_committed(
     if dirty:
         pytest.skip(f"system files have uncommitted changes: {dirty}")
     assert hashes_at("HEAD") == re_.file_hashes()
+
+
+# --- Decision 94: specs.py and render.py are data-side -------------------------------------------------------
+
+DATA_MODULES = {"evident.specs", "evident.render"}
+
+
+def imports(path):
+    """(module, names) for every import in a file; `from evident import specs` counts as evident.specs."""
+    import ast
+    out = []
+    for node in ast.walk(ast.parse(path.read_text())):
+        if isinstance(node, ast.ImportFrom) and node.module:
+            names = {a.name for a in node.names}
+            out.append((node.module, names))
+            out += [(f"{node.module}.{n}", set()) for n in names]
+        elif isinstance(node, ast.Import):
+            out += [(a.name, set()) for a in node.names]
+    return out
+
+
+@pytest.mark.parametrize("path", [p for p in re_.system_files() if p.suffix == ".py"],
+                         ids=lambda p: p.relative_to(re_.ROOT).as_posix())
+def test_no_hashed_module_imports_data_side_modules(path):
+    """No hashed module imports evident.specs or evident.render, nor case_input (which does), so changes to the
+    data-side modules cannot reach system output. case_input.py itself is the input adapter: it may import
+    exactly CaseSpec from specs and PDF_DIR, SCAN_DIR from render, and nothing else from them."""
+    found = imports(path)
+    if path.name == "case_input.py":
+        used = {m: n for m, n in found if m in DATA_MODULES}
+        assert used == {"evident.specs": {"CaseSpec"}, "evident.render": {"PDF_DIR", "SCAN_DIR"}}, used
+        return
+    assert not {m for m, _ in found} & (DATA_MODULES | {"evident.case_input"})
+
+
+def test_data_side_modules_are_not_hashed():
+    hashed = {p.relative_to(re_.ROOT).as_posix() for p in re_.system_files()}
+    assert not hashed & set(re_.DATA_SIDE) and "src/evident/case_input.py" in hashed

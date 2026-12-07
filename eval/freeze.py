@@ -1,11 +1,12 @@
-"""M6 freeze (Decision 92): write eval/m6_freeze_manifest.json from the commit tagged `m6-freeze`.
+"""M6 freeze (Decisions 92, 94): write the active freeze manifest (run_eval.FREEZE_MANIFEST) from the commit
+tagged run_eval.FREEZE_TAG (now m6-freeze-2 → eval/m6_freeze_manifest_2.json; freeze 1 is kept in git).
 
-  git tag m6-freeze <commit>   # the commit to freeze
-  python eval/freeze.py        # hashes every system file AS STORED AT THE TAG -> manifest
+  git tag <FREEZE_TAG> <commit>   # the commit to freeze
+  python eval/freeze.py           # hashes every system file AS STORED AT THE TAG -> manifest
 
-Hashes are read from the tagged commit (`git show m6-freeze:<path>`), not from the working tree, so the tag
+Hashes are read from the tagged commit (`git show <tag>:<path>`), not from the working tree, so the tag
 can sit on an earlier commit than the freeze tooling itself. System files are those `run_eval.is_system_path`
-accepts (src/evident/*.py, both prompts, the knowledge YAMLs, baselines/*.py, config.yaml); eval-side files
+accepts (src/evident/*.py except the data-side specs.py and render.py, both prompts, the knowledge YAMLs, baselines/*.py, config.yaml); eval-side files
 are not hashed. eval/run_eval.py refuses test and oot runs unless the working tree is clean and every
 system-file hash in the working tree equals this manifest. A freeze is written once.
 All data is synthetic. Not medical advice.

@@ -40,23 +40,31 @@ from evident.models import CaseResult, DocumentText  # noqa: E402
 SYSTEMS = ("rules_only", "hybrid", "llm_only")
 LLM_SYSTEMS = ("hybrid", "llm_only")
 FROZEN_SPLITS = ("test", "oot")   # guarded by the freeze manifest (Decision 92)
-FREEZE_TAG = "m6-freeze"
-FREEZE_MANIFEST = ROOT / "eval" / "m6_freeze_manifest.json"
+# Freeze history: m6-freeze (manifest 1, Decision 92) is kept; the guard uses freeze 2 (Decision 94), which
+# drops the data-side specs.py and render.py from the set with every other hash unchanged.
+FREEZE_1_TAG, FREEZE_1_MANIFEST = "m6-freeze", ROOT / "eval" / "m6_freeze_manifest.json"
+FREEZE_TAG = "m6-freeze-2"
+FREEZE_MANIFEST = ROOT / "eval" / "m6_freeze_manifest_2.json"
 # System files: everything that decides a system's output (hashed for resume and for the freeze).
 SYSTEM_DIRS = (("src/evident", ".py"), ("src/evident/knowledge", ".yaml"), ("src/evident/prompts", ".md"),
                ("baselines", ".py"), ("baselines/prompts", ".md"))
 SYSTEM_SINGLE = ("config.yaml",)
+# Data-side modules (labels and document generation), not system files (Decision 94). No hashed module except
+# the input adapter case_input.py imports them (tests/test_run_eval.py checks).
+DATA_SIDE = ("src/evident/specs.py", "src/evident/render.py")
 
 
 def is_system_path(rel: str) -> bool:
     """Repo-relative POSIX path → is it a system file? (Direct children of SYSTEM_DIRS only.)"""
     parent, _, name = rel.rpartition("/")
+    if rel in DATA_SIDE:
+        return False
     return rel in SYSTEM_SINGLE or any(parent == d and name.endswith(ext) for d, ext in SYSTEM_DIRS)
 
 
 def system_files() -> list[Path]:
     found = [p for d, ext in SYSTEM_DIRS for p in (ROOT / d).glob(f"*{ext}")] + [ROOT / f for f in SYSTEM_SINGLE]
-    return sorted(p for p in found if p.is_file())
+    return sorted(p for p in found if p.is_file() and is_system_path(p.relative_to(ROOT).as_posix()))
 
 
 SYSTEM_FILES = system_files()
@@ -304,7 +312,7 @@ def main(argv: list[str] | None = None) -> None:
     if split in FROZEN_SPLITS:
         problems = freeze_problems()
         if problems:
-            raise SystemExit(f"{split} runs need the {FREEZE_TAG} freeze (Decision 92):\n- " + "\n- ".join(problems))
+            raise SystemExit(f"{split} runs need the {FREEZE_TAG} freeze (Decisions 92, 94):\n- " + "\n- ".join(problems))
     if args.resume:
         systems, seeds = old["systems"], old["seeds"]
         specs = split_specs(split, old["cases"])
