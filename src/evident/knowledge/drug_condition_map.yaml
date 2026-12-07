@@ -17,91 +17,91 @@ drugs:
     ambiguity_by_applicant:
       - {sex: F, age_min: 15, age_max: 45, ambiguity: high}
     verify: true
-    verify_note: "Decision 30 (design choice): high for women aged 15–45 (PCOS possible), low otherwise. Prediabetes treatment is not an alternative explanation because Q_DIABETES covers 'high blood sugar'."
+    verify_note: "Verified 2026-12-07 (Tanya), no value change: per Decision 30 (design choice). Decision 30 (design choice): high for women aged 15–45 (PCOS possible), low otherwise. Prediabetes treatment is not an alternative explanation because Q_DIABETES covers 'high blood sugar'."
 
   glimepiride:
     aliases: ["Glimepiride"]
     condition: diabetes
     ambiguity: low
     verify: true
-    verify_note: "Appendix B."
+    verify_note: "Verified 2026-12-07 (Tanya), no value change: low ambiguity (used almost only for the mapped condition). Appendix B."
 
   gliclazide:
     aliases: ["Gliclazide"]
     condition: diabetes
     ambiguity: low
     verify: true
-    verify_note: "Appendix B."
+    verify_note: "Verified 2026-12-07 (Tanya), no value change: low ambiguity (used almost only for the mapped condition). Appendix B."
 
   sitagliptin:
     aliases: ["Sitagliptin"]
     condition: diabetes
     ambiguity: low
     verify: true
-    verify_note: "Appendix B."
+    verify_note: "Verified 2026-12-07 (Tanya), no value change: low ambiguity (used almost only for the mapped condition). Appendix B."
 
   vildagliptin:
     aliases: ["Vildagliptin"]
     condition: diabetes
     ambiguity: low
     verify: true
-    verify_note: "Appendix B."
+    verify_note: "Verified 2026-12-07 (Tanya), no value change: low ambiguity (used almost only for the mapped condition). Appendix B."
 
   insulin:
     aliases: ["Insulin", "Insulin Glargine", "Insulin Aspart", "Insulin Lispro", "Human Insulin", "Insulin Degludec"]
     condition: diabetes
     ambiguity: low
     verify: true
-    verify_note: "Appendix B says 'Insulin (glargine etc.)'; aliases beyond glargine added by agent."
+    verify_note: "Verified 2026-12-07 (Tanya), no value change: low ambiguity (used almost only for the mapped condition). Appendix B says 'Insulin (glargine etc.)'; aliases beyond glargine added by agent."
 
   telmisartan:
     aliases: ["Telmisartan"]
     condition: hypertension
     ambiguity: low
     verify: true
-    verify_note: "Appendix B."
+    verify_note: "Verified 2026-12-07 (Tanya), no value change: DESIGN CHOICE: low ambiguity; hypertension is the main use, but ARBs are also used for diabetic kidney disease and heart failure. Appendix B."
 
   losartan:
     aliases: ["Losartan", "Losartan Potassium"]
     condition: hypertension
     ambiguity: low
     verify: true
-    verify_note: "Appendix B."
+    verify_note: "Verified 2026-12-07 (Tanya), no value change: DESIGN CHOICE: low ambiguity; hypertension is the main use, but ARBs are also used for diabetic kidney disease and heart failure. Appendix B."
 
   amlodipine:
     aliases: ["Amlodipine"]
     condition: hypertension
     ambiguity: medium
     verify: true
-    verify_note: "Appendix B: also used for angina."
+    verify_note: "Verified 2026-12-07 (Tanya), no value change: medium ambiguity (also used for angina). Appendix B: also used for angina."
 
   atorvastatin:
     aliases: ["Atorvastatin"]
     condition: dyslipidemia
     ambiguity: medium
     verify: true
-    verify_note: "Appendix B: sometimes preventive."
+    verify_note: "Verified 2026-12-07 (Tanya), no value change: medium ambiguity (prevention with normal LDL). Appendix B: sometimes preventive."
 
   rosuvastatin:
     aliases: ["Rosuvastatin"]
     condition: dyslipidemia
     ambiguity: medium
     verify: true
-    verify_note: "Appendix B: sometimes preventive."
+    verify_note: "Verified 2026-12-07 (Tanya), no value change: medium ambiguity (prevention with normal LDL). Appendix B: sometimes preventive."
 
   levothyroxine:
     aliases: ["Levothyroxine", "Levothyroxine Sodium", "Thyroxine"]
     condition: thyroid_disorder
     ambiguity: low
     verify: true
-    verify_note: "Appendix B says hypothyroidism; mapped to the thyroid_disorder enum value."
+    verify_note: "Verified 2026-12-07 (Tanya), no value change: low ambiguity (used almost only for the mapped condition). Appendix B says hypothyroidism; mapped to the thyroid_disorder enum value."
 
   clopidogrel:
     aliases: ["Clopidogrel"]
     condition: null
     ambiguity: high
     verify: true
-    verify_note: "Appendix B: possible cardiac history. No matching question -> Q_MEDS only."
+    verify_note: "Verified 2026-12-07 (Tanya), no value change: no proposal-form condition (Q_MEDS only). Appendix B: possible cardiac history. No matching question -> Q_MEDS only."
 
   aspirin_low_dose:
     aliases: ["Aspirin", "Acetylsalicylic Acid"]
@@ -109,18 +109,18 @@ drugs:
     ambiguity: high
     max_dose_mg: 150
     verify: true
-    verify_note: "Appendix B: low-dose aspirin, possible cardiac history. 'Low dose' cut-off of ≤ 150 mg added by agent. No matching question -> Q_MEDS only."
+    verify_note: "Verified 2026-12-07 (Tanya), no value change: low-dose aspirin ≤ 150 mg: no proposal-form condition (Q_MEDS only). Appendix B: low-dose aspirin, possible cardiac history. 'Low dose' cut-off of ≤ 150 mg added by agent. No matching question -> Q_MEDS only."
 
   salbutamol:
     aliases: ["Salbutamol", "Albuterol", "Levosalbutamol"]
     condition: null
     ambiguity: medium
     verify: true
-    verify_note: "Appendix B: asthma/COPD; short courses for acute illness. No matching question -> Q_MEDS only."
+    verify_note: "Verified 2026-12-07 (Tanya), no value change: no proposal-form condition (Q_MEDS only). Appendix B: asthma/COPD; short courses for acute illness. No matching question -> Q_MEDS only."
 
   budesonide:
     aliases: ["Budesonide"]
     condition: null
     ambiguity: medium
     verify: true
-    verify_note: "Appendix B (inhaler): asthma/COPD. No matching question -> Q_MEDS only."
+    verify_note: "Verified 2026-12-07 (Tanya), no value change: no proposal-form condition (Q_MEDS only). Appendix B (inhaler): asthma/COPD. No matching question -> Q_MEDS only."
