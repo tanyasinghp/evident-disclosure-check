@@ -253,3 +253,13 @@ def test_no_hashed_module_imports_data_side_modules(path):
 def test_data_side_modules_are_not_hashed():
     hashed = {p.relative_to(re_.ROOT).as_posix() for p in re_.system_files()}
     assert not hashed & set(re_.DATA_SIDE) and "src/evident/case_input.py" in hashed
+
+
+def test_freeze_2_changes_no_system_file_and_only_shrinks_the_set():
+    """Decision 94: every path in manifest 2 has the same hash as in manifest 1; only specs.py and render.py
+    were removed."""
+    m1 = json.loads(re_.FREEZE_1_MANIFEST.read_text())
+    m2 = json.loads(re_.FREEZE_MANIFEST.read_text())
+    assert m1["tag"] == "m6-freeze" and m2["tag"] == "m6-freeze-2"
+    assert all(m1["files"].get(p) == h for p, h in m2["files"].items())
+    assert set(m1["files"]) - set(m2["files"]) == set(re_.DATA_SIDE)
