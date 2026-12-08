@@ -1,0 +1,109 @@
+{
+  "tesseract": "5.5.4",
+  "binarisation": "global Otsu",
+  "thresholds": {
+    "min_alnum_per_page": 100,
+    "min_ocr_mean_conf": 60.0
+  },
+  "clean": [
+    {
+      "doc_id": "C051-D1",
+      "template": "rx_clinic_c",
+      "pages": 1,
+      "alnum_min_page": 306
+    },
+    {
+      "doc_id": "C051-D2",
+      "template": "lab_d",
+      "pages": 1,
+      "alnum_min_page": 361
+    },
+    {
+      "doc_id": "C052-D1",
+      "template": "lab_d",
+      "pages": 1,
+      "alnum_min_page": 418
+    },
+    {
+      "doc_id": "C053-D1",
+      "template": "rx_clinic_c",
+      "pages": 1,
+      "alnum_min_page": 354
+    },
+    {
+      "doc_id": "C054-D1",
+      "template": "rx_clinic_c",
+      "pages": 1,
+      "alnum_min_page": 295
+    },
+    {
+      "doc_id": "C055-D1",
+      "template": "lab_d",
+      "pages": 1,
+      "alnum_min_page": 395
+    },
+    {
+      "doc_id": "C056-D1",
+      "template": "rx_clinic_c",
+      "pages": 1,
+      "alnum_min_page": 340
+    },
+    {
+      "doc_id": "C057-D1",
+      "template": "rx_clinic_c",
+      "pages": 1,
+      "alnum_min_page": 314
+    },
+    {
+      "doc_id": "C057-D2",
+      "template": "lab_d",
+      "pages": 1,
+      "alnum_min_page": 331
+    },
+    {
+      "doc_id": "C058-D1",
+      "template": "rx_clinic_c",
+      "pages": 1,
+      "alnum_min_page": 316
+    },
+    {
+      "doc_id": "C059-D1",
+      "template": "rx_clinic_c",
+      "pages": 1,
+      "alnum_min_page": 300
+    },
+    {
+      "doc_id": "C060-D1",
+      "template": "discharge_b",
+      "pages": 1,
+      "alnum_min_page": 780
+    }
+  ],
+  "scans": [
+    {
+      "case_id": "C057",
+      "doc_id": "C057-D1",
+      "split": "oot",
+      "pages": 1,
+      "raw": {
+        "alnum_min_page": 303,
+        "conf_min_page": 93.8,
+        "anchors_exact": 1,
+        "anchors_fuzzy": 1,
+        "content_exact": 9,
+        "content_fuzzy": 10
+      },
+      "bin": {
+        "alnum_min_page": 303,
+        "conf_min_page": 92.0,
+        "anchors_exact": 1,
+        "anchors_fuzzy": 1,
+        "content_exact": 9,
+        "content_fuzzy": 10
+      },
+      "anchors": 1,
+      "content_strings": 10,
+      "readable_bin": true
+    }
+  ]
+}

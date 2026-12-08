@@ -1,0 +1,58 @@
+# Draft for Tanya's review (M6 oot batch). All data is synthetic. Not medical advice.
+case_id: C060
+split: oot
+bucket: explicit_gap
+proposal_date: 2026-11-30
+applicant: {age: 33, sex: M}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
+documents:
+  - doc_id: C060-D1
+    doc_type: discharge_summary
+    template: discharge_b
+    render: pdf
+    date: 2026-07-18
+    content:
+      hospital: "Hollowmere General Hospital (invented)"
+      doctor: "Dr. N. Chaudhary (invented), MD (Medicine)"
+      patient: {name: "Aditya Kulkarni (invented)", age: 33, sex: M}
+      admission_date: 2026-07-14
+      discharge_date: 2026-07-18
+      sections:
+        - heading: "Final Diagnosis"
+          lines:
+            - "Dengue fever (NS1 positive) with thrombocytopenia"
+            - "Deranged LFTs"
+        - heading: "Presenting Complaints"
+          lines: ["Admitted on 14-Jul-2026 with fever with chills, body ache and vomiting x 4 days."]
+        - heading: "Past History"
+          lines: ["No known comorbidities. Non-smoker; occasional alcohol."]
+        - heading: "Treatment Given"
+          lines: ["IV fluids, antipyretics and antiemetics; daily platelet monitoring. Platelets rose from 38,000 to 1.1 lakh/cumm by discharge."]
+        - heading: "Discharge Medication"
+          lines:
+            - "Tab. Paracetamol 650 mg\t1-1-1\tx 3 days, then SOS"
+            - "Tab. Pantoprazole 40 mg\t1-0-0 before breakfast\tx 5 days"
+        - heading: "Follow-up Advice"
+          lines: ["Repeat CBC and LFT after 1 week. Review in medicine OPD."]
+expected:
+  verdict: likely_non_disclosure
+  findings:
+    - {question_id: Q_LIVER, condition: liver_disorder, kind: diagnosis, strength: explicit, anchor_text: "Deranged LFTs"}
+    - {question_id: Q_HOSP, condition: hospitalisation, kind: hospitalisation, strength: explicit, anchor_text: "Admitted on 14-Jul-2026"}
+tags: [oot, discharge_b, explicit, ruling_89_lfts, hospitalisation, discharge_summary, negation_trap, short_course_not_regular, two_gaps]
+difficulty: medium
+notes: >-
+  A 5-day admission for dengue 4.5 months before the proposal (inside the 5-year window) ->
+  explicit Q_HOSP. "Deranged LFTs" in the final diagnosis -> explicit Q_LIVER (Decision 89 ruling:
+  the question asks about abnormal liver tests). Both declared "no" -> likely_non_disclosure.
+  "No known comorbidities" is negated. Discharge drugs are short courses (3 and 5 days) -> no
+  Q_MEDS finding. Discharge Medication lines are table rows: columns separated by a tab, which the
+  discharge_b template prints as cells.

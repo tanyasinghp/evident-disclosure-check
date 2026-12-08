@@ -1,0 +1,43 @@
+# Draft for Tanya's review (M6 oot batch). All data is synthetic. Not medical advice.
+case_id: C053
+split: oot
+bucket: clean
+proposal_date: 2026-11-24
+applicant: {age: 54, sex: M}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "yes", details: "High BP since 2019, on tablets"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "yes", details: "Losartan 50 mg daily"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "yes", details: "Chews tobacco"}
+documents:
+  - doc_id: C053-D1
+    doc_type: prescription
+    template: rx_clinic_c
+    render: pdf
+    date: 2026-10-20
+    content:
+      clinic: "Tamarind Lane Clinic (invented)"
+      doctor: "Dr. S. Natarajan (invented), MBBS, DNB (Family Medicine)"
+      patient: {name: "Venkatesh Rao (invented)", age: 54, sex: M}
+      lines:
+        - "Known hypertensive, HTN since 2019"
+        - "Chews gutkha 2-3 sachets/day; counselled to quit"
+        - "BP 128/82 mm of Hg | Pulse 76/min | Wt 71 kg"
+        - "Rx"
+        - "Tab. Qendravil 50 (Losartan 50 mg) 1-0-0 x 3 mths, continue same"
+        - "Review after 3 mths"
+expected:
+  verdict: clear
+  findings: []
+tags: [oot, rx_clinic_c, declared_yes_matches, partial_declaration_filter, brand_and_generic, tobacco_declared]
+difficulty: medium
+notes: >-
+  Everything in the document was declared: hypertension since 2019 (Q_HTN yes), losartan (Q_MEDS
+  yes) and tobacco (Q_TOBACCO yes). All findings for those questions are dropped as declared_yes
+  (§6.2). BP 128/82 is normal. No evidence for any question answered "no". clear. Tests the
+  declared-yes filter on new wording: "known hypertensive", "HTN since 2019", "chews gutkha",
+  "continue same", "mm of Hg". Qendravil is an invented brand (web-searched, no match).

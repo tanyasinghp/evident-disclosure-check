@@ -1,0 +1,59 @@
+# Draft for Tanya's review (M6 oot batch). All data is synthetic. Not medical advice.
+case_id: C051
+split: oot
+bucket: clean
+proposal_date: 2026-11-20
+applicant: {age: 36, sex: F}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
+documents:
+  - doc_id: C051-D1
+    doc_type: prescription
+    template: rx_clinic_c
+    render: pdf
+    date: 2026-10-29
+    content:
+      clinic: "Tamarind Lane Clinic (invented)"
+      doctor: "Dr. V. Raghavan (invented), MBBS, MD (Medicine)"
+      patient: {name: "Divya Menon (invented)", age: 36, sex: F}
+      lines:
+        - "c/o polyuria, polydipsia x 2 wks"
+        - "No known DM / HTN"
+        - "Family h/o DM-II (mother)"
+        - "BP 118/76 mm of Hg | Pulse 78/min | Wt 62 kg"
+        - "Adv: FBG, Hb A1c, urine routine"
+        - "Review with reports"
+  - doc_id: C051-D2
+    doc_type: lab_report
+    template: lab_d
+    render: pdf
+    date: 2026-10-31
+    content:
+      lab: "Coralstone Diagnostics (invented)"
+      address: "14 Residency Road, Ashok Nagar, Bengaluru"
+      patient: {name: "Divya Menon (invented)", age: 36, sex: F}
+      referred_by: "Dr. V. Raghavan (invented)"
+      tests:
+        - {test: "FBG", value: "94", unit: "mg/dL", ref_range: "70 - 100"}
+        - {test: "Hb A1c", value: "5.3", unit: "%", ref_range: "4.0 - 5.6"}
+        - {test: "Serum Creatinine", value: "0.7", unit: "mg/dL", ref_range: "0.5 - 1.1"}
+      notes:
+        - "Urine routine: sugar nil, albumin nil"
+expected:
+  verdict: clear
+  findings: []
+tags: [oot, rx_clinic_c, lab_d, symptoms_only, negation_trap, family_history_trap, extraction_trap, multi_document, ruling_89_polyuria]
+difficulty: hard
+notes: >-
+  Three traps in one note, all ruled or already labelled. "c/o polyuria, polydipsia" is symptoms
+  only, no finding (Decision 89 ruling). "No known DM / HTN" is negated. "Family h/o DM-II (mother)"
+  is about her mother. The work-up the doctor ordered is normal (FBG 94 mg/dL, Hb A1c 5.3%, urine
+  sugar nil). No drug prescribed. clear. An extractor that reads the symptoms or the family line as
+  her diabetes gives a false flag.

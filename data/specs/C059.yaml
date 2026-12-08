@@ -1,0 +1,49 @@
+# Draft for Tanya's review (M6 oot batch). All data is synthetic. Not medical advice.
+case_id: C059
+split: oot
+bucket: drug_implied
+proposal_date: 2026-11-23
+applicant: {age: 49, sex: M}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
+documents:
+  - doc_id: C059-D1
+    doc_type: prescription
+    template: rx_clinic_c
+    render: pdf
+    date: 2026-11-05
+    content:
+      clinic: "Quillgate Clinic (invented)"
+      doctor: "Dr. A. Bhandari (invented), MBBS"
+      patient: {name: "Rajiv Saxena (invented)", age: 49, sex: M}
+      lines:
+        - "Follow-up; no fresh complaints"
+        - "BP 128/80 mm of Hg | Pulse 74/min | Wt 80 kg"
+        - "Rx"
+        - "Tab. Zyquorel 40 1-0-0 x 1 mth"
+        - "Composition: Telmisartan 40 mg"
+        - "continue same; review after 1 mth"
+expected:
+  verdict: likely_non_disclosure
+  findings:
+    - {question_id: Q_HTN, condition: hypertension, kind: medication, strength: implied, anchor_text: "Telmisartan 40 mg"}
+    - {question_id: Q_MEDS, condition: regular_medication, kind: medication, strength: explicit, anchor_text: "1-0-0 x 1 mth"}
+label_overrides:
+  - {check: check_q_meds, anchor: "1-0-0 x 1 mth", ruling: "1-0-0 / 0-0-1 = once daily; x 1 mth = 30 days -> regular and current, Tanya 2026-12-08"}
+tags: [oot, rx_clinic_c, label_override, drug_implied, brand_on_rx_line, generic_on_composition_line, low_ambiguity, telmisartan, q_meds, numeric_dosing, treated_value_normal]
+difficulty: hard
+notes: >-
+  The Rx line names the brand only; the generic is on a separate "Composition:" line below it, as
+  pharmacy software often prints it. Zyquorel is the invented telmisartan brand already used in the
+  dataset (Decision 28). Limitation (Decision 96): a brand-only case cannot be tested with invented
+  brands, since no system can know them, so brand and generic are linked across two lines. Telmisartan is low ambiguity -> implied hypertension ->
+  likely_non_disclosure (§6.3 rule 1). BP 128/80 is normal on treatment, so a value-only reader
+  misses it. "1-0-0 x 1 mth" with "continue same" is regular and current -> Q_MEDS finding
+  (override: the shared Q_MEDS rule does not read numeric dosing).

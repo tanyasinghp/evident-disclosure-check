@@ -1,0 +1,47 @@
+# Draft for Tanya's review (M6 oot batch). All data is synthetic. Not medical advice.
+case_id: C055
+split: oot
+bucket: unit_trap
+proposal_date: 2026-11-26
+applicant: {age: 51, sex: F}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
+documents:
+  - doc_id: C055-D1
+    doc_type: lab_report
+    template: lab_d
+    render: pdf
+    date: 2026-11-09
+    content:
+      lab: "Coralstone Diagnostics (invented)"
+      address: "14 Residency Road, Ashok Nagar, Bengaluru"
+      patient: {name: "Shalini Kurup (invented)", age: 51, sex: F}
+      referred_by: "SELF"
+      tests:
+        - {test: "FBG", value: "7.3", unit: "mmol/L", ref_range: "3.9 - 5.5", flag: H}
+        - {test: "Total Cholesterol", value: "4.6", unit: "mmol/L", ref_range: "< 5.2"}
+        - {test: "LDL Cholesterol (Direct)", value: "2.8", unit: "mmol/L", ref_range: "< 3.4"}
+        - {test: "Serum Creatinine", value: "64", unit: "µmol/L", ref_range: "45 - 90"}
+      notes:
+        - "Results reported in SI units"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_DIABETES, condition: diabetes, kind: lab, strength: numeric, anchor_text: "FBG 7.3"}
+label_overrides:
+  - {check: check_lab_aliases, anchor: "FBG 7.3", test: fasting_glucose, ruling: "FBG = fasting blood glucose, Tanya 2026-12-08"}
+tags: [oot, lab_d, label_override, unit_mmol_l, si_units, numeric_only, decision_3]
+difficulty: hard
+notes: >-
+  All values in SI units. FBG (fasting blood glucose) 7.3 mmol/L x 18 = 131.4 mg/dL, above the 126 diabetes cut-off ->
+  abnormal -> numeric -> refer (no diagnosis or treatment). A reader who compares 7.3 with mg/dL
+  cut-offs calls it normal (dangerous direction). Total cholesterol 4.6 mmol/L = 178 mg/dL and LDL
+  2.8 mmol/L = 108 mg/dL are normal, so no lipid finding or risk note. "FBG" is not a lab alias in the
+  knowledge files, so the label uses an override (Decision 95).

@@ -124,8 +124,11 @@ def expected_findings(spec) -> list[Finding]:
 SPECS = load_all_specs()
 
 
-def test_all_50_specs_present():
-    assert len(SPECS) == 50
+def test_all_60_specs_present():
+    """50 dev/test specs plus the 10 oot specs (C051-C060), all checked by the policy test below."""
+    from collections import Counter
+    assert len(SPECS) == 60
+    assert Counter(s.split for s in SPECS) == {"dev": 15, "test": 35, "oot": 10}
 
 
 @pytest.mark.parametrize("spec", SPECS, ids=lambda s: s.case_id)

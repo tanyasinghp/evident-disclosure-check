@@ -13,6 +13,8 @@ runs/*
 # M4 extraction runs and ingest-check runs are kept in git (Decision 66)
 !runs/extract_dev_*/
 !runs/ingest_check_*/
+# oot readability check before the oot run (Decision 97)
+!runs/oot_readability_*/
 !runs/m5_dev_*/
 # M6 evaluation runs are kept in git (Decision 91)
 !runs/eval_*/

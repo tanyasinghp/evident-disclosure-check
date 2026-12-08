@@ -1,0 +1,60 @@
+# Draft for Tanya's review (M6 oot batch). All data is synthetic. Not medical advice.
+case_id: C057
+split: oot
+bucket: ambiguous
+proposal_date: 2026-11-19
+applicant: {age: 42, sex: F}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
+documents:
+  - doc_id: C057-D1
+    doc_type: prescription
+    template: rx_clinic_c
+    render: scan
+    date: 2023-08-17
+    content:
+      clinic: "Quillgate Clinic (invented)"
+      doctor: "Dr. M. D'Costa (invented), MBBS, MD (Medicine)"
+      patient: {name: "Farzana Siddiqui (invented)", age: 39, sex: F}
+      lines:
+        - "h/o hypothyroidism x 2 yrs"
+        - "c/o fatigue, weight gain"
+        - "BP 120/78 mm of Hg | Pulse 68/min | Wt 69 kg"
+        - "Rx"
+        - "Tab. Levothyroxine 50 mcg 1-0-0 empty stomach x 3 mths"
+        - "Repeat S. TSH after 6 wks"
+  - doc_id: C057-D2
+    doc_type: lab_report
+    template: lab_d
+    render: pdf
+    date: 2026-10-27
+    content:
+      lab: "Coralstone Diagnostics (invented)"
+      address: "14 Residency Road, Ashok Nagar, Bengaluru"
+      patient: {name: "Farzana Siddiqui (invented)", age: 42, sex: F}
+      referred_by: "SELF"
+      tests:
+        - {test: "S. TSH", value: "2.4", unit: "µIU/mL", ref_range: "0.35 - 5.50"}
+        - {test: "FBG", value: "88", unit: "mg/dL", ref_range: "70 - 100"}
+      notes:
+        - "Thyroid and sugar screen"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_THYROID, condition: thyroid_disorder, kind: diagnosis, strength: explicit, anchor_text: "h/o hypothyroidism x 2 yrs"}
+tags: [oot, rx_clinic_c, lab_d, stale, two_year_window, scan, skewed_scan, multi_document, treated_value_normal]
+difficulty: hard
+notes: >-
+  The only thyroid evidence is a prescription from Aug 2023, about 3 years 3 months before the
+  proposal: "h/o hypothyroidism" with levothyroxine. Q_THYROID asks "do you have" with a 2-year
+  window, so the explicit evidence is stale and caps the verdict at refer (§6.5). The recent S. TSH
+  2.4 is normal, which fits either a resolved condition or ongoing treatment; an underwriter should
+  ask. The 2023 course (x 3 mths) is not current -> no Q_MEDS finding. The old prescription is the
+  scan (skewed_scan profile).

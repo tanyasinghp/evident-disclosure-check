@@ -1,0 +1,29 @@
+{# oot template (M6): two-column letterhead; a line with " | " is a one-line vitals strip; dosing as printed. #}
+{% extends "base.html.j2" %}
+{% block style %}
+body { font-family: "Lato"; font-size: 10.5pt; }
+.lh { display: flex; border: 1.5px solid #1d6b5f; }
+.lh > div { width: 50%; padding: 6px 9px; }
+.lh .l { border-right: 1px solid #1d6b5f; }
+.clinic { font-size: 15pt; font-weight: 700; color: #1d6b5f; }
+.tim { font-size: 8pt; color: #555; margin-top: 2px; }
+.lh .r { text-align: right; }
+.dr { font-size: 11pt; font-weight: 700; }
+.reg { font-size: 8.5pt; color: #555; }
+.pt { display: flex; justify-content: space-between; margin: 9px 0 10px; padding: 3px 0; border-bottom: 1px dashed #888; font-size: 10pt; }
+.line { margin: 4px 0 4px 4px; }
+.vit { margin: 6px 0; padding: 4px 8px; background: #eef6f4; border-left: 3px solid #1d6b5f; font-size: 10pt; }
+.rx { font-family: "PT Serif"; font-size: 20pt; font-style: italic; font-weight: 700; color: #1d6b5f; margin: 10px 0 2px; }
+.sig { margin-top: 40px; text-align: right; font-size: 9pt; }
+{% endblock %}
+{% block body %}
+<div class="lh">
+  <div class="l"><div class="clinic">{{ c.clinic|name }}</div><div class="tim">{{ bp.prescription[0] }}</div></div>
+  <div class="r"><div class="dr">{{ c.doctor|name }}</div><div class="reg">Regn. {{ reg_no }}</div></div>
+</div>
+<div class="pt"><span>{{ c.patient.name|name }}, {{ c.patient.age }} Y / {{ c.patient.sex }}</span><span>Dt. {{ doc.date|date }}</span></div>
+{% for line in c.lines %}
+{% if line == "Rx" %}<p class="rx">{{ line }}</p>{% elif " | " in line %}<p class="vit">{{ line }}</p>{% else %}<p class="line">{{ line }}</p>{% endif %}
+{% endfor %}
+<div class="sig">{% for b in bp.prescription[1:] %}<p>{{ b }}</p>{% endfor %}</div>
+{% endblock %}

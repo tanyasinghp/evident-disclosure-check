@@ -35,10 +35,11 @@ from evident.normalise import counts_for_q_meds, join_dosing_lines
 SPECS_DIR = REPO_ROOT / "data" / "specs"
 INVENTED = "(invented)"
 TEMPLATES = {
-    "lab_report": {"lab_a", "lab_b", "lab_c"},
-    "prescription": {"rx_clinic_a", "rx_clinic_b"},
-    "discharge_summary": {"discharge_a"},
+    "lab_report": {"lab_a", "lab_b", "lab_c", "lab_d"},              # lab_d: oot only
+    "prescription": {"rx_clinic_a", "rx_clinic_b", "rx_clinic_c"},   # rx_clinic_c: oot only
+    "discharge_summary": {"discharge_a", "discharge_b"},             # discharge_b: oot only
 }
+OOT_TEMPLATES = {"lab_d", "rx_clinic_c", "discharge_b"}
 Bucket = Literal["clean", "explicit_gap", "numeric_gap", "unit_trap", "drug_implied", "ambiguous", "noisy"]
 
 
@@ -182,9 +183,23 @@ class Expected(Strict):
     risk_notes: list[ExpectedRiskNote] = []
 
 
+# Checks a label override may skip, for one anchor (oot only). Each names a validator function.
+OverridableCheck = Literal["check_q_meds", "check_lab_aliases"]
+
+
+class LabelOverride(Strict):
+    """A narrow exception for an oot label the validator's knowledge cannot reach. The validator shares its
+    Q_MEDS rule and lab aliases with the systems under test, so oot documents are written naturally and a
+    correct label that those rules miss is recorded here, with the ruling, instead of rewriting the document."""
+    check: OverridableCheck
+    anchor: str
+    ruling: str = Field(min_length=10)
+    test: str | None = None   # check_lab_aliases only: the lab_thresholds.yaml key the anchor's row measures
+
+
 class CaseSpec(Strict):
     case_id: str = Field(pattern=r"^C\d{3}$")
-    split: Literal["dev", "test"]
+    split: Literal["dev", "test", "oot"]
     bucket: Bucket
     proposal_date: date
     applicant: Applicant
@@ -194,6 +209,7 @@ class CaseSpec(Strict):
     tags: list[str] = Field(min_length=1)
     difficulty: Literal["easy", "medium", "hard"]
     notes: str
+    label_overrides: list[LabelOverride] = []
 
     @model_validator(mode="after")
     def _structure(self) -> "CaseSpec":
@@ -206,10 +222,17 @@ class CaseSpec(Strict):
         for d in self.documents:
             if d.date > self.proposal_date:
                 raise ValueError(f"{d.doc_id}: document dated after proposal_date")
+            if (d.template in OOT_TEMPLATES) != (self.split == "oot"):
+                raise ValueError(f"{d.doc_id}: template {d.template!r} in split {self.split!r}; "
+                                 f"oot specs use only {sorted(OOT_TEMPLATES)}, dev/test never do")
         return self
 
     def answer(self, question_id: str) -> str | None:
         return next((d.answer for d in self.declarations if d.question_id == question_id), None)
+
+    def overridden(self, check: str) -> set[str]:
+        """Anchors whose `check` is skipped by a label override."""
+        return {o.anchor for o in self.label_overrides if o.check == check}
 
 
 # --- cross-checks ---------------------------------------------------------------
@@ -297,13 +320,19 @@ def check_strength_by_kind(spec: CaseSpec, k: Knowledge) -> list[str]:
             want = "explicit" if f.question_id == "Q_MEDS" else "implied"
         elif f.kind == "lab":
             want = "numeric"
-            if lab_test_in(f.anchor_text, k) is None:
-                errors.append(f"{where}: lab anchor names no test in lab_thresholds.yaml")
         else:  # diagnosis, hospitalisation, habit
             want = "explicit"
         if f.strength != want:
             errors.append(f"{where}: strength {f.strength!r}, but §6.1 gives {want!r} for kind {f.kind!r}")
     return errors
+
+
+def check_lab_aliases(spec: CaseSpec, k: Knowledge, use_overrides: bool = True) -> list[str]:
+    """A lab-kind anchor must name a test in lab_thresholds.yaml (its aliases are shared with the systems)."""
+    skip = spec.overridden("check_lab_aliases") if use_overrides else set()
+    return [f"{f.question_id} (lab, {f.anchor_text!r}): lab anchor names no test in lab_thresholds.yaml"
+            for f in spec.expected.findings
+            if f.kind == "lab" and f.anchor_text not in skip and lab_test_in(f.anchor_text, k) is None]
 
 
 def medication_lines(doc: SpecDocument) -> list[str]:
@@ -323,17 +352,20 @@ def regular_current_medication(spec: CaseSpec, k: Knowledge) -> list[str]:
             if counts_for_q_meds(line, (spec.proposal_date - doc.date).days, k)]
 
 
-def check_q_meds(spec: CaseSpec, k: Knowledge) -> list[str]:
+def check_q_meds(spec: CaseSpec, k: Knowledge, use_overrides: bool = True) -> list[str]:
     """With Q_MEDS answered "no": a Q_MEDS finding is expected iff some medication line counts, and
-    its anchor must sit in such a line."""
+    its anchor must sit in such a line. An oot override skips the second rule for its anchor only."""
     if spec.answer("Q_MEDS") != "no":
         return []
     meds = [normalise_ws(x) for x in regular_current_medication(spec, k)]
     found = [f for f in spec.expected.findings if f.question_id == "Q_MEDS"]
+    skip = spec.overridden("check_q_meds") if use_overrides else set()
     errors = []
     if meds and not found:
         errors.append(f"Q_MEDS answered 'no' but regular current medication present: {meds[0]!r}")
     for f in found:
+        if f.anchor_text in skip:
+            continue
         if not any(normalise_ws(f.anchor_text) in m for m in meds):
             errors.append(f"Q_MEDS finding anchor is not in a regular, current, non-supplement medication line: "
                           f"{f.anchor_text!r}")
@@ -384,6 +416,37 @@ def implied_ambiguity(spec: CaseSpec, f: ExpectedFinding, drug: str, k: Knowledg
     """Drug ambiguity for this applicant (Decision 30), using the patient's age on the document."""
     doc = min(docs_containing(spec, f.anchor_text), key=lambda d: d.date)
     return k.drugs[drug].ambiguity_for(spec.applicant.sex, doc.content.patient.age)
+
+
+OVERRIDABLE = {"check_q_meds": check_q_meds, "check_lab_aliases": check_lab_aliases}
+
+
+def check_overrides(spec: CaseSpec, k: Knowledge) -> list[str]:
+    """Label overrides are oot-only, name an expected finding's anchor, and are each needed: without the
+    override, its check must fail on that anchor. A lab-alias override names a known test for the anchor's
+    question, so the label can still be checked against thresholds (tests use `test`)."""
+    if not spec.label_overrides:
+        return []
+    if spec.split != "oot":
+        return [f"label_overrides are allowed only in the oot split (split is {spec.split!r})"]
+    errors = []
+    for o in spec.label_overrides:
+        fs = [f for f in spec.expected.findings if f.anchor_text == o.anchor]
+        want_q = "Q_MEDS" if o.check == "check_q_meds" else None
+        fs = [f for f in fs if (f.question_id == want_q if want_q else f.kind == "lab")]
+        if not fs:
+            errors.append(f"override {o.check} names no matching expected finding anchor: {o.anchor!r}")
+            continue
+        if not any(o.anchor in e for e in OVERRIDABLE[o.check](spec, k, use_overrides=False)):
+            errors.append(f"override {o.check} for {o.anchor!r} is not needed: the check passes without it")
+        if o.check == "check_lab_aliases":
+            if o.test is None or o.test not in k.lab_tests:
+                errors.append(f"override {o.check} for {o.anchor!r} needs `test`, a lab_thresholds.yaml key")
+            elif any(k.lab_tests[o.test].question != f.question_id for f in fs):
+                errors.append(f"override test {o.test!r} is for {k.lab_tests[o.test].question}, not the finding's question")
+        elif o.test is not None:
+            errors.append(f"override {o.check} for {o.anchor!r}: `test` is only for check_lab_aliases")
+    return errors
 
 
 def check_policy(spec: CaseSpec, k: Knowledge) -> list[str]:
@@ -437,8 +500,8 @@ class SpecError(ValueError):
 def validate_spec(spec: CaseSpec, k: Knowledge | None = None) -> None:
     k = k or load_knowledge()
     errors = (check_names_and_patients(spec) + check_anchors(spec) + check_declared_no(spec)
-              + check_risk_notes(spec, k) + check_strength_by_kind(spec, k)
-              + check_q_meds(spec, k) + check_q_hosp(spec, k))
+              + check_risk_notes(spec, k) + check_strength_by_kind(spec, k) + check_lab_aliases(spec, k)
+              + check_q_meds(spec, k) + check_q_hosp(spec, k) + check_overrides(spec, k))
     if not errors:  # the policy check needs anchors that resolve
         errors += check_policy(spec, k)
     if errors:

@@ -1,0 +1,36 @@
+{# oot template (M6): heading set comes from the spec; "Discharge Medication" lines are table rows, tab-separated cells. #}
+{% extends "base.html.j2" %}
+{% block style %}
+body { font-family: "PT Sans"; font-size: 10pt; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; background: #2b3f5c; color: #fff; padding: 8px 10px; }
+.hosp { font-size: 16pt; font-weight: 700; }
+.ttl { font-size: 11pt; letter-spacing: 2px; }
+.info { margin: 8px 0 6px; }
+.info td { padding: 2px 6px; font-size: 9.5pt; }
+.info td.k { color: #555; width: 18%; }
+.sec { margin-top: 8px; }
+.sec h3 { font-size: 10pt; margin: 0 0 3px; padding: 2px 6px; background: #e4e9f1; color: #2b3f5c; }
+.sec p { margin: 2px 0 2px 6px; }
+.med td { border: 0.5px solid #9aa8bd; padding: 3px 6px; font-size: 9.5pt; }
+.bp { margin-top: 22px; font-size: 8.5pt; color: #333; }
+.bp p { margin-top: 2px; }
+{% endblock %}
+{% block body %}
+{% set table_headings = ["Discharge Medication"] %}
+<div class="top"><div class="hosp">{{ c.hospital|name }}</div><div class="ttl">DISCHARGE SUMMARY</div></div>
+<table class="info">
+  <tr><td class="k">Name</td><td>{{ c.patient.name|name }}</td><td class="k">Age/Sex</td><td>{{ c.patient.age }} Y / {{ c.patient.sex }}</td></tr>
+  <tr><td class="k">UHID</td><td>HGH/{{ ref_no }}</td><td class="k">Consultant</td><td>{{ c.doctor|name }}</td></tr>
+  <tr><td class="k">DOA</td><td>{{ c.admission_date|date }}</td><td class="k">DOD</td><td>{{ c.discharge_date|date }}</td></tr>
+</table>
+{% for s in c.sections %}
+<div class="sec"><h3>{{ s.heading }}</h3>
+{% if s.heading in table_headings %}
+<table class="med">{% for line in s.lines %}<tr>{% for cell in line.split("\t") %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</table>
+{% else %}
+{% for line in s.lines %}<p>{{ line }}</p>{% endfor %}
+{% endif %}
+</div>
+{% endfor %}
+<div class="bp">{% for b in bp.discharge_summary %}<p>{{ b }}</p>{% endfor %}</div>
+{% endblock %}

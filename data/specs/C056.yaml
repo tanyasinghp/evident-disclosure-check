@@ -1,0 +1,48 @@
+# Draft for Tanya's review (M6 oot batch). All data is synthetic. Not medical advice.
+case_id: C056
+split: oot
+bucket: drug_implied
+proposal_date: 2026-11-12
+applicant: {age: 57, sex: M}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
+documents:
+  - doc_id: C056-D1
+    doc_type: prescription
+    template: rx_clinic_c
+    render: pdf
+    date: 2026-10-22
+    content:
+      clinic: "Tamarind Lane Clinic (invented)"
+      doctor: "Dr. S. Natarajan (invented), MBBS, DNB (Family Medicine)"
+      patient: {name: "Joseph Mathew (invented)", age: 57, sex: M}
+      lines:
+        - "Follow-up; c/o occasional chest tightness on exertion"
+        - "BP 126/80 mm of Hg | Pulse 72/min | Wt 76 kg"
+        - "ECG: NSR, no ST-T changes"
+        - "Rx"
+        - "Tab. Xomberdin 5 (Amlodipine 5 mg) 0-0-1 x 1 mth"
+        - "Adv: TMT; review after 1 mth"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_HTN, condition: hypertension, kind: medication, strength: implied, anchor_text: "Amlodipine 5 mg"}
+    - {question_id: Q_MEDS, condition: regular_medication, kind: medication, strength: explicit, anchor_text: "0-0-1 x 1 mth"}
+label_overrides:
+  - {check: check_q_meds, anchor: "0-0-1 x 1 mth", ruling: "1-0-0 / 0-0-1 = once daily; x 1 mth = 30 days -> regular and current, Tanya 2026-12-08"}
+tags: [oot, rx_clinic_c, label_override, drug_implied, medium_ambiguity_drug, amlodipine, brand_and_generic, q_meds, numeric_dosing]
+difficulty: hard
+notes: >-
+  Amlodipine with no written indication. It implies hypertension at medium ambiguity (also used for
+  angina, and the note records exertional chest tightness with a TMT ordered) -> refer (§6.3 rule
+  2). BP 126/80 is normal. Dosing is written "0-0-1 x 1 mth" (once at night for a month): regular
+  and current -> Q_MEDS finding, which does not set the verdict.
+  The shared Q_MEDS rule does not read numeric dosing, so that label uses an override (Decision 95). Xomberdin is an invented brand
+  (web-searched, no match).

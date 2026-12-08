@@ -36,13 +36,16 @@ def main() -> None:
             "documents": [{"doc_id": d.doc_id, "doc_type": d.doc_type, "template": d.template, "render": d.render,
                            "date": d.date.isoformat(), **doc_files(d)} for d in s.documents],
             "expected": s.expected.model_dump(),
+            # oot only (Decision 95): labels the shared rules cannot reach, with the ruling
+            **({"label_overrides": [o.model_dump(exclude_none=True) for o in s.label_overrides]}
+               if s.label_overrides else {}),
         }
     LABELS.write_text(json.dumps(labels, indent=2, ensure_ascii=False) + "\n")
-    splits = {sp: [s.case_id for s in specs if s.split == sp] for sp in ("dev", "test")}
+    splits = {sp: [s.case_id for s in specs if s.split == sp] for sp in ("dev", "test", "oot")}
     SPLITS.write_text(json.dumps(splits, indent=2) + "\n")
     outputs = sorted(p for p in GENERATED_DIR.rglob("*") if p.is_file() and p != MANIFEST) + [LABELS, SPLITS]
     MANIFEST.write_text(json.dumps({rel(p): sha256_file(p) for p in outputs}, indent=2) + "\n")
-    print(f"labels for {len(labels)} cases; dev {len(splits['dev'])} / test {len(splits['test'])}; "
+    print(f"labels for {len(labels)} cases; dev {len(splits['dev'])} / test {len(splits['test'])} / oot {len(splits['oot'])}; "
           f"manifest of {len(outputs)} files -> {rel(MANIFEST)}")
 
 

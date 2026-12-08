@@ -45,13 +45,19 @@ def test_batch_covers_every_bucket():
     assert buckets == set(get_args(Bucket))
 
 
+def _dev_test():
+    """The 50 dev/test specs. Dataset-wide quotas and mixes (§7.2) apply to these; oot is a separate set."""
+    return [s for s in (load_spec(p) for p in PATHS) if s.split != "oot"]
+
+
 def test_bucket_quotas():
     from collections import Counter
     assert set(BUCKET_QUOTA) == set(get_args(Bucket)) and sum(BUCKET_QUOTA.values()) == 50
-    counts = Counter(load_spec(p).bucket for p in PATHS)
+    specs = _dev_test()
+    counts = Counter(s.bucket for s in specs)
     over = {b: n for b, n in counts.items() if n > BUCKET_QUOTA[b]}
     assert over == {}, f"buckets over quota: {over}"
-    if len(PATHS) == 50:
+    if len(specs) == 50:
         assert dict(counts) == BUCKET_QUOTA
 
 
@@ -259,6 +265,9 @@ from evident.specs import LabRow, lab_test_in, normalise_ws
 
 K = load_knowledge()
 WORSE = {"normal": 0, "borderline": 1, "abnormal": 2}
+# A BP reading in a free-text line: "BP: 150/96 mmHg" or, in the oot vitals strip, "BP 156/98 mm of Hg".
+# Widened from "BP: " for oot; it matches no new line in any dev/test spec (checked 2026-12-08).
+BP_LINE = _re.compile(r"BP:?\s*(\d+)/(\d+)")
 
 
 def _range(text):
@@ -270,8 +279,10 @@ def _range(text):
     return (nums[0], nums[1]) if len(nums) >= 2 else (None, None)
 
 
-def _row_status(row: LabRow) -> str:
-    name = lab_test_in(row.test, K)
+def _row_status(row: LabRow, name: str | None = None) -> str:
+    """Status from the thresholds. `name` comes from an oot lab-alias override (Decision 95) when the row's
+    test is not a known alias."""
+    name = name or lab_test_in(row.test, K)
     test = K.lab_tests[name]
     if test.source == "components":
         return K.reading_status(name, [float(x) for x in row.value.split("/")])
@@ -288,12 +299,13 @@ def _row_status(row: LabRow) -> str:
 
 def _anchor_status(spec, anchor):
     a = normalise_ws(anchor)
+    alias = {o.anchor: o.test for o in spec.label_overrides if o.check == "check_lab_aliases"}
     for d in spec.documents:
         for row in getattr(d.content, "tests", []):
             if a in normalise_ws(row.line()):
-                return _row_status(row)
+                return _row_status(row, alias.get(anchor))
         for line in getattr(d.content, "lines", []):
-            m = _re.search(r"BP: (\d+)/(\d+)", line)
+            m = BP_LINE.search(line)
             if m and a in normalise_ws(line):
                 return K.reading_status("bp", [int(m.group(1)), int(m.group(2))])
     raise AssertionError(f"{spec.case_id}: no lab row or BP line for {anchor!r}")
@@ -335,7 +347,7 @@ def test_batch2_must_include_list():
 
 
 def test_split_is_about_thirty_percent_dev():
-    specs = [load_spec(p) for p in PATHS]
+    specs = _dev_test()
     dev = sum(s.split == "dev" for s in specs)
     assert 0.25 <= dev / len(specs) <= 0.35
 
@@ -365,7 +377,7 @@ def test_every_lab_value_is_labelled(path):
     readings = []
     for d in spec.documents:
         readings += [(r.line(), r) for r in getattr(d.content, "tests", []) if lab_test_in(r.test, K)]
-        readings += [(line, None) for line in getattr(d.content, "lines", []) if _re.search(r"BP: \d+/\d+", line)]
+        readings += [(line, None) for line in getattr(d.content, "lines", []) if BP_LINE.search(line)]
     for text, row in readings:
         name = lab_test_in(row.test if row else text, K)
         if spec.answer(K.lab_tests[name].question) != "no":
@@ -395,10 +407,10 @@ def test_mix_off_arithmetic():
 
 
 def test_verdict_mix_near_target():
-    """~30% clear / 35% refer / 35% likely across all 50 specs. Warns, never fails."""
+    """~30% clear / 35% refer / 35% likely across the 50 dev/test specs. Warns, never fails."""
     import warnings
     from collections import Counter
-    specs = [load_spec(p) for p in PATHS]
+    specs = _dev_test()
     if len(specs) < 50:
         return  # incomplete dataset; the mix is checked once all 50 specs exist
     mix = Counter(s.expected.verdict for s in specs)
@@ -432,7 +444,7 @@ def test_trap_tagged_cases_contain_their_trap(path):
 
 def test_trap_tags_in_both_splits():
     """Decision 40: each extraction-trap tag appears in at least one dev and one test spec."""
-    specs = [load_spec(p) for p in PATHS]
+    specs = _dev_test()
     if len(specs) < 50:
         return
     for tag in TRAP_MARKERS:
@@ -518,3 +530,87 @@ def test_q_meds_finding_requires_current_medication():
     raw["documents"][0]["date"] = "2026-04-05"
     with pytest.raises(SpecError, match="not in a regular, current"):
         _validate(raw)
+
+
+# --- oot set and label overrides (Decisions 95, 96) -----------------------------------
+
+OOT_OVERRIDES = {   # every override in the dataset; the oot report lists the same set
+    ("C055", "check_lab_aliases", "FBG 7.3"),
+    ("C056", "check_q_meds", "0-0-1 x 1 mth"),
+    ("C058", "check_q_meds", "on OHA x 3 yrs"),
+    ("C059", "check_q_meds", "1-0-0 x 1 mth"),
+}
+
+
+def test_oot_set():
+    from collections import Counter
+    oot = [s for s in (load_spec(p) for p in PATHS) if s.split == "oot"]
+    assert [s.case_id for s in oot] == [f"C{i:03d}" for i in range(51, 61)]
+    assert Counter(s.expected.verdict for s in oot) == {"clear": 3, "refer": 4, "likely_non_disclosure": 3}
+    assert {d.template for s in oot for d in s.documents} == {"rx_clinic_c", "lab_d", "discharge_b"}
+    assert [d.doc_id for s in oot for d in s.documents if d.render == "scan"] == ["C057-D1"]
+
+
+def test_label_overrides_only_in_oot_and_all_listed():
+    specs = [load_spec(p) for p in PATHS]
+    assert [s.case_id for s in specs if s.split != "oot" and s.label_overrides] == []
+    found = {(s.case_id, o.check, o.anchor) for s in specs for o in s.label_overrides}
+    assert found == OOT_OVERRIDES
+    assert all("Tanya" in o.ruling for s in specs for o in s.label_overrides)
+
+
+def test_override_is_needed_without_it():
+    """Each override skips a check that fails without it, and only that check."""
+    for case, check, anchor in OOT_OVERRIDES:
+        raw = _raw(case)
+        raw["label_overrides"] = [o for o in raw["label_overrides"] if o["anchor"] != anchor]
+        msg = "not in a regular, current" if check == "check_q_meds" else "lab anchor names no test"
+        with pytest.raises(SpecError, match=msg):
+            _validate(raw)
+
+
+def test_rejects_override_outside_oot():
+    raw = _raw("C011")
+    raw["label_overrides"] = [{"check": "check_q_meds", "anchor": "1 HS x 90 days", "ruling": "test ruling, x"}]
+    with pytest.raises(SpecError, match="allowed only in the oot split"):
+        _validate(raw)
+
+
+def test_rejects_override_that_is_not_needed():
+    raw = _raw("C059")
+    lines = raw["documents"][0]["content"]["lines"]
+    lines[lines.index("Tab. Zyquorel 40 1-0-0 x 1 mth")] = "Tab. Zyquorel 40 1-0-0 (OD) x 30 days"
+    raw["expected"]["findings"][1]["anchor_text"] = "1-0-0 (OD) x 30 days"
+    raw["label_overrides"][0]["anchor"] = "1-0-0 (OD) x 30 days"
+    with pytest.raises(SpecError, match="is not needed"):
+        _validate(raw)
+
+
+def test_rejects_override_naming_no_finding():
+    raw = _raw("C056")
+    raw["label_overrides"][0]["anchor"] = "Amlodipine 5 mg"   # the Q_HTN anchor, not a Q_MEDS finding
+    with pytest.raises(SpecError, match="names no matching expected finding"):
+        _validate(raw)
+
+
+@pytest.mark.parametrize("test,msg", [(None, "needs `test`"), ("ldl_cholesterol", "is for Q_LIPIDS")])
+def test_lab_alias_override_needs_matching_test(test, msg):
+    raw = _raw("C055")
+    raw["label_overrides"][0]["test"] = test
+    with pytest.raises(SpecError, match=msg):
+        _validate(raw)
+
+
+def test_lab_alias_override_label_is_checked_against_thresholds():
+    """C055: FBG 7.3 mmol/L x 18 = 131.4 mg/dL, abnormal as fasting glucose."""
+    spec = load_spec(next(p for p in PATHS if p.stem == "C055"))
+    assert lab_test_in("FBG", K) is None
+    assert _anchor_status(spec, "FBG 7.3") == "abnormal"
+
+
+@pytest.mark.parametrize("case,template", [("C001", "lab_d"), ("C052", "lab_a")])
+def test_oot_templates_only_in_oot(case, template):
+    raw = _raw(case)
+    raw["documents"][0]["template"] = template
+    with pytest.raises(ValidationError, match="oot specs use only"):
+        CaseSpec.model_validate(raw)

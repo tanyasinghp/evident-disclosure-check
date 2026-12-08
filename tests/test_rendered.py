@@ -96,10 +96,13 @@ def test_scan_degradation_is_deterministic(tmp_path, monkeypatch):
 
 
 def test_every_scan_has_exactly_one_profile():
+    """dev/test: one scan per profile. oot: one scan, of a new template (C057-D1, skewed_scan)."""
     from evident.render import scan_profile
-    scans = [(s, d) for s, d in DOCS if d.render == "scan"]
+    scans = [(s, d) for s, d in DOCS if d.render == "scan" and s.split != "oot"]
     assert len(scans) == 3
     assert sorted(scan_profile(s, d) for s, d in scans) == ["handwritten_style", "low_contrast", "skewed_scan"]
+    oot = [(s, d) for s, d in DOCS if d.render == "scan" and s.split == "oot"]
+    assert [(d.doc_id, d.template, scan_profile(s, d)) for s, d in oot] == [("C057-D1", "rx_clinic_c", "skewed_scan")]
 
 
 

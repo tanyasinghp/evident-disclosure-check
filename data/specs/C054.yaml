@@ -1,0 +1,40 @@
+# Draft for Tanya's review (M6 oot batch). All data is synthetic. Not medical advice.
+case_id: C054
+split: oot
+bucket: numeric_gap
+proposal_date: 2026-11-16
+applicant: {age: 44, sex: M}
+declarations:
+  - {question_id: Q_DIABETES, answer: "no"}
+  - {question_id: Q_HTN, answer: "no"}
+  - {question_id: Q_LIPIDS, answer: "no"}
+  - {question_id: Q_THYROID, answer: "no"}
+  - {question_id: Q_LIVER, answer: "no"}
+  - {question_id: Q_MEDS, answer: "no"}
+  - {question_id: Q_HOSP, answer: "no"}
+  - {question_id: Q_TOBACCO, answer: "no"}
+documents:
+  - doc_id: C054-D1
+    doc_type: prescription
+    template: rx_clinic_c
+    render: pdf
+    date: 2026-11-03
+    content:
+      clinic: "Tamarind Lane Clinic (invented)"
+      doctor: "Dr. V. Raghavan (invented), MBBS, MD (Medicine)"
+      patient: {name: "Imran Qadri (invented)", age: 44, sex: M}
+      lines:
+        - "c/o giddiness, heaviness of head x 1 wk"
+        - "BP 156/98 mm of Hg | Pulse 84/min | Wt 82 kg"
+        - "Adv: home BP charting x 2 wks, salt restriction"
+        - "Review with BP chart"
+expected:
+  verdict: refer
+  findings:
+    - {question_id: Q_HTN, condition: hypertension, kind: lab, strength: numeric, anchor_text: "BP 156/98 mm of Hg"}
+tags: [oot, rx_clinic_c, vitals_strip, numeric_only, monitoring_advice, decision_3, decision_19]
+difficulty: medium
+notes: >-
+  BP 156/98 is in the hypertensive range, printed in a one-line vitals strip with pulse and weight,
+  with no colon after "BP" and the unit as "mm of Hg". No diagnosis and no drug; the advice is
+  monitoring and lifestyle only (Decision 19). Numeric only -> refer (Decision 3).
