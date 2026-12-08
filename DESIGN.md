@@ -47,8 +47,8 @@ I did it this way for three reasons:
   the document text before the finding can count.
 
 The trade-off is that the code only knows what I've taught it. The failure analysis shows that three of
-hybrid's four out-of-template misses happened after the LLM's step: two in the knowledge files and one
-in OCR combined with how the code treats undated evidence.
+hybrid's four out-of-template misses were lost outside the LLM: two in the knowledge files, and one in
+OCR combined with how the code treats undated evidence.
 
 ## 3. The pipeline
 
@@ -250,6 +250,11 @@ that:
 - **Test, then oot, then no fixes.** Both results are final as committed (tag `m6-results`).
 - **Every number in the reports is computed from saved run files.** Nothing is typed in by hand.
 
+After the results, I edited some code comments and docstrings to remove references to my private
+planning notes. Behaviour is unchanged: the code's syntax trees (ignoring docstrings), the parsed
+knowledge files and the JSON schemas sent to the model are all identical. The exact code behind the
+results is at the m6-results tag.
+
 ### Metrics
 
 - **Verdict accuracy**, mean and standard deviation over 5 seeded runs for the LLM systems. rules_only
@@ -283,9 +288,9 @@ The short version, from the failure analysis:
 1. **Fail towards refer when unsure.** A flagged or unreadable value, or undated evidence on a question
    with a time window, should cap at refer, not disappear or count as current.
 2. **Let the lexicon remove the LLM's condition tags, not just swap them.** The LLM's most common
-   extraction error was tagging a symptom as a condition, and the current check can't undo it. On its own
-   this would also have turned four correct likely case-runs into clear, because the wrong tag was all
-   they had, so the lexicon has to grow first.
+   extraction error was tagging a symptom as a condition, and the current check can't undo it. In a
+   what-if replay on the saved runs, this change on its own would also have turned four correct likely
+   case-runs into clear, because the wrong tag was all they had, so the lexicon has to grow first.
 3. **Treat the knowledge files as the product.** Aliases, unit spellings and dosing notations are where
    the system met real variety and lost. They need to grow from real documents, with their own tests.
 4. **Build a bigger out-of-template set before tuning anything.** Ten cases showed the problem but

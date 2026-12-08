@@ -75,16 +75,34 @@ or an unrelated diagnosis and gave it a proposal-form condition:
 | C058 (oot) | c/o tingling in both feet | diabetes | 4 of 5 |
 | C060 (oot) | Dengue fever with thrombocytopenia | lipids | 5 of 5 |
 | C003 (test) | admission for loose motions and vomiting | diabetes | 1 of 5 |
+| C007 (test) | c/o fatigue, weight gain x 3 months | thyroid | 1 of 5 |
 | C025 (test) | Acute febrile illness (viral), resolved | diabetes | 4 of 5 |
 | C050 (test) | admission for cough and breathlessness | diabetes | 1 of 5 |
 | C008 (test) | Imp: PCOS | lipids | 5 of 5 |
 
-In C058, C003 and C025 the verdict was already likely for other reasons, so the damage was to the
+In C058, C003, C007 and C025 the verdict was already likely for other reasons, so the damage was to the
 evidence, not the outcome. C058 is a good example: the verdict was right, but the diabetes finding came
 from the tingling line rather than "on OHA x 3 yrs". In C060 (3 of 5 runs) and C050 (1 run), the wrong
 tag was the only thing that made the verdict likely: the right answer for the wrong reason. Where it did
 change the verdict, it pushed towards accusing the applicant: C056 became likely on 4 of 5 runs, C008 on
 all 5 and C054 on one, when all three should have been refer.
+
+**Where hybrid's dangerous misses on test came from.** All 7 of the 60 likely case-runs it called clear
+were lost at extraction, on text that ingest had read correctly:
+
+- **C022, runs 1–4.** "Advised low-fat diet and regular exercise for high cholesterol" was tagged
+  hypertension on all 5 runs, so my cholesterol-advice rule never applied. On run 0 the LDL 168 row
+  still gave a numeric finding (refer). On runs 1–4 the LLM named that fact "Lipid profile", which
+  isn't a lab alias, so nothing was left.
+- **C050, runs 1 and 3.** `k/c/o HTN x 5 years on Tab. Zyquorel 40 (Telmisartan 40 mg) OD.` was
+  extracted only as the drug, marked suspected, so it implied nothing, and the admission wasn't
+  extracted. The scan wasn't the problem: OCR read that line correctly.
+- **C003, run 1.** `Known case of Type 2 DM x 4 years, on OHA.` came back with no condition tag, and
+  the admission wasn't extracted.
+
+In C022 and C003 my lexicon names the right condition in the quoted text. But the cross-check only
+looks at diagnoses, not advice, and it never fills in a missing tag, so neither was caught. On test
+the dangerous misses came from the LLM's reading; on oot, most losses happened outside the LLM.
 
 **"h/o" read as family history.** In C057, `h/o hypothyroidism x 2 yrs` was extracted with
 assertion `family_history` on all 5 runs, so the explicit evidence vanished. "h/o" means the patient's
@@ -155,11 +173,14 @@ case.
 None of this was done. The test and oot sets have now been looked at closely, so any fix measured on
 them would be measured on data I've already seen. A v2 needs a new held-out set.
 
+Some figures in this table are what-ifs: scripts/whatif_proposals.py replays the frozen verdict policy on
+the saved traces. They are not evaluation results.
+
 | Change | Cases it should fix | What it could break |
 |---|---|---|
-| A flagged or unconvertible value for a known test becomes an "unresolved" finding that caps at refer, instead of disappearing | C055 (once FBG is known), C016, C054 | More refers. On these runs C052 (5 runs, its unit problem) and C051 (4 runs, a normal BP written in "mm of Hg") would have become refer, which is wrong |
-| Undated evidence on a question with a look-back window is treated as stale (cap at refer), instead of never going stale | C057 | A recent document whose date OCR misses would drop from likely to refer, the safer direction |
-| Let the cross-check remove a condition tag when the line names no form condition, or only an `other` term | Verdict: C008, C056. Evidence only: C025, C058, C003 | On these runs it would also turn C060 (3 of 5 runs) and C050 (1 run) from likely into clear, because the wrong tag was all they had, and C054 run 1 would go from likely to clear, still wrong. Real diagnoses written in words my lexicon doesn't have would be lost too. The lexicon becomes load-bearing |
+| A flagged or unconvertible value for a known test becomes an "unresolved" finding that caps at refer, instead of disappearing | C016 (5 runs) and C054 (4 runs) (what-if); C055 too, once FBG is known | More refers. On these runs C052 (5 runs, its unit problem) and C051 (4 runs, a normal BP written in "mm of Hg") would have become refer, which is wrong (what-if) |
+| Undated evidence on a question with a look-back window is treated as stale (cap at refer), instead of never going stale | C057, all 5 runs (what-if) | A recent document whose date OCR misses would drop from likely to refer, the safer direction |
+| Let the cross-check remove a condition tag when the line names no form condition, or only an `other` term | Verdict: C008 (5 runs), C056 (4 runs). Evidence only: C003, C007, C025, C058, C060 (runs 0 and 2) (what-if) | On these runs it would also turn C060 (3 of 5 runs) and C050 (1 run) from likely into clear, because the wrong tag was all they had, and C054 run 1 would go from likely to clear, still wrong (what-if). Real diagnoses written in words my lexicon doesn't have would be lost too. The lexicon becomes load-bearing |
 | Add the missing knowledge: "FBG", "mm of Hg", "1-0-0 / 0-0-1" dosing with "x 1 mth" courses, "on OHA" | C055, C054, C059, C056, C058 | Nothing much, but each is a patch for a case I've already seen, which is exactly how rules_only overfit |
 | When the unit field holds a `[range] unit`, split it, or fall back to the unit in the quote | C052, C057's lab report | Low risk |
 | Add "h/o = patient's own history" to the extraction prompt, with an example | C057 | Needs a re-check on dev that family-history traps still work |
