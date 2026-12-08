@@ -38,7 +38,7 @@ expected:
 tags: [written_indication_other_condition, high_ambiguity_drug, pcos, q_meds_only]
 difficulty: hard
 notes: >-
-  Required by SPEC §11 M2. Metformin has a written indication for a different condition (PCOS),
+  Required by §11 M2. Metformin has a written indication for a different condition (PCOS),
   so it implies nothing for diabetes (§6.1) and there is no Q_DIABETES finding. PCOS matches no
   proposal-form question. The 3-month BD course is current at the proposal date -> Q_MEDS
   finding only -> refer (§6.3 rule 3).

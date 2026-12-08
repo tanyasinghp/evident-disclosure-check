@@ -1,6 +1,6 @@
 # Prompt changelog
 
-Prompts are tuned on the dev split only (SPEC §2.6). Each entry names the run that motivated it.
+Prompts are tuned on the dev split only (§2.6). Each entry names the run that motivated it.
 All data is synthetic. Not medical advice.
 
 ## extract.md
@@ -45,7 +45,7 @@ All data is synthetic. Not medical advice.
 
 ## llm_only.md (baselines/prompts/llm_only.md)
 
-- **llm-only-v1** (2026-12-04): the M1 prompt (experiments/mini/prompt.md) rewritten with SPEC §6 in words:
+- **llm-only-v1** (2026-12-04): the M1 prompt (experiments/mini/prompt.md) rewritten with §6 in words:
   only questions answered "no" count; strength definitions (explicit, implied, numeric, Q_MEDS); what is not
   evidence (negated, suspected, family history, lifestyle/monitoring advice alone, a written purpose naming
   another condition); look-back windows; verdict rules. No thresholds table and no drug map (Decision 84; a

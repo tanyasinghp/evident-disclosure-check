@@ -1,4 +1,4 @@
-"""The 6-stage pipeline (SPEC §4): ingest → extract → normalise → compare → verify → decide.
+"""The 6-stage pipeline (§4): ingest → extract → normalise → compare → verify → decide.
 
 The extract stage is pluggable:
   - LLMExtractor: one Ollama call per document (hybrid, end to end; M6).

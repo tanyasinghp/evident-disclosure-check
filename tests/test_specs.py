@@ -37,7 +37,7 @@ def test_every_anchor_appears_in_document_content(path):
 
 
 BUCKET_QUOTA = {"clean": 11, "explicit_gap": 12, "numeric_gap": 7, "unit_trap": 6,
-                "drug_implied": 6, "ambiguous": 5, "noisy": 3}   # SPEC §7.2, Decision 36
+                "drug_implied": 6, "ambiguous": 5, "noisy": 3}   # §7.2, Decision 36
 
 
 def test_batch_covers_every_bucket():
@@ -322,7 +322,7 @@ def test_lab_labels_match_thresholds(path):
 
 
 def test_batch2_must_include_list():
-    """SPEC §11 M3 batch 2 / Decision 25."""
+    """§11 M3 batch 2 / Decision 25."""
     specs = {s.case_id: s for s in (load_spec(p) for p in PATHS)}
     b2 = [specs[f"C{i:03d}"] for i in range(11, 21)]
 

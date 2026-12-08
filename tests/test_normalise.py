@@ -1,4 +1,4 @@
-"""normalise.py (SPEC §11 M4): every conversion and threshold, edge values at cut-offs (Decision 64),
+"""normalise.py (§11 M4): every conversion and threshold, edge values at cut-offs (Decision 64),
 lab ranges, BP readings, drug map and ambiguity, written indications (Decision 63), habits, Q_MEDS
 on hand-written lines (Decision 65), windows (§6.5) and the patient-age fallback (Decision 62).
 All data is synthetic. Not medical advice."""

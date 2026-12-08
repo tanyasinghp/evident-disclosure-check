@@ -1,4 +1,4 @@
-"""M6 report (SPEC §8.4): reports/eval_<YYYYMMDD-HHMM>.md from a runs/eval_<split>_<ts>/ directory.
+"""M6 report (§8.4): reports/eval_<YYYYMMDD-HHMM>.md from a runs/eval_<split>_<ts>/ directory.
 
   python eval/report.py [RUN_DIR]        # default: the latest runs/eval_*
 

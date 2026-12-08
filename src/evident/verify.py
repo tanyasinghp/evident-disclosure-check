@@ -1,4 +1,4 @@
-"""Deterministic evidence verification (SPEC §4 stage 5, §6.2 step 2).
+"""Deterministic evidence verification (§4 stage 5, §6.2 step 2).
 
 `check_quote` (M1) checks one quote against one text. `verify_findings` (M5) checks every evidence
 span of every finding against the document it cites. Strict (M5 A2): a finding is verified only if all

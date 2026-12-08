@@ -1,5 +1,5 @@
 """Specs -> data/labels.json and data/splits.json, plus a manifest of every generated file's
-SHA-256 (SPEC §7.4 step 3). labels.json is generated from specs and never hand-edited.
+SHA-256 (§7.4 step 3). labels.json is generated from specs and never hand-edited.
 """
 
 import json

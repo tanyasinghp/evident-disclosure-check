@@ -1,4 +1,4 @@
-"""M4 extraction metrics (SPEC §11 M4, Decisions 68, 69, 71, 72). Evaluation side: reads specs.
+"""M4 extraction metrics (§11 M4, Decisions 68, 69, 71, 72). Evaluation side: reads specs.
 
 Rows come from runs/extract_<split>_<ts>/extractions.jsonl, one per (run_idx, document):
   {run_idx, seed, case_id, doc_id, extraction: DocumentExtraction, normalised: NormalisedDocument | None,

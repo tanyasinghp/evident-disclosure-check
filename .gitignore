@@ -20,8 +20,3 @@ runs/*
 !runs/eval_*/
 data/generated/*
 !data/generated/.gitkeep
-
-# agent instructions and planning notes: kept local, never committed
-CLAUDE.md
-SPEC.md
-.claude/

@@ -1,4 +1,4 @@
-# Proposal-form questions (SPEC Appendix C) and look-back windows (SPEC §6.5, Decision 16).
+# Proposal-form questions (Appendix C) and look-back windows (§6.5, Decision 16).
 # Windows are measured back from the case's proposal_date.
 # For synthetic test-case design only. Not medical advice.
 #

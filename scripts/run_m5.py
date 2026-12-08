@@ -1,4 +1,4 @@
-"""M5 dev runs for the three systems (SPEC §8.1, §11 M5). Dev split only; test is untouched until M6.
+"""M5 dev runs for the three systems (§8.1, §11 M5). Dev split only; test is untouched until M6.
 
   python scripts/run_m5.py --system hybrid        # replays runs/extract_dev_20261201-233900 (5 seeds, no LLM)
   python scripts/run_m5.py --system rules_only    # regex, no LLM; deterministic, one run

@@ -1,4 +1,4 @@
-# Unit conversions (SPEC Appendix A). Applied in code before thresholds; never in prompts.
+# Unit conversions (Appendix A). Applied in code before thresholds; never in prompts.
 # For synthetic test-case design only. Not medical advice.
 # Form: canonical = value * multiply / divide + add   (defaults: multiply 1, divide 1, add 0).
 

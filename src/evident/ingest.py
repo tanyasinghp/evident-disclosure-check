@@ -1,4 +1,4 @@
-"""Stage 1 — ingest (SPEC §4, §6.0). Document file(s) → DocumentText with readability.
+"""Stage 1 — ingest (§4, §6.0). Document file(s) → DocumentText with readability.
 
 - PDFs: PyMuPDF text per page. A page with fewer than `min_alnum_per_page` alphanumeric characters
   is rasterised and OCR'd (fallback for image-only PDFs).
@@ -23,7 +23,7 @@ from evident.config import IngestConfig
 from evident.models import DocType, DocumentText
 
 TESSERACT_CONFIG = "--psm 4"   # same as scripts/render_check.py (M3)
-RASTER_DPI = 200               # same as the dataset's scans (SPEC §7.4)
+RASTER_DPI = 200               # same as the dataset's scans (§7.4)
 
 
 @dataclass(frozen=True)

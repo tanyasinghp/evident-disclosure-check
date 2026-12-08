@@ -1,4 +1,4 @@
-"""Stage 2 — extract (SPEC §4). One LLM call per document → DocumentExtraction.
+"""Stage 2 — extract (§4). One LLM call per document → DocumentExtraction.
 
 - The prompt receives the document text only: no declarations, applicant age or sex, or proposal
   date (Decision 67). `render_messages` takes a DocumentText and nothing else.

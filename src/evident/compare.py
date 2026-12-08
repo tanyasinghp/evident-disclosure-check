@@ -1,4 +1,4 @@
-"""Stage 4: normalised facts + proposal form → findings and risk notes (SPEC §6.1, §6.2 step 1, §6.4, §6.5).
+"""Stage 4: normalised facts + proposal form → findings and risk notes (§6.1, §6.2 step 1, §6.4, §6.5).
 
 All of it is code. Strength comes from the fact kind (§6.1), never from the LLM. One finding per
 (fact, implied condition); `collapse` reduces them to one per question for matching only (§8.2) —

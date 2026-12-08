@@ -1,5 +1,5 @@
 """pipeline.py: stored-run replay with no LLM call, failure floor (M5 A6), and the §6.0 unreadable-document
-fixtures (SPEC §11 M5): a blank white A4 page and a rendered page blurred at Gaussian radius 6, each paired
+fixtures (§11 M5): a blank white A4 page and a rendered page blurred at Gaussian radius 6, each paired
 with a readable document whose own evidence gives clear / refer / likely_non_disclosure.
 Fixtures are drawn here; no dataset files. All data is synthetic. Not medical advice."""
 

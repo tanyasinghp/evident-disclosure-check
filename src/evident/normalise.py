@@ -1,4 +1,4 @@
-"""Stage 3 — normalise (SPEC §4, §6.1, §6.5). CODE ONLY: no LLM, no prompts.
+"""Stage 3 — normalise (§4, §6.1, §6.5). CODE ONLY: no LLM, no prompts.
 
 ExtractedFact → NormalisedFact: lab-test matching, unit conversion, banding (fixed bands, lab
 ranges, BP readings), drug → condition with applicant-specific ambiguity, written-indication

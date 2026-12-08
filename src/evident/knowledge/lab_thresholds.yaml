@@ -1,4 +1,4 @@
-# Lab thresholds (SPEC Appendix A, §6.1, §6.4). Code reads this file; prompts never do.
+# Lab thresholds (Appendix A, §6.1, §6.4). Code reads this file; prompts never do.
 # For synthetic test-case design only. Not medical advice.
 # Every entry has `verify: true` until Tanya checks it against a clinical reference.
 #

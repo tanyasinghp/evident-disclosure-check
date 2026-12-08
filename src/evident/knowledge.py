@@ -1,4 +1,4 @@
-"""Typed loaders for src/evident/knowledge/*.yaml (SPEC §6, Appendices A–C).
+"""Typed loaders for src/evident/knowledge/*.yaml (§6, Appendices A–C).
 
 Loading validates structure only. Applying thresholds and conversions is
 normalise.py (M4); applying windows and ambiguity is decide.py (M5).

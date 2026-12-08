@@ -1,4 +1,4 @@
-"""rules_only baseline (SPEC §8.1, Decision 84): regex extraction over the ingested text, no LLM.
+"""rules_only baseline (§8.1, Decision 84): regex extraction over the ingested text, no LLM.
 
 Only the extract stage differs from hybrid. Facts found here go through the same normalise → compare →
 verify → decide and the same knowledge files (lab aliases, drug map, conditions.yaml), so the comparison

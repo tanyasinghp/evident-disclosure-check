@@ -1,7 +1,7 @@
 """ingest.py: Otsu binarisation, OCR, and §6.0 readability (Decisions 59-61).
 
 Fixtures are drawn with PyMuPDF in the test (no dataset files): a text page, a blank page, and the
-text page blurred at Gaussian radius 6 (SPEC §11 M5). The verdict-level unreadable-document test is M5.
+text page blurred at Gaussian radius 6 (§11 M5). The verdict-level unreadable-document test is M5.
 All data is synthetic. Not medical advice."""
 
 import shutil

@@ -1,4 +1,4 @@
-"""Frozen copy of the data model the M1/M1b mini runs used (before the SPEC §5 rewrite, Decision 15).
+"""Frozen copy of the data model the M1/M1b mini runs used (before the §5 rewrite, Decision 15).
 
 M1 asked the LLM for a free-text `condition`. src/evident/models.py now uses the
 Condition enum, so the mini experiment keeps its own schema here to stay

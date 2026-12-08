@@ -6,7 +6,7 @@
 
 Writes runs/extract_dev_<ts>/{meta.json, ingest.json, extractions.jsonl} and then
 reports/extraction_dev.md (via eval/extraction_report.py). Only the dev split is allowed here:
-the prompt is tuned on dev only (SPEC §2.6).
+the prompt is tuned on dev only (§2.6).
 The pipeline side (ingest/extract/normalise) sees only CaseInput; specs are read here to build that
 input and, in the report, to score. All data is synthetic. Not medical advice.
 """

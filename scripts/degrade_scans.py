@@ -1,4 +1,4 @@
-"""Rasterise and degrade documents with `render: scan` (SPEC §7.4 step 2).
+"""Rasterise and degrade documents with `render: scan` (§7.4 step 2).
 
 Profile from the case tags: skewed_scan, low_contrast or handwritten_style. Seeded per doc_id
 from config.yaml's seed, so output is byte-identical across runs.

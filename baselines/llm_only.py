@@ -1,4 +1,4 @@
-"""llm_only baseline (SPEC §8.1, Decision 84): one structured Ollama call per case.
+"""llm_only baseline (§8.1, Decision 84): one structured Ollama call per case.
 
 Input: the same ingested document text hybrid sees, the proposal date, applicant age and sex, and the
 declarations. The prompt states §6 in words (strengths, windows, verdict rules) but has no thresholds

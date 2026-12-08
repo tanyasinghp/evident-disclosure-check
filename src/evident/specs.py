@@ -1,11 +1,11 @@
-"""Case-spec validator (SPEC §7.1). Specs are the single source of truth for labels.
+"""Case-spec validator (§7.1). Specs are the single source of truth for labels.
 
 Two layers:
 1. Pydantic models check structure (types, enums, required fields, per-doc-type content).
 2. `load_spec` adds cross-checks that need the whole case or the knowledge files:
    anchors present in document text, findings only for questions answered "no",
    invented-name markers, patient consistency, and the expected verdict recomputed
-   from the expected findings under SPEC §6.3.
+   from the expected findings under §6.3.
 
 The §6.3 recomputation here labels *expected* findings only. It is not decide.py (M5),
 which works on predicted findings; M5 tests can compare the two.
@@ -450,7 +450,7 @@ def check_overrides(spec: CaseSpec, k: Knowledge) -> list[str]:
 
 
 def check_policy(spec: CaseSpec, k: Knowledge) -> list[str]:
-    """Recompute the expected verdict from the expected findings under SPEC §6.3."""
+    """Recompute the expected verdict from the expected findings under §6.3."""
     errors: list[str] = []
     level = [f for f in spec.expected.findings if f.question_id != "Q_MEDS"]
     meds = [f for f in spec.expected.findings if f.question_id == "Q_MEDS"]

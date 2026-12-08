@@ -1,4 +1,4 @@
-"""Stage 6: findings → verdict (SPEC §6.0, §6.3). Written from SPEC §6 alone; it does not read case specs.
+"""Stage 6: findings → verdict (§6.0, §6.3). Written from §6 alone; it does not read case specs.
 
 Input findings are uncollapsed (M5 A3) and carry `dropped_reason` from compare (§6.2 step 1) and verify
 (§6.2 step 2); dropped findings are ignored here. All data is synthetic. Not medical advice.

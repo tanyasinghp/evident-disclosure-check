@@ -1,4 +1,4 @@
-"""Render every case-spec document to a clean PDF, plus its extracted text (SPEC §7.4 step 1).
+"""Render every case-spec document to a clean PDF, plus its extracted text (§7.4 step 1).
 
 Outputs (gitignored): data/generated/pdf/<doc_id>.pdf and data/generated/text/<doc_id>.txt.
 Scanned documents also get a clean PDF here; degrade_scans.py rasterises and degrades it.

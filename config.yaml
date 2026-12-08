@@ -18,7 +18,7 @@ eval:
 
 ingest:
   # A document is unreadable if it yields fewer alphanumeric characters than this per page
-  # (PDF text or OCR), or, for scans, a mean Tesseract word confidence below this (SPEC §6.0).
+  # (PDF text or OCR), or, for scans, a mean Tesseract word confidence below this (§6.0).
   # Dataset on 2026-11-24: lowest clean page 253 chars; scans 88.5-94.6 mean confidence;
   # a blank page gives 0 chars, a heavily blurred scan 64 chars / 28.4 confidence.
   min_alnum_per_page: 100

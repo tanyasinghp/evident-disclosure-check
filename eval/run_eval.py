@@ -1,4 +1,4 @@
-"""M6 evaluation runner (SPEC §8, §11 M6): all three systems on one split, k runs, resumable.
+"""M6 evaluation runner (§8, §11 M6): all three systems on one split, k runs, resumable.
 
   python eval/run_eval.py                       # split and k from config.yaml (eval.split, eval.k_runs)
   python eval/run_eval.py --cases C001 C033 --k 1 --systems rules_only hybrid    # smoke

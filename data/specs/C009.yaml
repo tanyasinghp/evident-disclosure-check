@@ -35,7 +35,7 @@ expected:
 tags: [drug_implied, stale_drug_evidence, old_document, decision_16, brand_and_generic]
 difficulty: hard
 notes: >-
-  Same prescription lines as the SPEC §7.1 example, but dated 3 years before the proposal.
+  Same prescription lines as the §7.1 example, but dated 3 years before the proposal.
   Drug-implied evidence older than 2 years is stale and caps the verdict at refer (Decision 16).
   The 30-day course ended long before the proposal and the Rx is older than 90 days, so it is
   not current medication: no Q_MEDS finding.

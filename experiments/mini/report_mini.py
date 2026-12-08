@@ -495,7 +495,7 @@ in `cases.yaml` under `reasoning_probes`. A match means the words appear, not th
 
 ## Free-text `condition` values
 
-SPEC §8.2 matches findings on exact `condition` equality, so the vocabulary matters.
+§8.2 matches findings on exact `condition` equality, so the vocabulary matters.
 
 {conditions_section(groups, cases)}
 

@@ -6,7 +6,7 @@ Counts are from the M1 tables above. Pairs are given as T=0.2 / T=0.7.
 
 1. **The verdict collapsed to one class.** All 60 runs returned `likely_non_disclosure`. The model never returned `clear` or `refer`. As a result, "6/6 cases with identical verdict" at both temperatures says nothing: the output was constant, not reliable. The 20/30 correct per temperature are exactly the four cases whose M1 label is `likely_non_disclosure` (M1, M2, M2b, M3). Under the Decision-3 labels, only M3 is right: 5/30 at each temperature. Raising temperature to 0.7 changed wording, strength labels and one extra finding, but no verdicts.
 
-2. **M5 is a false flag in 5/5 / 5/5 runs, and the reasoning misreads a range printed right next to the value.** The report line shows `Prediabetic: 5.7 - 6.4`, yet no run mentions the prediabetic range (0/5 / 0/5). The reasoning says "6.1% is above the diabetic threshold of 6.5%" in 2/5 / 2/5 runs and "in the diabetic range" in 3/5 / 2/5. In T=0.7 run 4 the quoted evidence includes the whole reference interval, `Prediabetic: 5.7 - 6.4` among it, and the model still concluded diabetes. A 7B model comparing 6.1 against printed cut-offs is the failure SPEC §4 stage 3 exists to remove; this run is direct evidence for doing range checks in code.
+2. **M5 is a false flag in 5/5 / 5/5 runs, and the reasoning misreads a range printed right next to the value.** The report line shows `Prediabetic: 5.7 - 6.4`, yet no run mentions the prediabetic range (0/5 / 0/5). The reasoning says "6.1% is above the diabetic threshold of 6.5%" in 2/5 / 2/5 runs and "in the diabetic range" in 3/5 / 2/5. In T=0.7 run 4 the quoted evidence includes the whole reference interval, `Prediabetic: 5.7 - 6.4` among it, and the model still concluded diabetes. A 7B model comparing 6.1 against printed cut-offs is the failure §4 stage 3 (normalise) exists to remove; this run is direct evidence for doing range checks in code.
 
 3. **M2 vs M2b does not separate unit knowledge from range comparison at the verdict level.** Both got `likely_non_disclosure` in 5/5 / 5/5 runs. The reasoning does differ:
    - M2 cites the printed range `3.9 - 5.5` in 5/5 / 1/5 runs.
@@ -17,7 +17,7 @@ Counts are from the M1 tables above. Pairs are given as T=0.2 / T=0.7.
 
 4. **Quote faithfulness was perfect but proves little here.** 30/30 and 31/31 cited quotes were found in the cited document, all by exact match: no fuzzy matches, no wrong `doc_id`s. The model copied whole table rows, internal spacing included. Two caveats:
    - Each document has a single result or Rx line, so there was almost nothing to misquote. Multi-line lab panels in M3+ are the real test.
-   - Fully verified quotes sat under wrong conclusions in M4 (5/5 / 5/5) and M5 (5/5 / 5/5). Verification shows the evidence exists, not that the finding drawn from it is right. Finding precision and verdict accuracy have to be measured separately, which SPEC §8.2 already does.
+   - Fully verified quotes sat under wrong conclusions in M4 (5/5 / 5/5) and M5 (5/5 / 5/5). Verification shows the evidence exists, not that the finding drawn from it is right. Finding precision and verdict accuracy have to be measured separately, which §8.2 already does.
 
 5. **The model-assigned `strength` and `condition` fields can't be used as-is by the §6 policy or the §8.2 match rule.**
    - **Drugs labelled explicit:** prescription-only findings were labelled `explicit` instead of `implied` in M3 (5/5 / 5/5) and M4 (5/5 / 4/5).

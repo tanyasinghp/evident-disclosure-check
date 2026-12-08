@@ -1,4 +1,4 @@
-"""Case-level metrics (SPEC §8.2). Evaluation side: reads specs (labels) and saved CaseResults.
+"""Case-level metrics (§8.2). Evaluation side: reads specs (labels) and saved CaseResults.
 
 Rows: one CaseResult per (system, run_idx, case). Findings are collapsed to one per question before
 matching (compare.collapse, the same function for every system); decide is never re-run here.

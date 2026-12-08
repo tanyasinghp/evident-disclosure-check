@@ -1,4 +1,4 @@
-"""Data model (SPEC §5). Pydantic v2.
+"""Data model (§5). Pydantic v2.
 
 The M1/M1b mini experiment uses a frozen pre-§5 copy in experiments/mini/m1_schema.py.
 """
@@ -184,7 +184,7 @@ class CaseResult(BaseModel):
     completion_tokens: int | None = None
 
 
-# --- llm_only output schema (SPEC §5 note) -----------------------------------
+# --- llm_only output schema (§5 note) -----------------------------------
 # What the LLM returns. Code-owned fields (verified, stale, dropped_reason,
 # run_idx, latency, tokens, system) are absent. Findings come before the verdict.
 # The condition must still match the question; a mismatch is a schema failure.

@@ -21,7 +21,7 @@ from evident.verify import check_quote
 
 A4_200DPI = (1654, 2339)
 FIXTURE_SOURCE = "C010-D1"   # dev document; its clean PDF page is the source of the blur fixture
-BLUR_RADIUS = 6              # SPEC §11 M5
+BLUR_RADIUS = 6              # §11 M5
 
 
 def measure(img: Image.Image) -> dict:
