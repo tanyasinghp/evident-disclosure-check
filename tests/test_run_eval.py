@@ -194,7 +194,8 @@ def test_metrics_and_report_from_a_saved_run(tmp_path, monkeypatch):
     assert path.name == "eval_dev_20261204-1300.md"
     for s in ("All data is synthetic. Not medical advice.", "## Headline", "## Confusion matrices",
               "## Slices: verdict accuracy by bucket", "## Slices: verdict accuracy by tag", "## Every failure",
-              "## Raw results", "| rules_only | hybrid |"):
+              "## Raw results", "| rules_only | hybrid |", "## Label overrides (oot, Decisions 95-96)",
+              "None in this split."):
         assert s in text, s
 
 
@@ -263,3 +264,25 @@ def test_freeze_2_changes_no_system_file_and_only_shrinks_the_set():
     assert m1["tag"] == "m6-freeze" and m2["tag"] == "m6-freeze-2"
     assert all(m1["files"].get(p) == h for p, h in m2["files"].items())
     assert set(m1["files"]) - set(m2["files"]) == set(re_.DATA_SIDE)
+
+
+# --- label overrides section (Decisions 95, 96) --------------------------------------------------------
+
+def test_overrides_section_lists_the_four_oot_overrides():
+    from eval.report import overrides_section
+    specs = {s.case_id: s for s in load_all_specs()}
+    oot = sorted(c for c, s in specs.items() if s.split == "oot")
+    text = "\n".join(overrides_section(specs, oot))
+    assert "None in this split." not in text and "The systems never see them." in text
+    rows = [line for line in text.splitlines() if line.startswith("| C0")]
+    assert [r.split(" | ")[:3] for r in rows] == [
+        ["| C055", "check_lab_aliases", "`FBG 7.3`"], ["| C056", "check_q_meds", "`0-0-1 x 1 mth`"],
+        ["| C058", "check_q_meds", "`on OHA x 3 yrs`"], ["| C059", "check_q_meds", "`1-0-0 x 1 mth`"]]
+    assert "| fasting_glucose |" in rows[0] and all("Tanya 2026-12-08" in r for r in rows)
+
+
+def test_overrides_section_says_none_for_the_test_split():
+    from eval.report import overrides_section
+    specs = {s.case_id: s for s in load_all_specs()}
+    test = sorted(c for c, s in specs.items() if s.split == "test")
+    assert overrides_section(specs, test)[-1] == "None in this split."

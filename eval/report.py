@@ -2,7 +2,7 @@
 
   python eval/report.py [RUN_DIR]        # default: the latest runs/eval_*
 
-Sections: run metadata; headline table (3 systems, failure counts next to verdict accuracy); confusion
+Sections: run metadata; label overrides (oot); headline table (3 systems, failure counts next to verdict accuracy); confusion
 matrices; per-tag and per-bucket slices; every failure (case, expected vs predicted, finding diff);
 raw results path. Every number is computed by eval.metrics from the saved JSONL; nothing is hand-written.
 All data is synthetic. Not medical advice.
@@ -34,6 +34,19 @@ def slice_table(metrics: dict, dim: str) -> list[str]:
     return out
 
 
+def overrides_section(specs: dict, cases: list[str]) -> list[str]:
+    """Every label override on a case in this run (oot only, Decisions 95-96), from the loaded specs."""
+    L = ["## Label overrides (oot, Decisions 95-96)", "",
+         "Overrides cover labels only: they let the spec validator accept a correct label its shared knowledge "
+         "cannot reach. The systems never see them.", ""]
+    rows = [(c, o) for c in cases for o in specs[c].label_overrides]
+    if not rows:
+        return L + ["None in this split."]
+    L += ["| Case | Check | Anchor | Test | Ruling |", "|---|---|---|---|---|"]
+    L += [f"| {c} | {o.check} | `{o.anchor}` | {o.test or ''} | {o.ruling} |" for c, o in rows]
+    return L
+
+
 def anchor_rows(rows: list[dict]) -> list[dict]:
     """run_eval rows → the shape eval.m5_report.rules_anchor_recall reads."""
     return [{"run_idx": r["run_idx"], "seed": r["seed"], "case_id": r["case_id"],
@@ -57,6 +70,7 @@ def write_report(run_dir: Path, out_dir: Path | None = None) -> Path:
           "- rules_only is deterministic and runs once (run 0); LLM systems run k times, run i with seed base + i.",
           "- Findings are collapsed to one per question; an anchor matches any top-tier finding (Decision 86).",
           "- llm_only verdicts are used as given; its findings are filtered and verified for finding metrics only."]
+    L += [""] + overrides_section(specs, meta["cases"])
     L += ["", "## Headline", ""] + headline(runs)
     L += ["", "## Confusion matrices (all case-runs)", ""]
     for s in systems:
