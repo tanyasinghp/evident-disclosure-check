@@ -1,0 +1,148 @@
+{
+ "documents": {
+  "C051-D1": {
+   "doc_id": "C051-D1",
+   "doc_type": "prescription",
+   "text": "Tamarind Lane Clinic\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nDr. V. Raghavan, MBBS, MD (Medicine)\nRegn. 13523\nDivya Menon, 36 Y / F\nDt. 29-Oct-2026\nc/o polyuria, polydipsia x 2 wks\nNo known DM / HTN\nFamily h/o DM-II (mother)\nBP 118/76 mm of Hg | Pulse 78/min | Wt 62 kg\nAdv: FBG, Hb A1c, urine routine\nReview with reports\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+   "ocr": false,
+   "pages": 1,
+   "alnum_min_page": 306,
+   "ocr_mean_conf": null,
+   "ocr_mean_conf_raw": null,
+   "readable": true
+  },
+  "C051-D2": {
+   "doc_id": "C051-D2",
+   "doc_type": "lab_report",
+   "text": "Coralstone Diagnostics\n14 Residency Road, Ashok Nagar, Bengaluru\nName : Divya Menon Age/Sex : 36 Y / F\nRef. by: Dr. V. Raghavan\nSample ID : CSD-74722 Date : 31-Oct-2026\nFBG\n94\n[70 - 100] mg/dL\nHb A1c\n5.3\n[4.0 - 5.6] %\nSerum Creatinine\n0.7\n[0.5 - 1.1] mg/dL\nUrine routine: sugar nil, albumin nil\nResults relate only to the sample tested.\nPlease correlate clinically.\nReport verified by: Consultant Pathologist\n*** End of Report ***\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+   "ocr": false,
+   "pages": 1,
+   "alnum_min_page": 361,
+   "ocr_mean_conf": null,
+   "ocr_mean_conf_raw": null,
+   "readable": true
+  },
+  "C052-D1": {
+   "doc_id": "C052-D1",
+   "doc_type": "lab_report",
+   "text": "Coralstone Diagnostics\n14 Residency Road, Ashok Nagar, Bengaluru\nName : Prakash Hegde Age/Sex : 48 Y / M\nRef. by: SELF\nSample ID : CSD-76577 Date : 02-Nov-2026\nFBG\n97\n[70 - 100] mg/dL\nHb A1c\n6.1 (H)\n[4.0 - 5.6] %\nTotal Cholesterol\n186\n[< 200] mg/dL\nLDL Cholesterol (Direct)\n118\n[< 130] mg/dL\nTriglycerides\n142\n[< 150] mg/dL\nS. TSH\n2.1\n[0.35 - 5.50] µIU/mL\nPreventive health check\nResults relate only to the sample tested.\nPlease correlate clinically.\nReport verified by: Consultant Pathologist\n*** End of Report ***\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+   "ocr": false,
+   "pages": 1,
+   "alnum_min_page": 418,
+   "ocr_mean_conf": null,
+   "ocr_mean_conf_raw": null,
+   "readable": true
+  },
+  "C053-D1": {
+   "doc_id": "C053-D1",
+   "doc_type": "prescription",
+   "text": "Tamarind Lane Clinic\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nDr. S. Natarajan, MBBS, DNB (Family Medicine)\nRegn. 68096\nVenkatesh Rao, 54 Y / M\nDt. 20-Oct-2026\nKnown hypertensive, HTN since 2019\nChews gutkha 2-3 sachets/day; counselled to quit\nBP 128/82 mm of Hg | Pulse 76/min | Wt 71 kg\nRx\nTab. Qendravil 50 (Losartan 50 mg) 1-0-0 x 3 mths, continue same\nReview after 3 mths\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+   "ocr": false,
+   "pages": 1,
+   "alnum_min_page": 354,
+   "ocr_mean_conf": null,
+   "ocr_mean_conf_raw": null,
+   "readable": true
+  },
+  "C054-D1": {
+   "doc_id": "C054-D1",
+   "doc_type": "prescription",
+   "text": "Tamarind Lane Clinic\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nDr. V. Raghavan, MBBS, MD (Medicine)\nRegn. 13523\nImran Qadri, 44 Y / M\nDt. 03-Nov-2026\nc/o giddiness, heaviness of head x 1 wk\nBP 156/98 mm of Hg | Pulse 84/min | Wt 82 kg\nAdv: home BP charting x 2 wks, salt restriction\nReview with BP chart\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+   "ocr": false,
+   "pages": 1,
+   "alnum_min_page": 295,
+   "ocr_mean_conf": null,
+   "ocr_mean_conf_raw": null,
+   "readable": true
+  },
+  "C055-D1": {
+   "doc_id": "C055-D1",
+   "doc_type": "lab_report",
+   "text": "Coralstone Diagnostics\n14 Residency Road, Ashok Nagar, Bengaluru\nName : Shalini Kurup Age/Sex : 51 Y / F\nRef. by: SELF\nSample ID : CSD-982944 Date : 09-Nov-2026\nFBG\n7.3 (H)\n[3.9 - 5.5] mmol/L\nTotal Cholesterol\n4.6\n[< 5.2] mmol/L\nLDL Cholesterol (Direct)\n2.8\n[< 3.4] mmol/L\nSerum Creatinine\n64\n[45 - 90] µmol/L\nResults reported in SI units\nResults relate only to the sample tested.\nPlease correlate clinically.\nReport verified by: Consultant Pathologist\n*** End of Report ***\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+   "ocr": false,
+   "pages": 1,
+   "alnum_min_page": 395,
+   "ocr_mean_conf": null,
+   "ocr_mean_conf_raw": null,
+   "readable": true
+  },
+  "C056-D1": {
+   "doc_id": "C056-D1",
+   "doc_type": "prescription",
+   "text": "Tamarind Lane Clinic\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nDr. S. Natarajan, MBBS, DNB (Family Medicine)\nRegn. 68096\nJoseph Mathew, 57 Y / M\nDt. 22-Oct-2026\nFollow-up; c/o occasional chest tightness on exertion\nBP 126/80 mm of Hg | Pulse 72/min | Wt 76 kg\nECG: NSR, no ST-T changes\nRx\nTab. Xomberdin 5 (Amlodipine 5 mg) 0-0-1 x 1 mth\nAdv: TMT; review after 1 mth\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+   "ocr": false,
+   "pages": 1,
+   "alnum_min_page": 340,
+   "ocr_mean_conf": null,
+   "ocr_mean_conf_raw": null,
+   "readable": true
+  },
+  "C057-D1": {
+   "doc_id": "C057-D1",
+   "doc_type": "prescription",
+   "text": "Quillgate Clinic\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays}\nFarzana Siddiqui, 39 Y / F\nh/o hypothyroidism x 2 yrs\nC/o fatigue, weight gain\nDr. M. D'Costa, MBBS, MD (Medicine)\nRegn. 91463\n| BP 120/78 mm of Hg | Pulse 68/min | Wt 69 kg\nRx\nTab. Levothyroxine 50 mcg 1-0-0 empty stomach x 3 mths\nRepeat S. TSH after 6 wks\nSignature\nSYNTHETIC TEST DOCUMENT — NOTA REAL MEDICAL RECORD Page 1 of 1",
+   "ocr": true,
+   "pages": 1,
+   "alnum_min_page": 303,
+   "ocr_mean_conf": 91.95180722891567,
+   "ocr_mean_conf_raw": 93.80722891566265,
+   "readable": true
+  },
+  "C057-D2": {
+   "doc_id": "C057-D2",
+   "doc_type": "lab_report",
+   "text": "Coralstone Diagnostics\n14 Residency Road, Ashok Nagar, Bengaluru\nName : Farzana Siddiqui Age/Sex : 42 Y / F\nRef. by: SELF\nSample ID : CSD-856755 Date : 27-Oct-2026\nS. TSH\n2.4\n[0.35 - 5.50] µIU/mL\nFBG\n88\n[70 - 100] mg/dL\nThyroid and sugar screen\nResults relate only to the sample tested.\nPlease correlate clinically.\nReport verified by: Consultant Pathologist\n*** End of Report ***\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+   "ocr": false,
+   "pages": 1,
+   "alnum_min_page": 331,
+   "ocr_mean_conf": null,
+   "ocr_mean_conf_raw": null,
+   "readable": true
+  },
+  "C058-D1": {
+   "doc_id": "C058-D1",
+   "doc_type": "prescription",
+   "text": "Quillgate Clinic\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nDr. M. D'Costa, MBBS, MD (Medicine)\nRegn. 91463\nGopal Yadav, 58 Y / M\nDt. 15-Oct-2026\nc/o tingling in both feet x 1 mth\non OHA x 3 yrs\nBeedi smoker, 10-12/day x 20 yrs\nBP 126/80 mm of Hg | Pulse 80/min | Wt 77 kg\nAdv: FBG, PPBS, Hb A1c; foot care; stop smoking\nReview with reports\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+   "ocr": false,
+   "pages": 1,
+   "alnum_min_page": 316,
+   "ocr_mean_conf": null,
+   "ocr_mean_conf_raw": null,
+   "readable": true
+  },
+  "C059-D1": {
+   "doc_id": "C059-D1",
+   "doc_type": "prescription",
+   "text": "Quillgate Clinic\nClinic timings: 10 am to 1 pm and 5 pm to 8 pm (closed Sundays)\nDr. A. Bhandari, MBBS\nRegn. 72401\nRajiv Saxena, 49 Y / M\nDt. 05-Nov-2026\nFollow-up; no fresh complaints\nBP 128/80 mm of Hg | Pulse 74/min | Wt 80 kg\nRx\nTab. Zyquorel 40 1-0-0 x 1 mth\nComposition: Telmisartan 40 mg\ncontinue same; review after 1 mth\nSignature\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+   "ocr": false,
+   "pages": 1,
+   "alnum_min_page": 300,
+   "ocr_mean_conf": null,
+   "ocr_mean_conf_raw": null,
+   "readable": true
+  },
+  "C060-D1": {
+   "doc_id": "C060-D1",
+   "doc_type": "discharge_summary",
+   "text": "Hollowmere General Hospital\nDISCHARGE SUMMARY\nName\nAditya Kulkarni\nAge/Sex\n33 Y / M\nUHID\nHGH/198694\nConsultant\nDr. N. Chaudhary, MD (Medicine)\nDOA\n14-Jul-2026\nDOD\n18-Jul-2026\nFinal Diagnosis\nDengue fever (NS1 positive) with thrombocytopenia\nDeranged LFTs\nPresenting Complaints\nAdmitted on 14-Jul-2026 with fever with chills, body ache and vomiting x 4 days.\nPast History\nNo known comorbidities. Non-smoker; occasional alcohol.\nTreatment Given\nIV fluids, antipyretics and antiemetics; daily platelet monitoring. Platelets rose from 38,000 to 1.1 lakh/cumm by\ndischarge.\nDischarge Medication\nTab. Paracetamol 650 mg\n1-1-1\nx 3 days, then SOS\nTab. Pantoprazole 40 mg\n1-0-0 before breakfast\nx 5 days\nFollow-up Advice\nRepeat CBC and LFT after 1 week. Review in medicine OPD.\nIn case of emergency, contact the hospital casualty department.\nSummary prepared by: Resident Medical Officer\nSignature of consultant\nSYNTHETIC TEST DOCUMENT — NOT A REAL MEDICAL RECORD\nPage 1 of 1\n",
+   "ocr": false,
+   "pages": 1,
+   "alnum_min_page": 780,
+   "ocr_mean_conf": null,
+   "ocr_mean_conf_raw": null,
+   "readable": true
+  }
+ },
+ "case_ms": {
+  "C051": 9,
+  "C052": 3,
+  "C053": 1,
+  "C054": 1,
+  "C055": 2,
+  "C056": 1,
+  "C057": 470,
+  "C058": 1,
+  "C059": 1,
+  "C060": 2
+ }
+}

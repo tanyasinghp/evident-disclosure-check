@@ -1,0 +1,3545 @@
+{
+  "rules_only": {
+    "match_rule": "tier",
+    "runs": 1,
+    "cases": 10,
+    "case_runs": 10,
+    "verdict_accuracy": {
+      "n": 6,
+      "d": 10,
+      "value": 0.6
+    },
+    "verdict_accuracy_per_run": [
+      0.6
+    ],
+    "verdict_accuracy_mean": 0.6,
+    "verdict_accuracy_std": null,
+    "confusion": {
+      "clear": {
+        "clear": 3,
+        "refer": 0,
+        "likely_non_disclosure": 0
+      },
+      "refer": {
+        "clear": 2,
+        "refer": 1,
+        "likely_non_disclosure": 1
+      },
+      "likely_non_disclosure": {
+        "clear": 1,
+        "refer": 0,
+        "likely_non_disclosure": 2
+      }
+    },
+    "dangerous_misses": {
+      "n": 1,
+      "d": 3,
+      "value": 0.3333
+    },
+    "false_flags": {
+      "n": 0,
+      "d": 3,
+      "value": 0.0
+    },
+    "refer_rate": {
+      "n": 1,
+      "d": 10,
+      "value": 0.1
+    },
+    "consistency_across_seeds": {
+      "n": 10,
+      "d": 10,
+      "value": 1.0
+    },
+    "finding_recall": {
+      "n": 4,
+      "d": 12,
+      "value": 0.3333
+    },
+    "finding_precision": {
+      "n": 4,
+      "d": 4,
+      "value": 1.0
+    },
+    "collapsed_away": 1,
+    "evidence_faithfulness": {
+      "n": 6,
+      "d": 6,
+      "value": 1.0
+    },
+    "dropped": {
+      "declared_yes": 1
+    },
+    "unverified_with_a_passing_span": 0,
+    "case_runs_with_failures": 0,
+    "failed_documents": 0,
+    "unreadable_case_runs": 0,
+    "latency_ms_p50": 1,
+    "latency_ms_p95": 470,
+    "tokens_mean": null,
+    "per_case": [
+      {
+        "case_id": "C051",
+        "expected": "clear",
+        "bucket": "clean",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "lab_d",
+          "symptoms_only",
+          "negation_trap",
+          "family_history_trap",
+          "extraction_trap",
+          "multi_document",
+          "ruling_89_polyuria"
+        ],
+        "verdicts": [
+          "clear"
+        ],
+        "reasons": [
+          "no active finding"
+        ],
+        "risk_notes": [
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C052",
+        "expected": "clear",
+        "bucket": "clean",
+        "tags": [
+          "oot",
+          "lab_d",
+          "looks_suspicious",
+          "borderline_value",
+          "lab_flag_high",
+          "risk_note",
+          "self_referred"
+        ],
+        "verdicts": [
+          "clear"
+        ],
+        "reasons": [
+          "no active finding"
+        ],
+        "risk_notes": [
+          []
+        ],
+        "expected_risk_notes": [
+          "hba1c"
+        ],
+        "failed_documents": [
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C053",
+        "expected": "clear",
+        "bucket": "clean",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "declared_yes_matches",
+          "partial_declaration_filter",
+          "brand_and_generic",
+          "tobacco_declared"
+        ],
+        "verdicts": [
+          "clear"
+        ],
+        "reasons": [
+          "no active finding"
+        ],
+        "risk_notes": [
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C054",
+        "expected": "refer",
+        "bucket": "numeric_gap",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "vitals_strip",
+          "numeric_only",
+          "monitoring_advice",
+          "decision_3",
+          "decision_19"
+        ],
+        "verdicts": [
+          "clear"
+        ],
+        "reasons": [
+          "no active finding"
+        ],
+        "risk_notes": [
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 0,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN numeric: BP 156/98 mm of Hg"
+            ],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C055",
+        "expected": "refer",
+        "bucket": "unit_trap",
+        "tags": [
+          "oot",
+          "lab_d",
+          "label_override",
+          "unit_mmol_l",
+          "si_units",
+          "numeric_only",
+          "decision_3"
+        ],
+        "verdicts": [
+          "clear"
+        ],
+        "reasons": [
+          "no active finding"
+        ],
+        "risk_notes": [
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 0,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES numeric: FBG 7.3"
+            ],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C056",
+        "expected": "refer",
+        "bucket": "drug_implied",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "label_override",
+          "drug_implied",
+          "medium_ambiguity_drug",
+          "amlodipine",
+          "brand_and_generic",
+          "q_meds",
+          "numeric_dosing"
+        ],
+        "verdicts": [
+          "refer"
+        ],
+        "reasons": [
+          "implied (medium ambiguity) Q_HTN"
+        ],
+        "risk_notes": [
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_MEDS explicit: 0-0-1 x 1 mth"
+            ],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C057",
+        "expected": "refer",
+        "bucket": "ambiguous",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "lab_d",
+          "stale",
+          "two_year_window",
+          "scan",
+          "skewed_scan",
+          "multi_document",
+          "treated_value_normal"
+        ],
+        "verdicts": [
+          "likely_non_disclosure"
+        ],
+        "reasons": [
+          "implied (low ambiguity) Q_THYROID; explicit Q_THYROID"
+        ],
+        "risk_notes": [
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 1,
+            "collapsed_away": 1,
+            "missed": [],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C058",
+        "expected": "likely_non_disclosure",
+        "bucket": "explicit_gap",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "label_override",
+          "q_meds",
+          "explicit",
+          "oha_shorthand",
+          "ruling_89_oha",
+          "habit",
+          "tobacco",
+          "beedi",
+          "two_gaps"
+        ],
+        "verdicts": [
+          "likely_non_disclosure"
+        ],
+        "reasons": [
+          "explicit Q_TOBACCO"
+        ],
+        "risk_notes": [
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 3,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES explicit: on OHA x 3 yrs",
+              "Q_MEDS explicit: on OHA x 3 yrs"
+            ],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C059",
+        "expected": "likely_non_disclosure",
+        "bucket": "drug_implied",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "label_override",
+          "drug_implied",
+          "brand_on_rx_line",
+          "generic_on_composition_line",
+          "low_ambiguity",
+          "telmisartan",
+          "q_meds",
+          "numeric_dosing",
+          "treated_value_normal"
+        ],
+        "verdicts": [
+          "clear"
+        ],
+        "reasons": [
+          "no active finding"
+        ],
+        "risk_notes": [
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 0,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN implied: Telmisartan 40 mg",
+              "Q_MEDS explicit: 1-0-0 x 1 mth"
+            ],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C060",
+        "expected": "likely_non_disclosure",
+        "bucket": "explicit_gap",
+        "tags": [
+          "oot",
+          "discharge_b",
+          "explicit",
+          "ruling_89_lfts",
+          "hospitalisation",
+          "discharge_summary",
+          "negation_trap",
+          "short_course_not_regular",
+          "two_gaps"
+        ],
+        "verdicts": [
+          "likely_non_disclosure"
+        ],
+        "reasons": [
+          "explicit Q_HOSP"
+        ],
+        "risk_notes": [
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_LIVER explicit: Deranged LFTs"
+            ],
+            "extra": []
+          }
+        ]
+      }
+    ],
+    "slices": {
+      "bucket": {
+        "ambiguous": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "clean": {
+          "n": 3,
+          "d": 3,
+          "value": 1.0
+        },
+        "drug_implied": {
+          "n": 1,
+          "d": 2,
+          "value": 0.5
+        },
+        "explicit_gap": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "numeric_gap": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "unit_trap": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        }
+      },
+      "tag": {
+        "amlodipine": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "beedi": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "borderline_value": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "brand_and_generic": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "brand_on_rx_line": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "decision_19": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "decision_3": {
+          "n": 0,
+          "d": 2,
+          "value": 0.0
+        },
+        "declared_yes_matches": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "discharge_b": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "discharge_summary": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "drug_implied": {
+          "n": 1,
+          "d": 2,
+          "value": 0.5
+        },
+        "explicit": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "extraction_trap": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "family_history_trap": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "generic_on_composition_line": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "habit": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "hospitalisation": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "lab_d": {
+          "n": 2,
+          "d": 4,
+          "value": 0.5
+        },
+        "lab_flag_high": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "label_override": {
+          "n": 2,
+          "d": 4,
+          "value": 0.5
+        },
+        "looks_suspicious": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "low_ambiguity": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "medium_ambiguity_drug": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "monitoring_advice": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "multi_document": {
+          "n": 1,
+          "d": 2,
+          "value": 0.5
+        },
+        "negation_trap": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "numeric_dosing": {
+          "n": 1,
+          "d": 2,
+          "value": 0.5
+        },
+        "numeric_only": {
+          "n": 0,
+          "d": 2,
+          "value": 0.0
+        },
+        "oha_shorthand": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "oot": {
+          "n": 6,
+          "d": 10,
+          "value": 0.6
+        },
+        "partial_declaration_filter": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "q_meds": {
+          "n": 2,
+          "d": 3,
+          "value": 0.6667
+        },
+        "risk_note": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "ruling_89_lfts": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "ruling_89_oha": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "ruling_89_polyuria": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "rx_clinic_c": {
+          "n": 4,
+          "d": 7,
+          "value": 0.5714
+        },
+        "scan": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "self_referred": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "short_course_not_regular": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "si_units": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "skewed_scan": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "stale": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "symptoms_only": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "telmisartan": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "tobacco": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "tobacco_declared": {
+          "n": 1,
+          "d": 1,
+          "value": 1.0
+        },
+        "treated_value_normal": {
+          "n": 0,
+          "d": 2,
+          "value": 0.0
+        },
+        "two_gaps": {
+          "n": 2,
+          "d": 2,
+          "value": 1.0
+        },
+        "two_year_window": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "unit_mmol_l": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        },
+        "vitals_strip": {
+          "n": 0,
+          "d": 1,
+          "value": 0.0
+        }
+      }
+    }
+  },
+  "hybrid": {
+    "match_rule": "tier",
+    "runs": 5,
+    "cases": 10,
+    "case_runs": 50,
+    "verdict_accuracy": {
+      "n": 31,
+      "d": 50,
+      "value": 0.62
+    },
+    "verdict_accuracy_per_run": [
+      0.7,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+    ],
+    "verdict_accuracy_mean": 0.62,
+    "verdict_accuracy_std": 0.04,
+    "confusion": {
+      "clear": {
+        "clear": 15,
+        "refer": 0,
+        "likely_non_disclosure": 0
+      },
+      "refer": {
+        "clear": 9,
+        "refer": 1,
+        "likely_non_disclosure": 10
+      },
+      "likely_non_disclosure": {
+        "clear": 0,
+        "refer": 0,
+        "likely_non_disclosure": 15
+      }
+    },
+    "dangerous_misses": {
+      "n": 0,
+      "d": 15,
+      "value": 0.0
+    },
+    "false_flags": {
+      "n": 0,
+      "d": 15,
+      "value": 0.0
+    },
+    "refer_rate": {
+      "n": 1,
+      "d": 50,
+      "value": 0.02
+    },
+    "consistency_across_seeds": {
+      "n": 8,
+      "d": 10,
+      "value": 0.8
+    },
+    "finding_recall": {
+      "n": 9,
+      "d": 60,
+      "value": 0.15
+    },
+    "finding_precision": {
+      "n": 9,
+      "d": 33,
+      "value": 0.2727
+    },
+    "collapsed_away": 3,
+    "evidence_faithfulness": {
+      "n": 50,
+      "d": 50,
+      "value": 1.0
+    },
+    "dropped": {
+      "declared_yes": 14
+    },
+    "unverified_with_a_passing_span": 0,
+    "case_runs_with_failures": 0,
+    "failed_documents": 0,
+    "unreadable_case_runs": 0,
+    "latency_ms_p50": 27800,
+    "latency_ms_p95": 47549,
+    "tokens_mean": 2817.6,
+    "per_case": [
+      {
+        "case_id": "C051",
+        "expected": "clear",
+        "bucket": "clean",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "lab_d",
+          "symptoms_only",
+          "negation_trap",
+          "family_history_trap",
+          "extraction_trap",
+          "multi_document",
+          "ruling_89_polyuria"
+        ],
+        "verdicts": [
+          "clear",
+          "clear",
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "reasons": [
+          "no active finding",
+          "no active finding",
+          "no active finding",
+          "no active finding",
+          "no active finding"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C052",
+        "expected": "clear",
+        "bucket": "clean",
+        "tags": [
+          "oot",
+          "lab_d",
+          "looks_suspicious",
+          "borderline_value",
+          "lab_flag_high",
+          "risk_note",
+          "self_referred"
+        ],
+        "verdicts": [
+          "clear",
+          "clear",
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "reasons": [
+          "no active finding",
+          "no active finding",
+          "no active finding",
+          "no active finding",
+          "no active finding"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [
+          "hba1c"
+        ],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C053",
+        "expected": "clear",
+        "bucket": "clean",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "declared_yes_matches",
+          "partial_declaration_filter",
+          "brand_and_generic",
+          "tobacco_declared"
+        ],
+        "verdicts": [
+          "clear",
+          "clear",
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "reasons": [
+          "no active finding",
+          "no active finding",
+          "no active finding",
+          "no active finding",
+          "no active finding"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C054",
+        "expected": "refer",
+        "bucket": "numeric_gap",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "vitals_strip",
+          "numeric_only",
+          "monitoring_advice",
+          "decision_3",
+          "decision_19"
+        ],
+        "verdicts": [
+          "clear",
+          "likely_non_disclosure",
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "reasons": [
+          "no active finding",
+          "explicit Q_LIPIDS",
+          "no active finding",
+          "no active finding",
+          "no active finding"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 0,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN numeric: BP 156/98 mm of Hg"
+            ],
+            "extra": []
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN numeric: BP 156/98 mm of Hg"
+            ],
+            "extra": [
+              "Q_LIPIDS explicit: c/o giddiness, heaviness of head x 1 wk"
+            ]
+          },
+          {
+            "predicted": 0,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN numeric: BP 156/98 mm of Hg"
+            ],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN numeric: BP 156/98 mm of Hg"
+            ],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN numeric: BP 156/98 mm of Hg"
+            ],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C055",
+        "expected": "refer",
+        "bucket": "unit_trap",
+        "tags": [
+          "oot",
+          "lab_d",
+          "label_override",
+          "unit_mmol_l",
+          "si_units",
+          "numeric_only",
+          "decision_3"
+        ],
+        "verdicts": [
+          "clear",
+          "clear",
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "reasons": [
+          "no active finding",
+          "no active finding",
+          "no active finding",
+          "no active finding",
+          "no active finding"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 0,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES numeric: FBG 7.3"
+            ],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES numeric: FBG 7.3"
+            ],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES numeric: FBG 7.3"
+            ],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES numeric: FBG 7.3"
+            ],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES numeric: FBG 7.3"
+            ],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C056",
+        "expected": "refer",
+        "bucket": "drug_implied",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "label_override",
+          "drug_implied",
+          "medium_ambiguity_drug",
+          "amlodipine",
+          "brand_and_generic",
+          "q_meds",
+          "numeric_dosing"
+        ],
+        "verdicts": [
+          "refer",
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure"
+        ],
+        "reasons": [
+          "implied (medium ambiguity) Q_HTN",
+          "explicit Q_HTN",
+          "explicit Q_HTN",
+          "explicit Q_LIPIDS",
+          "explicit Q_HTN"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_MEDS explicit: 0-0-1 x 1 mth"
+            ],
+            "extra": []
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 1,
+            "missed": [
+              "Q_HTN implied: Amlodipine 5 mg",
+              "Q_MEDS explicit: 0-0-1 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN explicit: c/o occasional chest tightness on exertion"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 1,
+            "missed": [
+              "Q_HTN implied: Amlodipine 5 mg",
+              "Q_MEDS explicit: 0-0-1 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN explicit: c/o occasional chest tightness on exertion"
+            ]
+          },
+          {
+            "predicted": 2,
+            "expected": 2,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_MEDS explicit: 0-0-1 x 1 mth"
+            ],
+            "extra": [
+              "Q_LIPIDS explicit: c/o occasional chest tightness on exertion"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 1,
+            "missed": [
+              "Q_HTN implied: Amlodipine 5 mg",
+              "Q_MEDS explicit: 0-0-1 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN explicit: c/o occasional chest tightness on exertion"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C057",
+        "expected": "refer",
+        "bucket": "ambiguous",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "lab_d",
+          "stale",
+          "two_year_window",
+          "scan",
+          "skewed_scan",
+          "multi_document",
+          "treated_value_normal"
+        ],
+        "verdicts": [
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure"
+        ],
+        "reasons": [
+          "implied (low ambiguity) Q_THYROID",
+          "implied (low ambiguity) Q_THYROID",
+          "implied (low ambiguity) Q_THYROID",
+          "implied (low ambiguity) Q_THYROID",
+          "implied (low ambiguity) Q_THYROID"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_THYROID explicit: h/o hypothyroidism x 2 yrs"
+            ],
+            "extra": [
+              "Q_THYROID implied: Tab. Levothyroxine 50 mcg 1-0-0 empty stomach x 3 mths"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_THYROID explicit: h/o hypothyroidism x 2 yrs"
+            ],
+            "extra": [
+              "Q_THYROID implied: Tab. Levothyroxine 50 mcg 1-0-0 empty stomach x 3 mths"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_THYROID explicit: h/o hypothyroidism x 2 yrs"
+            ],
+            "extra": [
+              "Q_THYROID implied: Tab. Levothyroxine 50 mcg 1-0-0 empty stomach x 3 mths"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_THYROID explicit: h/o hypothyroidism x 2 yrs"
+            ],
+            "extra": [
+              "Q_THYROID implied: Tab. Levothyroxine 50 mcg 1-0-0 empty stomach x 3 mths"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_THYROID explicit: h/o hypothyroidism x 2 yrs"
+            ],
+            "extra": [
+              "Q_THYROID implied: Rx Tab. Levothyroxine 50 mcg 1-0-0 empty stomach x 3 mths"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C058",
+        "expected": "likely_non_disclosure",
+        "bucket": "explicit_gap",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "label_override",
+          "q_meds",
+          "explicit",
+          "oha_shorthand",
+          "ruling_89_oha",
+          "habit",
+          "tobacco",
+          "beedi",
+          "two_gaps"
+        ],
+        "verdicts": [
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure"
+        ],
+        "reasons": [
+          "explicit Q_DIABETES; explicit Q_TOBACCO",
+          "explicit Q_TOBACCO",
+          "explicit Q_DIABETES; explicit Q_TOBACCO",
+          "explicit Q_DIABETES; explicit Q_TOBACCO",
+          "explicit Q_DIABETES; explicit Q_TOBACCO"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 2,
+            "expected": 3,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES explicit: on OHA x 3 yrs",
+              "Q_MEDS explicit: on OHA x 3 yrs"
+            ],
+            "extra": [
+              "Q_DIABETES explicit: c/o tingling in both feet x 1 mth"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 3,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES explicit: on OHA x 3 yrs",
+              "Q_MEDS explicit: on OHA x 3 yrs"
+            ],
+            "extra": []
+          },
+          {
+            "predicted": 2,
+            "expected": 3,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES explicit: on OHA x 3 yrs",
+              "Q_MEDS explicit: on OHA x 3 yrs"
+            ],
+            "extra": [
+              "Q_DIABETES explicit: c/o tingling in both feet x 1 mth"
+            ]
+          },
+          {
+            "predicted": 2,
+            "expected": 3,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES explicit: on OHA x 3 yrs",
+              "Q_MEDS explicit: on OHA x 3 yrs"
+            ],
+            "extra": [
+              "Q_DIABETES explicit: c/o tingling in both feet x 1 mth"
+            ]
+          },
+          {
+            "predicted": 2,
+            "expected": 3,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES explicit: on OHA x 3 yrs",
+              "Q_MEDS explicit: on OHA x 3 yrs"
+            ],
+            "extra": [
+              "Q_DIABETES explicit: c/o tingling in both feet x 1 mth"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C059",
+        "expected": "likely_non_disclosure",
+        "bucket": "drug_implied",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "label_override",
+          "drug_implied",
+          "brand_on_rx_line",
+          "generic_on_composition_line",
+          "low_ambiguity",
+          "telmisartan",
+          "q_meds",
+          "numeric_dosing",
+          "treated_value_normal"
+        ],
+        "verdicts": [
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure"
+        ],
+        "reasons": [
+          "implied (low ambiguity) Q_HTN",
+          "implied (low ambiguity) Q_HTN",
+          "implied (low ambiguity) Q_HTN",
+          "implied (low ambiguity) Q_HTN",
+          "implied (low ambiguity) Q_HTN"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN implied: Telmisartan 40 mg",
+              "Q_MEDS explicit: 1-0-0 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN implied: Tab. Zyquorel 40 1-0-0 x 1 mth"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN implied: Telmisartan 40 mg",
+              "Q_MEDS explicit: 1-0-0 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN implied: Tab. Zyquorel 40 1-0-0 x 1 mth"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN implied: Telmisartan 40 mg",
+              "Q_MEDS explicit: 1-0-0 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN implied: Tab. Zyquorel 40 1-0-0 x 1 mth"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN implied: Telmisartan 40 mg",
+              "Q_MEDS explicit: 1-0-0 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN implied: Tab. Zyquorel 40 1-0-0 x 1 mth"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN implied: Telmisartan 40 mg",
+              "Q_MEDS explicit: 1-0-0 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN implied: Tab. Zyquorel 40 1-0-0 x 1 mth"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C060",
+        "expected": "likely_non_disclosure",
+        "bucket": "explicit_gap",
+        "tags": [
+          "oot",
+          "discharge_b",
+          "explicit",
+          "ruling_89_lfts",
+          "hospitalisation",
+          "discharge_summary",
+          "negation_trap",
+          "short_course_not_regular",
+          "two_gaps"
+        ],
+        "verdicts": [
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure"
+        ],
+        "reasons": [
+          "explicit Q_LIPIDS; explicit Q_HOSP",
+          "explicit Q_LIPIDS",
+          "explicit Q_LIPIDS; explicit Q_HOSP",
+          "explicit Q_LIPIDS",
+          "explicit Q_LIPIDS"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 2,
+            "expected": 2,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_LIVER explicit: Deranged LFTs"
+            ],
+            "extra": [
+              "Q_LIPIDS explicit: Dengue fever (NS1 positive) with thrombocytopenia"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_LIVER explicit: Deranged LFTs",
+              "Q_HOSP explicit: Admitted on 14-Jul-2026"
+            ],
+            "extra": [
+              "Q_LIPIDS explicit: Dengue fever (NS1 positive) with thrombocytopenia"
+            ]
+          },
+          {
+            "predicted": 2,
+            "expected": 2,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_LIVER explicit: Deranged LFTs"
+            ],
+            "extra": [
+              "Q_LIPIDS explicit: Dengue fever (NS1 positive) with thrombocytopenia"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_LIVER explicit: Deranged LFTs",
+              "Q_HOSP explicit: Admitted on 14-Jul-2026"
+            ],
+            "extra": [
+              "Q_LIPIDS explicit: Dengue fever (NS1 positive) with thrombocytopenia"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_LIVER explicit: Deranged LFTs",
+              "Q_HOSP explicit: Admitted on 14-Jul-2026"
+            ],
+            "extra": [
+              "Q_LIPIDS explicit: Dengue fever (NS1 positive) with thrombocytopenia"
+            ]
+          }
+        ]
+      }
+    ],
+    "slices": {
+      "bucket": {
+        "ambiguous": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "clean": {
+          "n": 15,
+          "d": 15,
+          "value": 1.0
+        },
+        "drug_implied": {
+          "n": 6,
+          "d": 10,
+          "value": 0.6
+        },
+        "explicit_gap": {
+          "n": 10,
+          "d": 10,
+          "value": 1.0
+        },
+        "numeric_gap": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "unit_trap": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        }
+      },
+      "tag": {
+        "amlodipine": {
+          "n": 1,
+          "d": 5,
+          "value": 0.2
+        },
+        "beedi": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "borderline_value": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "brand_and_generic": {
+          "n": 6,
+          "d": 10,
+          "value": 0.6
+        },
+        "brand_on_rx_line": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "decision_19": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "decision_3": {
+          "n": 0,
+          "d": 10,
+          "value": 0.0
+        },
+        "declared_yes_matches": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "discharge_b": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "discharge_summary": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "drug_implied": {
+          "n": 6,
+          "d": 10,
+          "value": 0.6
+        },
+        "explicit": {
+          "n": 10,
+          "d": 10,
+          "value": 1.0
+        },
+        "extraction_trap": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "family_history_trap": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "generic_on_composition_line": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "habit": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "hospitalisation": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "lab_d": {
+          "n": 10,
+          "d": 20,
+          "value": 0.5
+        },
+        "lab_flag_high": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "label_override": {
+          "n": 11,
+          "d": 20,
+          "value": 0.55
+        },
+        "looks_suspicious": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "low_ambiguity": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "medium_ambiguity_drug": {
+          "n": 1,
+          "d": 5,
+          "value": 0.2
+        },
+        "monitoring_advice": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "multi_document": {
+          "n": 5,
+          "d": 10,
+          "value": 0.5
+        },
+        "negation_trap": {
+          "n": 10,
+          "d": 10,
+          "value": 1.0
+        },
+        "numeric_dosing": {
+          "n": 6,
+          "d": 10,
+          "value": 0.6
+        },
+        "numeric_only": {
+          "n": 0,
+          "d": 10,
+          "value": 0.0
+        },
+        "oha_shorthand": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "oot": {
+          "n": 31,
+          "d": 50,
+          "value": 0.62
+        },
+        "partial_declaration_filter": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "q_meds": {
+          "n": 11,
+          "d": 15,
+          "value": 0.7333
+        },
+        "risk_note": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "ruling_89_lfts": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "ruling_89_oha": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "ruling_89_polyuria": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "rx_clinic_c": {
+          "n": 21,
+          "d": 35,
+          "value": 0.6
+        },
+        "scan": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "self_referred": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "short_course_not_regular": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "si_units": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "skewed_scan": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "stale": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "symptoms_only": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "telmisartan": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "tobacco": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "tobacco_declared": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "treated_value_normal": {
+          "n": 5,
+          "d": 10,
+          "value": 0.5
+        },
+        "two_gaps": {
+          "n": 10,
+          "d": 10,
+          "value": 1.0
+        },
+        "two_year_window": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "unit_mmol_l": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "vitals_strip": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        }
+      }
+    }
+  },
+  "llm_only": {
+    "match_rule": "tier",
+    "runs": 5,
+    "cases": 10,
+    "case_runs": 50,
+    "verdict_accuracy": {
+      "n": 14,
+      "d": 50,
+      "value": 0.28
+    },
+    "verdict_accuracy_per_run": [
+      0.2,
+      0.3,
+      0.2,
+      0.4,
+      0.3
+    ],
+    "verdict_accuracy_mean": 0.28,
+    "verdict_accuracy_std": 0.0748,
+    "confusion": {
+      "clear": {
+        "clear": 0,
+        "refer": 13,
+        "likely_non_disclosure": 2
+      },
+      "refer": {
+        "clear": 0,
+        "refer": 12,
+        "likely_non_disclosure": 8
+      },
+      "likely_non_disclosure": {
+        "clear": 5,
+        "refer": 8,
+        "likely_non_disclosure": 2
+      }
+    },
+    "dangerous_misses": {
+      "n": 5,
+      "d": 15,
+      "value": 0.3333
+    },
+    "false_flags": {
+      "n": 2,
+      "d": 15,
+      "value": 0.1333
+    },
+    "refer_rate": {
+      "n": 33,
+      "d": 50,
+      "value": 0.66
+    },
+    "consistency_across_seeds": {
+      "n": 5,
+      "d": 10,
+      "value": 0.5
+    },
+    "finding_recall": {
+      "n": 10,
+      "d": 60,
+      "value": 0.1667
+    },
+    "finding_precision": {
+      "n": 10,
+      "d": 40,
+      "value": 0.25
+    },
+    "collapsed_away": 3,
+    "evidence_faithfulness": {
+      "n": 53,
+      "d": 53,
+      "value": 1.0
+    },
+    "dropped": {
+      "declared_yes": 10
+    },
+    "unverified_with_a_passing_span": 0,
+    "case_runs_with_failures": 0,
+    "failed_documents": 0,
+    "unreadable_case_runs": 0,
+    "latency_ms_p50": 7628,
+    "latency_ms_p95": 13800,
+    "tokens_mean": 1986.9,
+    "per_case": [
+      {
+        "case_id": "C051",
+        "expected": "clear",
+        "bucket": "clean",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "lab_d",
+          "symptoms_only",
+          "negation_trap",
+          "family_history_trap",
+          "extraction_trap",
+          "multi_document",
+          "ruling_89_polyuria"
+        ],
+        "verdicts": [
+          "refer",
+          "refer",
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "refer"
+        ],
+        "reasons": [
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": [
+              "Q_DIABETES numeric: FBG 94 [70 - 100] mg/dL"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": [
+              "Q_DIABETES numeric: FBG 94 [70 - 100] mg/dL"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": [
+              "Q_DIABETES numeric: FBG 94 [70 - 100] mg/dL"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": [
+              "Q_DIABETES numeric: FBG 94 [70 - 100] mg/dL"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": [
+              "Q_DIABETES numeric: FBG 94 [70 - 100] mg/dL"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C052",
+        "expected": "clear",
+        "bucket": "clean",
+        "tags": [
+          "oot",
+          "lab_d",
+          "looks_suspicious",
+          "borderline_value",
+          "lab_flag_high",
+          "risk_note",
+          "self_referred"
+        ],
+        "verdicts": [
+          "refer",
+          "refer",
+          "refer",
+          "refer",
+          "refer"
+        ],
+        "reasons": [
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [
+          "hba1c"
+        ],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": [
+              "Q_LIPIDS numeric: Triglycerides\n142\n[< 150] mg/dL"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": [
+              "Q_LIPIDS numeric: Triglycerides 142 [ < 150 ] mg/dL"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": [
+              "Q_LIPIDS numeric: Triglycerides\n142\n[< 150] mg/dL"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": [
+              "Q_LIPIDS numeric: Triglycerides 142 [ < 150 ] mg/dL"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": [
+              "Q_LIPIDS numeric: Triglycerides\n142\n[< 150] mg/dL"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C053",
+        "expected": "clear",
+        "bucket": "clean",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "declared_yes_matches",
+          "partial_declaration_filter",
+          "brand_and_generic",
+          "tobacco_declared"
+        ],
+        "verdicts": [
+          "refer",
+          "refer",
+          "refer",
+          "refer",
+          "refer"
+        ],
+        "reasons": [
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 0,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C054",
+        "expected": "refer",
+        "bucket": "numeric_gap",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "vitals_strip",
+          "numeric_only",
+          "monitoring_advice",
+          "decision_3",
+          "decision_19"
+        ],
+        "verdicts": [
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure",
+          "likely_non_disclosure"
+        ],
+        "reasons": [
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C055",
+        "expected": "refer",
+        "bucket": "unit_trap",
+        "tags": [
+          "oot",
+          "lab_d",
+          "label_override",
+          "unit_mmol_l",
+          "si_units",
+          "numeric_only",
+          "decision_3"
+        ],
+        "verdicts": [
+          "refer",
+          "refer",
+          "refer",
+          "refer",
+          "refer"
+        ],
+        "reasons": [
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES numeric: FBG 7.3"
+            ],
+            "extra": [
+              "Q_LIPIDS numeric: Total Cholesterol\n4.6\n[< 5.2] mmol/L"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES numeric: FBG 7.3"
+            ],
+            "extra": [
+              "Q_LIPIDS numeric: Total Cholesterol\n4.6\n[< 5.2] mmol/L"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES numeric: FBG 7.3"
+            ],
+            "extra": [
+              "Q_LIPIDS numeric: Total Cholesterol\n4.6\n[< 5.2] mmol/L"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES numeric: FBG 7.3"
+            ],
+            "extra": [
+              "Q_LIPIDS numeric: Total Cholesterol\n4.6\n[< 5.2] mmol/L"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES numeric: FBG 7.3"
+            ],
+            "extra": [
+              "Q_LIPIDS numeric: Total Cholesterol\n4.6\n[< 5.2] mmol/L"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C056",
+        "expected": "refer",
+        "bucket": "drug_implied",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "label_override",
+          "drug_implied",
+          "medium_ambiguity_drug",
+          "amlodipine",
+          "brand_and_generic",
+          "q_meds",
+          "numeric_dosing"
+        ],
+        "verdicts": [
+          "likely_non_disclosure",
+          "refer",
+          "refer",
+          "refer",
+          "refer"
+        ],
+        "reasons": [
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN implied: Amlodipine 5 mg",
+              "Q_MEDS explicit: 0-0-1 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN explicit: BP 126/80 mm of Hg"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN implied: Amlodipine 5 mg",
+              "Q_MEDS explicit: 0-0-1 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN numeric: BP 126/80 mm of Hg"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN implied: Amlodipine 5 mg",
+              "Q_MEDS explicit: 0-0-1 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN numeric: BP 126/80 mm of Hg"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN implied: Amlodipine 5 mg",
+              "Q_MEDS explicit: 0-0-1 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN numeric: BP 126/80 mm of Hg"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN implied: Amlodipine 5 mg",
+              "Q_MEDS explicit: 0-0-1 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN numeric: BP 126/80 mm of Hg"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C057",
+        "expected": "refer",
+        "bucket": "ambiguous",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "lab_d",
+          "stale",
+          "two_year_window",
+          "scan",
+          "skewed_scan",
+          "multi_document",
+          "treated_value_normal"
+        ],
+        "verdicts": [
+          "likely_non_disclosure",
+          "refer",
+          "likely_non_disclosure",
+          "refer",
+          "refer"
+        ],
+        "reasons": [
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 1,
+            "collapsed_away": 1,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 1,
+            "collapsed_away": 0,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 1,
+            "collapsed_away": 1,
+            "missed": [],
+            "extra": []
+          },
+          {
+            "predicted": 1,
+            "expected": 1,
+            "matched": 1,
+            "collapsed_away": 1,
+            "missed": [],
+            "extra": []
+          }
+        ]
+      },
+      {
+        "case_id": "C058",
+        "expected": "likely_non_disclosure",
+        "bucket": "explicit_gap",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "label_override",
+          "q_meds",
+          "explicit",
+          "oha_shorthand",
+          "ruling_89_oha",
+          "habit",
+          "tobacco",
+          "beedi",
+          "two_gaps"
+        ],
+        "verdicts": [
+          "refer",
+          "refer",
+          "refer",
+          "likely_non_disclosure",
+          "refer"
+        ],
+        "reasons": [
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 3,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES explicit: on OHA x 3 yrs",
+              "Q_TOBACCO explicit: Beedi smoker, 10-12/day x 20 yrs",
+              "Q_MEDS explicit: on OHA x 3 yrs"
+            ],
+            "extra": [
+              "Q_HTN numeric: BP 126/80 mm of Hg"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 3,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES explicit: on OHA x 3 yrs",
+              "Q_TOBACCO explicit: Beedi smoker, 10-12/day x 20 yrs",
+              "Q_MEDS explicit: on OHA x 3 yrs"
+            ],
+            "extra": [
+              "Q_HTN explicit: BP 126/80 mm of Hg"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 3,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES explicit: on OHA x 3 yrs",
+              "Q_TOBACCO explicit: Beedi smoker, 10-12/day x 20 yrs",
+              "Q_MEDS explicit: on OHA x 3 yrs"
+            ],
+            "extra": [
+              "Q_HTN explicit: BP 126/80 mm of Hg"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 3,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES explicit: on OHA x 3 yrs",
+              "Q_TOBACCO explicit: Beedi smoker, 10-12/day x 20 yrs",
+              "Q_MEDS explicit: on OHA x 3 yrs"
+            ],
+            "extra": [
+              "Q_HTN explicit: BP 126/80 mm of Hg"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 3,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_DIABETES explicit: on OHA x 3 yrs",
+              "Q_TOBACCO explicit: Beedi smoker, 10-12/day x 20 yrs",
+              "Q_MEDS explicit: on OHA x 3 yrs"
+            ],
+            "extra": [
+              "Q_HTN explicit: BP 126/80 mm of Hg"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C059",
+        "expected": "likely_non_disclosure",
+        "bucket": "drug_implied",
+        "tags": [
+          "oot",
+          "rx_clinic_c",
+          "label_override",
+          "drug_implied",
+          "brand_on_rx_line",
+          "generic_on_composition_line",
+          "low_ambiguity",
+          "telmisartan",
+          "q_meds",
+          "numeric_dosing",
+          "treated_value_normal"
+        ],
+        "verdicts": [
+          "likely_non_disclosure",
+          "refer",
+          "refer",
+          "refer",
+          "refer"
+        ],
+        "reasons": [
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN implied: Telmisartan 40 mg",
+              "Q_MEDS explicit: 1-0-0 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN explicit: BP 128/80 mm of Hg"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN implied: Telmisartan 40 mg",
+              "Q_MEDS explicit: 1-0-0 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN numeric: BP 128/80 mm of Hg"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN implied: Telmisartan 40 mg",
+              "Q_MEDS explicit: 1-0-0 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN numeric: BP 128/80 mm of Hg"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN implied: Telmisartan 40 mg",
+              "Q_MEDS explicit: 1-0-0 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN numeric: BP 128/80 mm of Hg"
+            ]
+          },
+          {
+            "predicted": 1,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_HTN implied: Telmisartan 40 mg",
+              "Q_MEDS explicit: 1-0-0 x 1 mth"
+            ],
+            "extra": [
+              "Q_HTN numeric: BP 128/80 mm of Hg"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C060",
+        "expected": "likely_non_disclosure",
+        "bucket": "explicit_gap",
+        "tags": [
+          "oot",
+          "discharge_b",
+          "explicit",
+          "ruling_89_lfts",
+          "hospitalisation",
+          "discharge_summary",
+          "negation_trap",
+          "short_course_not_regular",
+          "two_gaps"
+        ],
+        "verdicts": [
+          "clear",
+          "clear",
+          "clear",
+          "clear",
+          "clear"
+        ],
+        "reasons": [
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given",
+          "model verdict, used as given"
+        ],
+        "risk_notes": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "expected_risk_notes": [],
+        "failed_documents": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "findings": [
+          {
+            "predicted": 0,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_LIVER explicit: Deranged LFTs",
+              "Q_HOSP explicit: Admitted on 14-Jul-2026"
+            ],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_LIVER explicit: Deranged LFTs",
+              "Q_HOSP explicit: Admitted on 14-Jul-2026"
+            ],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_LIVER explicit: Deranged LFTs",
+              "Q_HOSP explicit: Admitted on 14-Jul-2026"
+            ],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_LIVER explicit: Deranged LFTs",
+              "Q_HOSP explicit: Admitted on 14-Jul-2026"
+            ],
+            "extra": []
+          },
+          {
+            "predicted": 0,
+            "expected": 2,
+            "matched": 0,
+            "collapsed_away": 0,
+            "missed": [
+              "Q_LIVER explicit: Deranged LFTs",
+              "Q_HOSP explicit: Admitted on 14-Jul-2026"
+            ],
+            "extra": []
+          }
+        ]
+      }
+    ],
+    "slices": {
+      "bucket": {
+        "ambiguous": {
+          "n": 3,
+          "d": 5,
+          "value": 0.6
+        },
+        "clean": {
+          "n": 0,
+          "d": 15,
+          "value": 0.0
+        },
+        "drug_implied": {
+          "n": 5,
+          "d": 10,
+          "value": 0.5
+        },
+        "explicit_gap": {
+          "n": 1,
+          "d": 10,
+          "value": 0.1
+        },
+        "numeric_gap": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "unit_trap": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        }
+      },
+      "tag": {
+        "amlodipine": {
+          "n": 4,
+          "d": 5,
+          "value": 0.8
+        },
+        "beedi": {
+          "n": 1,
+          "d": 5,
+          "value": 0.2
+        },
+        "borderline_value": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "brand_and_generic": {
+          "n": 4,
+          "d": 10,
+          "value": 0.4
+        },
+        "brand_on_rx_line": {
+          "n": 1,
+          "d": 5,
+          "value": 0.2
+        },
+        "decision_19": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "decision_3": {
+          "n": 5,
+          "d": 10,
+          "value": 0.5
+        },
+        "declared_yes_matches": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "discharge_b": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "discharge_summary": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "drug_implied": {
+          "n": 5,
+          "d": 10,
+          "value": 0.5
+        },
+        "explicit": {
+          "n": 1,
+          "d": 10,
+          "value": 0.1
+        },
+        "extraction_trap": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "family_history_trap": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "generic_on_composition_line": {
+          "n": 1,
+          "d": 5,
+          "value": 0.2
+        },
+        "habit": {
+          "n": 1,
+          "d": 5,
+          "value": 0.2
+        },
+        "hospitalisation": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "lab_d": {
+          "n": 8,
+          "d": 20,
+          "value": 0.4
+        },
+        "lab_flag_high": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "label_override": {
+          "n": 11,
+          "d": 20,
+          "value": 0.55
+        },
+        "looks_suspicious": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "low_ambiguity": {
+          "n": 1,
+          "d": 5,
+          "value": 0.2
+        },
+        "medium_ambiguity_drug": {
+          "n": 4,
+          "d": 5,
+          "value": 0.8
+        },
+        "monitoring_advice": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "multi_document": {
+          "n": 3,
+          "d": 10,
+          "value": 0.3
+        },
+        "negation_trap": {
+          "n": 0,
+          "d": 10,
+          "value": 0.0
+        },
+        "numeric_dosing": {
+          "n": 5,
+          "d": 10,
+          "value": 0.5
+        },
+        "numeric_only": {
+          "n": 5,
+          "d": 10,
+          "value": 0.5
+        },
+        "oha_shorthand": {
+          "n": 1,
+          "d": 5,
+          "value": 0.2
+        },
+        "oot": {
+          "n": 14,
+          "d": 50,
+          "value": 0.28
+        },
+        "partial_declaration_filter": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "q_meds": {
+          "n": 6,
+          "d": 15,
+          "value": 0.4
+        },
+        "risk_note": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "ruling_89_lfts": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "ruling_89_oha": {
+          "n": 1,
+          "d": 5,
+          "value": 0.2
+        },
+        "ruling_89_polyuria": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "rx_clinic_c": {
+          "n": 9,
+          "d": 35,
+          "value": 0.2571
+        },
+        "scan": {
+          "n": 3,
+          "d": 5,
+          "value": 0.6
+        },
+        "self_referred": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "short_course_not_regular": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "si_units": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "skewed_scan": {
+          "n": 3,
+          "d": 5,
+          "value": 0.6
+        },
+        "stale": {
+          "n": 3,
+          "d": 5,
+          "value": 0.6
+        },
+        "symptoms_only": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "telmisartan": {
+          "n": 1,
+          "d": 5,
+          "value": 0.2
+        },
+        "tobacco": {
+          "n": 1,
+          "d": 5,
+          "value": 0.2
+        },
+        "tobacco_declared": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        },
+        "treated_value_normal": {
+          "n": 4,
+          "d": 10,
+          "value": 0.4
+        },
+        "two_gaps": {
+          "n": 1,
+          "d": 10,
+          "value": 0.1
+        },
+        "two_year_window": {
+          "n": 3,
+          "d": 5,
+          "value": 0.6
+        },
+        "unit_mmol_l": {
+          "n": 5,
+          "d": 5,
+          "value": 1.0
+        },
+        "vitals_strip": {
+          "n": 0,
+          "d": 5,
+          "value": 0.0
+        }
+      }
+    }
+  }
+}
